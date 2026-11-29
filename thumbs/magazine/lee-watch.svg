@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-label="농구공과 골대, 분석 그래프로 표현한 이현중 WATCH">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#09141e"/><stop offset=".57" stop-color="#17303e"/><stop offset="1" stop-color="#27404c"/></linearGradient>
+  <radialGradient id="ball" cx=".30" cy=".22" r=".85"><stop stop-color="#de9565"/><stop offset=".36" stop-color="#b7673e"/><stop offset=".8" stop-color="#7f412b"/><stop offset="1" stop-color="#422520"/></radialGradient>
+  <radialGradient id="glow" cx=".65" cy=".19" r=".7"><stop stop-color="#bdd7d9" stop-opacity=".23"/><stop offset="1" stop-color="#c0d4cf" stop-opacity="0"/></radialGradient>
+  <linearGradient id="court" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#152c3a"/><stop offset="1" stop-color="#08121b"/></linearGradient>
+  <clipPath id="circle"><circle cx="619" cy="247" r="141"/></clipPath>
+  <filter id="bl"><feGaussianBlur stdDeviation="2.4"/></filter>
+</defs>
+<rect width="720" height="320" fill="url(#bg)"/><rect width="720" height="320" fill="url(#glow)"/>
+<g fill="#a8c4cc" opacity=".19"><circle cx="48" cy="39" r="2.1"/><circle cx="96" cy="23" r="1.6"/><circle cx="254" cy="62" r="1.5"/><circle cx="378" cy="28" r="1.8"/><circle cx="422" cy="58" r="1.7"/><circle cx="485" cy="28" r="2.0"/><circle cx="661" cy="42" r="2.1"/></g>
+<!-- arena backboard, quiet behind the ball -->
+<g fill="none" stroke="#a6c2ca" opacity=".42" stroke-width="5" stroke-linecap="round" filter="url(#bl)">
+  <path d="M532 36 L679 23 L686 143 L543 148Z"/><path d="M591 91 L642 87 L643 124 L592 126Z"/>
+</g>
+<g fill="none" stroke="#b9d1d5" opacity=".35" stroke-width="2"><path d="M540 41 L673 31 L680 137 L549 141Z"/><path d="M597 96 L636 92 L638 119 L598 122Z"/></g>
+<path d="M594 125 Q624 132 654 124" fill="none" stroke="#a85b38" stroke-width="4" opacity=".76"/>
+<g stroke="#a4b9b7" stroke-width="1" opacity=".24">
+ <path d="M598 128 L608 166 M611 129 L614 168 M625 131 L621 169 M639 129 L627 167 M652 127 L635 165"/>
+ <path d="M603 147 Q627 153 643 144 M608 160 Q625 166 634 159"/>
+</g>
+<!-- distant stylized parquet -->
+<path d="M0 254 Q370 226 720 257 V320 H0Z" fill="url(#court)" opacity=".42"/>
+<path d="M-20 288 Q310 228 705 295 M60 320 Q340 258 720 291" fill="none" stroke="#a6bfc0" stroke-opacity=".12" stroke-width="2"/>
+<!-- subtle data trail, not a claim about measured performance -->
+<path d="M338 257 L401 234 L435 243 L484 198 L520 214 L561 167" fill="none" stroke="#d0a66e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".38"/>
+<g fill="#d0a66e" opacity=".45"><circle cx="401" cy="234" r="4"/><circle cx="435" cy="243" r="4"/><circle cx="484" cy="198" r="4"/><circle cx="520" cy="214" r="4"/></g>
+<!-- Basketball abstract close-up on right -->
+<circle cx="619" cy="247" r="141" fill="url(#ball)"/>
+<g clip-path="url(#circle)" fill="none" stroke="#2d1f1c" stroke-width="7" stroke-linecap="round" opacity=".84">
+ <path d="M483 226 C535 207 584 209 739 225"/>
+ <path d="M550 117 C610 201 619 283 595 388"/>
+ <path d="M730 116 C635 166 583 225 550 360"/>
+ <path d="M455 297 C541 267 640 270 758 329"/>
+</g>
+<circle cx="619" cy="247" r="140" fill="none" stroke="#f8c392" stroke-opacity=".21" stroke-width="3"/>
+<ellipse cx="590" cy="162" rx="42" ry="23" fill="#fff" opacity=".07" transform="rotate(-25 590 162)"/>
+<rect x="0" y="0" width="720" height="320" fill="#091720" opacity=".08"/>
+</svg>
