@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이현중 WATCH — databrew SPORTS</title>
+<meta name="description" content="NBA까지, 한 경기씩. 이현중의 G리그 경기와 투웨이 계약·NBA 입성 가능성을 과거 G리그 선수 데이터로 추적하는 데이터저널리즘 프로젝트.">
+<link rel="canonical" href="https://raspos.github.io/databrew/projects/lee-watch/">
+<link rel="alternate" hreflang="ko" href="https://raspos.github.io/databrew/projects/lee-watch/">
+<link rel="alternate" hreflang="en" href="https://raspos.github.io/databrew/en/projects/lee-watch/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="databrew">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="이현중 WATCH — databrew SPORTS">
+<meta property="og:description" content="NBA까지, 한 경기씩. 이현중의 G리그 경기와 투웨이 계약·NBA 입성 가능성을 과거 G리그 선수 데이터로 추적하는 데이터저널리즘 프로젝트.">
+<meta property="og:url" content="https://raspos.github.io/databrew/projects/lee-watch/">
+<meta property="og:image" content="https://raspos.github.io/lee_watch/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="이현중 WATCH — databrew SPORTS">
+<meta name="twitter:description" content="NBA까지, 한 경기씩. 이현중의 G리그 경기와 투웨이 계약·NBA 입성 가능성을 과거 G리그 선수 데이터로 추적하는 데이터저널리즘 프로젝트.">
+<meta name="twitter:image" content="https://raspos.github.io/lee_watch/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../detail.css">
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="../../">←&nbsp; <strong>data</strong>brew</a>
+  <span class="breadcrumb">스포츠 시리즈 · 스포츠 · DATA</span>
+  <a class="lang-switch-detail" href="../../en/projects/lee-watch/" hreflang="en" lang="en">English</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-wrap">
+    <div class="badges">
+      <span class="badge-type data">DATA</span>
+      <span class="badge-cat">스포츠</span>
+      <span class="badge-cat">스포츠 시리즈</span>
+      <span class="badge-status public">PUBLIC</span>
+    </div>
+    <h1>이현중 WATCH</h1>
+    <p class="tagline">NBA까지, 한 경기씩.</p>
+    <p class="hero-desc">이현중이 NBA 무대에 도전하는 과정을 결과가 아닌 기록으로 남깁니다. G리그 매 경기의 득점·3점슛·출전 시간부터 계약 후보 순위와 투웨이 계약 확률까지 추적합니다. 실제 G리그 선수들의 계약 성공·실패 사례로 예측 모형을 만들고, 왜 확률이 바뀌었는지와 모형의 한계도 함께 공개합니다.</p>
+    <div class="hero-cta">
+      <a class="btn-primary" href="https://raspos.github.io/lee_watch/" target="_blank" rel="noopener">이현중 WATCH 열기 ↗</a>
+      <a class="btn-secondary" href="../../content/lee-watch.md" download>프로젝트 소개 자료 (.md)</a>
+    </div>
+  </div>
+</header>
+<div class="hero-shot">
+  <img src="https://raspos.github.io/lee_watch/og.png" alt="이현중 WATCH — ROAD TO THE NBA" loading="lazy">
+  <p class="shot-cap">이현중 WATCH — ROAD TO THE NBA 서비스 공유 이미지. 최신 경기·확률은 실시간 서비스에서 확인할 수 있습니다.</p>
+</div>
+<main class="content">
+
+  <section class="section">
+    <div class="sec-label">01 / WHY</div>
+    <h2>왜 만들었나</h2>
+    <p>NBA 진출을 꿈꾸는 선수에게 매 경기는 시험대입니다. 하지만 한 경기에서 3점슛 몇 개를 넣었다고 곧바로 NBA 계약이 성사되는 것은 아닙니다. 경기력과 출전 기회, 나이, 포지션, 구단의 로스터 상황, 시즌 일정이 동시에 작용합니다.</p>
+    <p>이현중 WATCH는 “잘하고 있다”와 “가능성이 높다” 사이의 거리를 데이터로 가늠합니다. 숫자를 결론으로 내세우기보다, 한 선수가 NBA로 향하는 여정에서 무엇이 바뀌고 있는지 기록하는 프로젝트입니다.</p>
+    <p class="note">투웨이 계약 확률은 해당 시점의 정보를 넣은 통계적 추정치입니다. NBA 팀의 실제 영입 의사나 확정 계약 가능성을 뜻하지 않습니다.</p>
+  </section>
+
+  <section class="section">
+    <div class="sec-label">02 / EXPLORE</div>
+    <h2>무엇을 볼 수 있나</h2>
+    <div class="feat-grid">
+      <div class="feat-card"><div class="feat-title">NBA 계약 확률</div><p>이번 시즌 투웨이 계약, 모든 유형의 NBA 계약, 7일·30일 이내 계약 가능성을 나눠 보여줍니다. 불확실성을 나타내는 90% 구간도 함께 표시합니다.</p></div>
+      <div class="feat-card"><div class="feat-title">한 경기씩 쌓는 도전일기</div><p>경기별 출전 시간, 득점, 리바운드, 어시스트, 3점슛 기록과 확률 변화를 연결해 봅니다. 다음 경기 일정도 확인할 수 있습니다.</p></div>
+      <div class="feat-card"><div class="feat-title">확률을 바꾼 이유</div><p>득점력, 슈팅 정확도, 출전 시간, 최근 경기력, 계약 시장 상황 등 어떤 요인이 모형에 영향을 줬는지 분해해서 설명합니다.</p></div>
+      <div class="feat-card"><div class="feat-title">NBA 콜업 후보 순위</div><p>이현중과 같은 리그에서 뛰는 후보들을 함께 살펴봅니다. 현재 계약 여부와 예상 확률을 구별해 보여줍니다.</p></div>
+      <div class="feat-card"><div class="feat-title">선택받은 선수들의 공통점</div><p>G리그에서 실제 NBA 계약에 성공한 선수와 그렇지 못한 선수를 비교해, 득점·효율·나이·3점슛 등과 계약률의 관계를 살펴봅니다.</p></div>
+      <div class="feat-card"><div class="feat-title">검증센터 DATA LAB</div><p>예측값 재계산, 데이터 감사, 백테스트, 모형 한계와 방법론을 공개합니다. 확률은 맞히는 것뿐 아니라 검증할 수 있어야 한다는 원칙을 따릅니다.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-label">03 / MODEL</div>
+    <h2>NBA 입성 확률은 어떻게 계산하나</h2>
+    <p>NBA CALL-UP MODEL은 2017-18시즌부터 2025-26시즌까지 G리그 선수들의 경기와 NBA 공식 계약·이동 기록을 연결해 학습했습니다. 2026년 11월 28일 초기 연구보고서 기준으로 선수 2,318명, 선수-경기 기록 11만4302행을 수집했습니다.</p>
+    <div class="data-table">
+      <div class="data-row"><div class="data-src">입력 데이터</div><div class="data-desc">득점, 3점슛 성공률과 시도, 출전 시간, 최근 경기력, 신장·나이·경력, NBA 투웨이 정원과 남은 기간 등 관측일 당시 확인 가능한 정보.</div></div>
+      <div class="data-row"><div class="data-src">학습·검증</div><div class="data-desc">시즌을 시간순으로 분리한 walk-forward 검증을 거쳐 모형을 선정하고, 2025-26시즌을 별도 최종 테스트로 활용했습니다. 공개 예측값은 사후에 덮어쓰지 않습니다.</div></div>
+      <div class="data-row"><div class="data-src">예측 대상</div><div class="data-desc">7일·30일·시즌 종료 전 투웨이 계약, 모든 유형의 NBA 계약, NBA 첫 정규시즌 출전(참고치)을 구분합니다.</div></div>
+      <div class="data-row"><div class="data-src">갱신 방식</div><div class="data-desc">공식 경기와 계약 관련 자료를 자동 수집해 예측을 갱신합니다. 매 경기마다 모형 자체를 새로 학습하는 방식은 아닙니다.</div></div>
+    </div>
+    <p class="note" style="margin-top:16px">위 표본 수는 2026년 11월 28일 초기 보고서의 수치입니다. 최신 확률과 추가 검증 결과는 원본 서비스에 표시된 기준일을 확인하세요.</p>
+  </section>
+
+  <section class="section">
+    <div class="sec-label">04 / LIMITS</div>
+    <h2>확률이 설명하지 못하는 것</h2>
+    <p>예상치 못한 부상이나 로스터 공백, 구단의 전략, 워크아웃 평가, 아시아 선수라는 시장성 등은 선수의 미래를 바꿀 수 있지만 과거 공개 기록만으로 온전히 반영하기 어렵습니다. 모형에 포함된 공개 변수와 실제 NBA 구단의 선택 기준은 같지 않습니다.</p>
+    <p>계약 상태 재구성, 투웨이 자격 추정, 시즌별 자유투 규칙 차이 같은 데이터상의 한계도 있습니다. 일부 모형은 확률의 크기를 실제보다 잘못 추정할 수 있어, 계약 후보 간 순위와 절대 확률을 구별해서 봐야 합니다.</p>
+    <p class="note">계약률과 슈팅 능력의 상관관계는 인과관계가 아닙니다. 화면의 확률은 통계적 전망이지 선수의 가치 평가나 계약 보증이 아닙니다.</p>
+  </section>
+
+  <section class="section">
+    <div class="sec-label">05 / STORY</div>
+    <h2>기록의 끝은 숫자가 아니다</h2>
+    <p>이현중의 여정은 데이비슨대, 호주와 일본 리그를 거쳐 G리그로 이어졌습니다. 이 사이트는 한 경기에서 3점슛 한두 개를 더 넣는 변화까지 기록하되, 그 작은 차이를 억지로 확신으로 바꾸지 않습니다.</p>
+    <p>확률은 100%가 되기 전까지 언제든 바뀔 수 있습니다. 응원은 그 숫자와 별개입니다. NBA에 도전하는 한, 기록은 계속됩니다.</p>
+  </section>
+
+  <section class="section">
+    <div class="sec-label">06 / SOURCES</div>
+    <h2>자료와 검증</h2>
+    <div class="links-row">
+      <a class="link-btn primary" href="https://raspos.github.io/lee_watch/" target="_blank" rel="noopener">라이브 서비스 ↗</a>
+      <a class="link-btn" href="https://github.com/raspos/lee_watch/blob/main/docs/model-protocol.md" target="_blank" rel="noopener">모형 검증 프로토콜 ↗</a>
+      <a class="link-btn" href="https://github.com/raspos/lee_watch/blob/main/docs/model-report.md" target="_blank" rel="noopener">연구보고서 ↗</a>
+      <a class="link-btn" href="https://github.com/raspos/lee_watch/blob/main/docs/limitations.md" target="_blank" rel="noopener">한계·주의사항 ↗</a>
+    </div>
+    <div class="tech-list" style="margin-top:18px"><span class="tech-tag">NBA / NBA G League 공식 기록</span><span class="tech-tag">확률 예측</span><span class="tech-tag">데이터 감사</span><span class="tech-tag">React + TypeScript</span><span class="tech-tag">GitHub Pages</span></div>
+    <p class="note" style="margin-top:16px">이 프로젝트는 NBA, NBA G리그, 구단, 선수와 관계없는 독립 데이터저널리즘 기록입니다.</p>
+  </section>
+</main>
+<section class="other-projects">
+  <div class="other-wrap">
+    <div class="other-label">다른 프로젝트도 살펴보기</div>
+    <div class="other-grid">
+      <a class="other-card" href="../e-war/"><span class="other-type data">DATA</span><strong>E-WAR</strong><span>기대보다 더 좋은 시즌을 보낸 KBO 선수들</span></a>
+      <a class="other-card" href="../son-goal-museum/"><span class="other-type intelligence">INTELLIGENCE</span><strong>손흥민 골 기념관</strong><span>프로 통산 득점의 기록을 한 골씩 모으다</span></a>
+      <a class="other-card" href="../major-formula/"><span class="other-type intelligence">INTELLIGENCE</span><strong>메이저의 공식</strong><span>골프 메이저의 우승과 역사를 데이터로 탐색</span></a>
+    </div>
+  </div>
+</section>
+<footer class="foot">
+  <a href="../../">databrew</a>
+  <span>독립 데이터저널리즘 프로젝트</span>
+  <span>누적 방문 <b data-hub-views>–</b></span>
+</footer>
+<script src="../../detail.js" defer></script>
+</body>
+</html>
