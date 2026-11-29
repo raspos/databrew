@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-24",
+  "updated_at": "2026-11-29",
   "timezone": "Asia/Seoul",
   "status_refresh": "daily at 07:30 KST (GitHub Actions schedule is best-effort)",
   "note": "cadence는 실제 프로젝트 자동 실행 워크플로 설정이 아니라 공개된 갱신 주기·감시 기준입니다. 실제 주기는 각 프로젝트에서 변경해야 합니다.",
@@ -169,6 +169,17 @@
       "cadence_note": "새 메이저가 끝난 뒤 수동 갱신·검증(자동 수집은 아직 꺼져 있음)",
       "visitor_source": "none",
       "refresh_sla_hours": null
+    },
+    {
+      "id": "lee-watch",
+      "name": "이현중 WATCH",
+      "series": "sports",
+      "url": "https://raspos.github.io/lee_watch/",
+      "repo": "raspos/lee_watch",
+      "cadence": "daily",
+      "cadence_note": "GitHub Actions 하루 2회(11:40·18:40 UTC) 자동 수집·예측(모형 재학습 없음)",
+      "visitor_source": "none",
+      "refresh_sla_hours": 36
     },
     {
       "id": "lee-x-tracker",
