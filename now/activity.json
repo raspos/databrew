@@ -125,7 +125,7 @@
       "series": "sports",
       "project_url": "https://raspos.github.io/databrew/projects/lee-watch/",
       "url": "https://raspos.github.io/lee_watch/",
-      "thumbnail": "../https://raspos.github.io/lee_watch/og.png",
+      "thumbnail": "../thumbs/magazine/lee-watch.webp",
       "paused": false,
       "story": "",
       "first_seen": "2026-11-29T14:24:28+09:00",
@@ -750,5 +750,5 @@
       "summary_source": "editorial"
     }
   ],
-  "updated_at": "2026-11-29T14:28:17+09:00"
+  "updated_at": "2026-11-29T22:30:37+09:00"
 }
