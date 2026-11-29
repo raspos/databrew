@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lee Watch — Road to the NBA | databrew SPORTS</title>
+<meta name="description" content="One game at a time, to the NBA. Track Hyunjung Lee's G League performances and model-estimated odds of an NBA two-way contract, with historical data and validation.">
+<link rel="canonical" href="https://raspos.github.io/databrew/en/projects/lee-watch/">
+<link rel="alternate" hreflang="en" href="https://raspos.github.io/databrew/en/projects/lee-watch/">
+<link rel="alternate" hreflang="ko" href="https://raspos.github.io/databrew/projects/lee-watch/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="databrew">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Lee Watch — Road to the NBA | databrew SPORTS">
+<meta property="og:description" content="One game at a time, to the NBA. Track Hyunjung Lee's G League performances and model-estimated odds of an NBA two-way contract, with historical data and validation.">
+<meta property="og:url" content="https://raspos.github.io/databrew/en/projects/lee-watch/">
+<meta property="og:image" content="https://raspos.github.io/lee_watch/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lee Watch — Road to the NBA | databrew SPORTS">
+<meta name="twitter:description" content="One game at a time, to the NBA. Track Hyunjung Lee's G League performances and model-estimated odds of an NBA two-way contract, with historical data and validation.">
+<meta name="twitter:image" content="https://raspos.github.io/lee_watch/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../detail.css">
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="../../">←&nbsp; <strong>data</strong>brew</a>
+  <span class="breadcrumb">Sports Series · Sports · DATA</span>
+  <a class="lang-switch-detail" href="../../../projects/lee-watch/" hreflang="ko" lang="ko">한국어</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-wrap">
+    <div class="badges">
+      <span class="badge-type data">DATA</span>
+      <span class="badge-cat">Sports</span>
+      <span class="badge-cat">Sports Series</span>
+      <span class="badge-status public">PUBLIC</span>
+    </div>
+    <h1>LEE WATCH</h1>
+    <p class="tagline">One game at a time, to the NBA.</p>
+    <p class="hero-desc">Lee Watch documents Hyunjung Lee's pursuit of the NBA, game by game. It brings together G League box scores, three-point shooting, playing time, prospect rankings and estimated two-way contract odds. The model learns from real historical G League-to-NBA contract outcomes and publishes both the reasons for changes and the model's limitations.</p>
+    <div class="hero-cta">
+      <a class="btn-primary" href="https://raspos.github.io/lee_watch/" target="_blank" rel="noopener">Open Lee Watch ↗</a>
+      <a class="btn-secondary" href="../../../content/lee-watch.md" download>Intro document (.md, Korean)</a>
+    </div>
+  </div>
+</header>
+<div class="hero-shot">
+  <img src="https://raspos.github.io/lee_watch/og.png" alt="이현중 WATCH — ROAD TO THE NBA" loading="lazy">
+  <p class="shot-cap">LEE WATCH — ROAD TO THE NBA share image. Consult the live service for up-to-date games and probabilities.</p>
+</div>
+<main class="content">
+
+  <section class="section">
+    <div class="sec-label">01 / WHY</div>
+    <h2>Why we built it</h2>
+    <p>Every G League game is an audition, but a couple of made threes cannot by themselves guarantee an NBA opportunity. Performance, playing time, age, roster openings and the timing of the season all matter.</p>
+    <p>Lee Watch tracks the distance between playing well and actually getting a contract. Instead of treating a probability as a verdict, it documents what changes along one player's journey.</p>
+    <p class="note">Contract probabilities are statistical estimates based on information available at the observation date—not signals of a team's plans or a promised contract.</p>
+  </section>
+
+  <section class="section">
+    <div class="sec-label">02 / EXPLORE</div>
+    <h2>What you can explore</h2>
+    <div class="feat-grid">
+      <div class="feat-card"><div class="feat-title">Contract odds</div><p>Separate estimates for a two-way deal, any NBA contract and deals within seven or thirty days, with 90% uncertainty intervals.</p></div>
+      <div class="feat-card"><div class="feat-title">Game-by-game journal</div><p>Each game's minutes, points, rebounds, assists and three-point shooting, linked to movements in the probability estimate.</p></div>
+      <div class="feat-card"><div class="feat-title">Why the odds changed</div><p>See how scoring, accuracy, minutes, recent form and the contract market contribute to the model's prediction.</p></div>
+      <div class="feat-card"><div class="feat-title">Call-up board</div><p>Compare G League candidates and their modeled chances, while distinguishing estimates from contracts already signed.</p></div>
+      <div class="feat-card"><div class="feat-title">Who gets selected?</div><p>Examine historical relationships between NBA deals and scoring, efficiency, age and three-point shooting.</p></div>
+      <div class="feat-card"><div class="feat-title">DATA LAB</div><p>Review independent prediction recalculation, dataset audits, backtests and explicit limitations.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-label">03 / MODEL</div>
+    <h2>How are NBA contract odds estimated?</h2>
+    <p>NBA CALL-UP MODEL is trained on G League performances and official NBA contract transactions from 2017-18 through 2025-26. Its initial research report dated November 28, 2026 documents 2,318 G League players and 114,302 player-game rows.</p>
+    <div class="data-table">
+      <div class="data-row"><div class="data-src">Inputs</div><div class="data-desc">Scoring, three-point shooting, minutes, recent form, size, age, career history, two-way roster limits and time left in the season, using information available at the observation date.</div></div>
+      <div class="data-row"><div class="data-src">Validation</div><div class="data-desc">Models are compared using time-ordered walk-forward testing. The 2025-26 season serves as a separate final test. Published live predictions are preserved rather than retroactively overwritten.</div></div>
+      <div class="data-row"><div class="data-src">Targets</div><div class="data-desc">Two-way deals, any NBA contract, short-horizon seven- and thirty-day outcomes and first NBA appearances (indicative).</div></div>
+      <div class="data-row"><div class="data-src">Updates</div><div class="data-desc">Official performance and contract-related data refresh model inputs automatically. The model itself is not retrained after every game.</div></div>
+    </div>
+    <p class="note" style="margin-top:16px">Historical dataset counts above are from the initial November 28 report. Check the live service for the latest dated prediction and validation results.</p>
+  </section>
+
+  <section class="section">
+    <div class="sec-label">04 / LIMITATIONS</div>
+    <h2>What the model cannot know</h2>
+    <p>Unexpected injuries, sudden roster openings, a club's strategy, workouts and a player's commercial appeal can change the outcome. Such factors cannot be fully inferred from historical public stats, and NBA teams do not follow the model's formula.</p>
+    <p>The project also documents limitations in reconstructing contract status, approximating two-way eligibility and comparing seasons with different free-throw rules. Ranking players and estimating an absolute probability are distinct tasks.</p>
+    <p class="note">Correlations in the historical data do not establish causation. These are model estimates, not a guarantee of selection or a measure of player worth.</p>
+  </section>
+
+  <section class="section">
+    <div class="sec-label">05 / STORY</div>
+    <h2>More than one number</h2>
+    <p>Lee's path has taken him from Davidson through the Australian and Japanese leagues to the G League. This is a record of that pursuit—not an attempt to manufacture certainty from any single game.</p>
+    <p>The odds can change right up to the moment a contract is signed. The commitment to follow each game is separate from the forecast.</p>
+  </section>
+
+  <section class="section">
+    <div class="sec-label">06 / SOURCES</div>
+    <h2>Sources and verification</h2>
+    <div class="links-row">
+      <a class="link-btn primary" href="https://raspos.github.io/lee_watch/" target="_blank" rel="noopener">Live service ↗</a>
+      <a class="link-btn" href="https://github.com/raspos/lee_watch/blob/main/docs/model-protocol.md" target="_blank" rel="noopener">Pre-registered protocol ↗</a>
+      <a class="link-btn" href="https://github.com/raspos/lee_watch/blob/main/docs/model-report.md" target="_blank" rel="noopener">Research report ↗</a>
+      <a class="link-btn" href="https://github.com/raspos/lee_watch/blob/main/docs/limitations.md" target="_blank" rel="noopener">Known limitations ↗</a>
+    </div>
+    <div class="tech-list" style="margin-top:18px"><span class="tech-tag">NBA / NBA G League records</span><span class="tech-tag">Probability modeling</span><span class="tech-tag">Data audit</span><span class="tech-tag">React + TypeScript</span><span class="tech-tag">GitHub Pages</span></div>
+    <p class="note" style="margin-top:16px">An independent data journalism project unaffiliated with the NBA, NBA G League, any team or the player.</p>
+  </section>
+</main>
+<section class="other-projects">
+  <div class="other-wrap">
+    <div class="other-label">Explore other projects</div>
+    <div class="other-grid">
+      <a class="other-card" href="../e-war/"><span class="other-type data">DATA</span><strong>E-WAR</strong><span>KBO players who outperformed expectations</span></a>
+      <a class="other-card" href="../son-goal-museum/"><span class="other-type intelligence">INTELLIGENCE</span><strong>Son Heung-min Goal Museum</strong><span>Every career goal with sources</span></a>
+      <a class="other-card" href="../major-formula/"><span class="other-type intelligence">INTELLIGENCE</span><strong>The Major Formula</strong><span>Golf majors, winners and historical patterns</span></a>
+    </div>
+  </div>
+</section>
+<footer class="foot">
+  <a href="../../">databrew</a>
+  <span>An independent data journalism project</span>
+  <span>Total visits <b data-hub-views>–</b></span>
+</footer>
+<script src="../../../detail.js" defer></script>
+</body>
+</html>
