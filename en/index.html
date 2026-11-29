@@ -543,6 +543,31 @@ html { scroll-behavior: smooth; }
   .now-roll-actions{display:none}
 }
 @media(prefers-reduced-motion:reduce){.now-roll-link{transition:none}}
+
+/* Sports magazine thumbnail: Lee Watch shares the same editorial image treatment. */
+.lee-watch-thumb { position: relative; isolation: isolate; container-type: inline-size; }
+.lee-watch-thumb img { object-fit: cover; object-position: center 0%; }
+.lee-watch-thumb::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(12,29,38,.88) 0%, rgba(12,29,38,.73) 39%, rgba(12,29,38,.23) 76%, rgba(12,29,38,.06) 100%);
+}
+.lee-watch-thumb .mag-label {
+  position: absolute; z-index: 2; top: 29%; left: 5.2%; right: 8%;
+  color: #fff; line-height: 1.25; pointer-events: none; text-align: left;
+}
+.lee-watch-thumb .mag-label strong {
+  display: block; font-size: clamp(19px, 5.5cqw, 40px); font-weight: 700;
+  letter-spacing: -.045em; white-space: nowrap;
+}
+.lee-watch-thumb .mag-label i {
+  display: block; width: 10%; max-width: 64px; height: 3px;
+  background: #d3a36e; margin: 8px 0 11px;
+}
+.lee-watch-thumb .mag-label span {
+  display: block; font-size: clamp(11px, 2.65cqw, 19px);
+  font-weight: 400; color: #f4f1e9; white-space: nowrap;
+}
+
 </style>
 </head>
 <body>
@@ -801,13 +826,16 @@ html { scroll-behavior: smooth; }
       <p class="series-desc">A series that collects and compares records and applies new analysis to the questions sports fans ask. Record halls, indices, comparisons and hands-on play sit side by side.</p>
     </div>
     <div class="grid">
-      <article class="card series-card wide" data-cat="스포츠" data-type="DATA" data-series="sports">
+      <article class="card series-card" data-cat="스포츠" data-type="DATA" data-series="sports">
         <a class="card-inner" href="projects/lee-watch/">
-          <div class="shot"><img src="https://raspos.github.io/lee_watch/photos/korea-2025-11-28-e51e34-800.webp" srcset="https://raspos.github.io/lee_watch/photos/korea-2025-11-28-e51e34-800.webp 800w, https://raspos.github.io/lee_watch/photos/korea-2025-11-28-e51e34-1600.webp 1600w" sizes="(max-width: 920px) 100vw, 66vw" alt="Hyunjung Lee rises for a jump shot in a Korea national team uniform" loading="lazy" style="object-position:center 12%"></div>
+          <div class="shot lee-watch-thumb">
+            <img src="../thumbs/magazine/lee-watch.webp" alt="" loading="lazy">
+            <div class="mag-label" aria-hidden="true"><strong>이현중 WATCH</strong><i></i><span>NBA까지, 한 경기씩.</span></div>
+          </div>
           <div class="body">
             <h3>LEE WATCH</h3>
             <p class="q">One game at a time, to the NBA.</p>
-            <p class="desc">Follow Hyunjung Lee's G League games and NBA journey. A predictive model trained on actual G League-to-NBA contract outcomes since 2017-18 updates his estimated chances of a two-way deal and an NBA contract, alongside rankings, probability drivers and model audits.</p>
+            <p class="desc">Follow Hyunjung Lee's G League games and NBA pursuit. A model trained on nine G League seasons estimates his two-way contract odds, with game-by-game changes, prospect rankings and published validation.</p>
           </div>
         </a>
         <div class="card-actions">
