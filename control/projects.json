@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-29",
+  "updated_at": "2026-11-30",
   "timezone": "Asia/Seoul",
   "status_refresh": "daily at 07:30 KST (GitHub Actions schedule is best-effort)",
   "note": "cadence는 실제 프로젝트 자동 실행 워크플로 설정이 아니라 공개된 갱신 주기·감시 기준입니다. 실제 주기는 각 프로젝트에서 변경해야 합니다.",
@@ -182,6 +182,17 @@
       "refresh_sla_hours": 36
     },
     {
+      "id": "lee-gpt",
+      "name": "이재명GPT",
+      "series": "archive",
+      "url": "https://raspos.github.io/lee-gpt/",
+      "repo": "raspos/lee-gpt",
+      "cadence": "daily",
+      "cadence_note": "GitHub Actions 하루 2회(09:00·21:00 KST) 발언·후속 정책 수집 후 재배포",
+      "visitor_source": "none",
+      "refresh_sla_hours": 36
+    },
+    {
       "id": "lee-x-tracker",
       "name": "이재명 X 트래커",
       "series": "archive",
@@ -241,9 +252,9 @@
       "name": "대한민국 자영업자로 살아남기",
       "series": "archive",
       "url": "https://raspos.github.io/self-employed-survival/",
-      "repo": null,
+      "repo": "raspos/self-employed-survival",
       "cadence": "manual",
-      "cadence_note": "확인된 자동 갱신 스케줄 없음",
+      "cadence_note": "수동 갱신 · GitHub Actions로 Pages 배포",
       "visitor_source": "none",
       "refresh_sla_hours": null
     },
@@ -332,17 +343,6 @@
       "repo": "raspos/korean-newsroom-mcp",
       "cadence": "manual",
       "cadence_note": "RC·통계 검증 후 수동 릴리스",
-      "visitor_source": "none",
-      "refresh_sla_hours": null
-    },
-    {
-      "id": "k-defense-watch",
-      "name": "K방산 워치",
-      "series": "planned",
-      "url": null,
-      "repo": null,
-      "cadence": "manual",
-      "cadence_note": "기획 단계 · 배포 전",
       "visitor_source": "none",
       "refresh_sla_hours": null
     }

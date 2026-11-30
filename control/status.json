@@ -126,6 +126,17 @@
         "html_url": "https://github.com/raspos/korean-newsroom-hub/actions/runs/46286928245"
       }
     },
+    "raspos/lee-gpt": {
+      "pushed_at": "2026-11-30T06:09:06Z",
+      "default_branch": "main",
+      "last_workflow": {
+        "name": "LEE GPT Automated Data Update & GitHub Pages Deploy",
+        "status": "in_progress",
+        "conclusion": null,
+        "created_at": "2026-11-30T06:46:47Z",
+        "html_url": "https://github.com/raspos/lee-gpt/actions/runs/46368786200"
+      }
+    },
     "raspos/lee_watch": {
       "pushed_at": "2026-11-30T00:44:24Z",
       "default_branch": "main",
@@ -214,6 +225,17 @@
         "html_url": "https://github.com/raspos/se-young-archive/actions/runs/45160336032"
       }
     },
+    "raspos/self-employed-survival": {
+      "pushed_at": "2026-11-25T01:25:37Z",
+      "default_branch": "main",
+      "last_workflow": {
+        "name": "테스트·배포 (GitHub Pages)",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-11-25T01:25:38Z",
+        "html_url": "https://github.com/raspos/self-employed-survival/actions/runs/45525667943"
+      }
+    },
     "raspos/seoul-apartment-tracker": {
       "pushed_at": "2026-11-26T00:24:00Z",
       "default_branch": "main",
@@ -227,8 +249,8 @@
     }
   },
   "coverage": {
-    "public_repositories_checked": 23,
-    "public_repositories_reported": 22
+    "public_repositories_checked": 25,
+    "public_repositories_reported": 24
   },
   "disclaimer": "Last workflow status is not a data quality certification."
 }

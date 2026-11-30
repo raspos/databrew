@@ -25,6 +25,7 @@ ALLOWED = {"raspos/" + p for p in (
     "honmaek-map", "balchik-imagination", "seoul-apartment-tracker",
     "korean-newsroom-hub", "korean-newsroom-mcp",
     "bok-governor", "sahoegwabudo", "lee_watch", "major-formula",
+    "lee-gpt", "self-employed-survival",
 )}
 def get(path):
     req = urllib.request.Request(API + path, headers={
