@@ -16,9 +16,13 @@ on:
       - .github/workflows/build-now.yml
   workflow_dispatch:
   schedule:
-    # Six staggered source checks daily, 01:23/05:23/09:23/13:23/17:23/21:23 KST.
-    # The source observation date is NEVER replaced with the check time.
-    - cron: "23 0,4,8,12,16,20 * * *"
+    # Source checks 18 times daily. GitHub's scheduler is best-effort and was seen
+    # skipping slots for many hours, so three staggered sets give it spare chances.
+    # Extra runs are harmless: nothing is committed unless the feed actually changed,
+    # and the observation date is NEVER replaced with the check time.
+    - cron: "23 0,4,8,12,16,20 * * *"   # 09:23/13:23/17:23/21:23/01:23/05:23 KST
+    - cron: "51 1,5,9,13,17,21 * * *"   # 10:51/14:51/18:51/22:51/02:51/06:51 KST
+    - cron: "37 2,6,10,14,18,22 * * *"  # 11:37/15:37/19:37/23:37/03:37/07:37 KST
 
 permissions:
   contents: write
