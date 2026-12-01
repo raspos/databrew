@@ -1,5 +1,22 @@
 [
   {
+    "id": "20261201-fx-watch",
+    "title": "수출은 신기록, 원화는 박스권…달러는 어디로 갔을까?",
+    "url": "articles/20261201-fx-watch/",
+    "outlet": "프로딴짓러",
+    "date": "2026-12-01",
+    "project": "fx-odds",
+    "tag": "FX워치",
+    "tagAuto": true,
+    "image": "thumbs/fx-odds.webp",
+    "summary": "10~11월 1320~1360원대에 머문 환율. FX워치의 7일·30일 예상 구간과 경상수지, 해외증권 투자, 기업 외화예금으로 박스권의 배경과 향후 변수를 살펴봅니다.",
+    "en": {
+      "title": "Record Exports, Range-Bound Won: Where Have the Dollars Gone?",
+      "outlet": "databrew",
+      "summary": "FX Watch's seven- and 30-day prediction intervals, portfolio flows and corporate foreign-currency deposits shed light on the won's recent trading range."
+    }
+  },
+  {
     "id": "20261129-lee-watch",
     "title": "26.6%에서 100%까지…이현중의 NBA 도전을 기록합니다",
     "url": "articles/20261129-lee-watch/",
