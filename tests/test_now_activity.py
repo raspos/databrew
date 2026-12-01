@@ -223,9 +223,39 @@ class NowBuildTests(unittest.TestCase):
         self.assertEqual(services["bok"]["last_success_at"], "2026-11-23T18:58:07+09:00")
         self.assertEqual(services["fx"]["state"], "ok")
         self.assertEqual(services["fx"]["lag_days"], 1)
-        for key in ("debt", "pay"):
-            self.assertEqual(services[key]["state"], "project")
-            self.assertIsNone(services[key]["observed_day"])
+        self.assertEqual(services["pay"]["state"], "project")
+        self.assertIsNone(services["pay"]["observed_day"])
+        # DEBT now has a verified daily reader; with no result it is a source error, never a project card.
+        self.assertEqual(services["debt"]["state"], "error")
+
+    def test_debt_uses_ranges_not_unverified_probabilities(self):
+        forecast = {
+            "as_of_date": "2026-11-27", "retrieved_at": "2026-12-01T00:39:00Z",
+            "current_yield": 4.94, "chg_1d_bp": 9.0,
+            "horizons": {
+                "7d": {"expected_range_80": [4.76, 5.12], "prob_up": 47.1, "surge_prob_25bp": 2.5},
+                "30d": {"expected_range_80": [4.58, 5.3], "prob_up": 42.0, "surge_prob_25bp": 15.1},
+                "90d": {"expected_range_80": [4.31, 5.57], "prob_up": 45.4, "surge_prob_25bp": 22.1},
+            },
+            "korea_bonds": {"as_of_date": "2026-11-27", "ktb_10y": {"yield": 3.832, "chg_1d_bp": 4.2},
+                            "spread_us10y_kr10y_bp": 110.8},
+        }
+        with patch.object(mod, "read_url", return_value=forecast):
+            result = mod.debt_update()
+        self.assertEqual(result["id"], "watch:debt:2026-11-27")
+        self.assertEqual(result["service"], "debt")
+        self.assertIn("4.94%", result["title"])
+        self.assertIn("4.58~5.30%", result["title"])
+        self.assertIn("4.31~5.57%", result["text"])
+        self.assertIn("3.832%", result["text"])
+        self.assertEqual(result["source_at"], "2026-12-01T09:39+09:00")
+        # Probabilities the service itself withholds ("모델 검증 중") must never leak into NOW.
+        for forbidden in ("47.1", "42.0", "45.4", "15.1", "22.1", "2.5%"):
+            self.assertNotIn(forbidden, result["text"])
+        bad = dict(forecast); bad["horizons"] = {"7d": {"expected_range_80": [5.0, 4.0]}}
+        with patch.object(mod, "read_url", return_value=bad):
+            with self.assertRaises(ValueError):
+                mod.debt_update()
 
     def test_source_status_separate_from_market_data(self):
         self.assertNotEqual(mod.SOURCE_STATUS, mod.OUTPUT)

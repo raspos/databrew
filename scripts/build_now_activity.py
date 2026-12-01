@@ -29,6 +29,7 @@ KST = dt.timezone(dt.timedelta(hours=9))
 BASE = {
     "bok": "https://bokwatch.pages.dev/",
     "fx": "https://raspos.github.io/fx-odds/",
+    "debt": "https://debtwatch.pages.dev/",
     "apt": "https://raspos.github.io/apt-watch/",
     "records": "https://raspos.github.io/seoul-apartment-tracker/",
 }
@@ -327,6 +328,70 @@ def fx_update() -> dict:
     }
 
 
+def debt_update() -> dict:
+    """DEBT워치: US 10Y yield and 80% expected ranges from the public forecast.json.
+
+    Only numbers the service itself publishes are used. The up/down and surge
+    probabilities are labelled "모델 검증 중 — 전망 확률 비공개" upstream, so they are
+    NEVER read here; the 80% expected ranges and market yields are.
+    """
+    j = read_url(BASE["debt"] + "data/forecast.json")
+    day = day_of(j["as_of_date"])
+    y, change = number(j.get("current_yield")), number(j.get("chg_1d_bp"))
+    if y is None or y <= 0:
+        raise ValueError("DEBT US 10Y yield missing")
+    ranges = {}
+    for key, label in (("7d", "7"), ("30d", "30"), ("90d", "90")):
+        interval = ((j.get("horizons") or {}).get(key) or {}).get("expected_range_80")
+        if (not isinstance(interval, list) or len(interval) != 2
+                or any(number(v) is None for v in interval)
+                or float(interval[0]) >= float(interval[1])):
+            raise ValueError("DEBT 80% range missing for " + label)
+        ranges[label] = [float(v) for v in interval]
+    w7 = ranges["7"][1] - ranges["7"][0]
+    w90 = ranges["90"][1] - ranges["90"][0]
+    korea = j.get("korea_bonds") or {}
+    k10 = number((korea.get("ktb_10y") or {}).get("yield"))
+    k10_change = number((korea.get("ktb_10y") or {}).get("chg_1d_bp"))
+    spread = number(korea.get("spread_us10y_kr10y_bp"))
+    pieces = [
+        f"{day} 기준 미국 10년 국채금리 {y:.2f}%",
+        (f"전일 대비 {change:+.0f}bp, {'금리 상승' if change > 0 else '금리 하락' if change < 0 else '동일 수준'}"
+         if change is not None else "전일 비교 수치는 원본 자료에서 확인 불가"),
+        f"7일 뒤 80% 예상 구간 {ranges['7'][0]:.2f}~{ranges['7'][1]:.2f}%",
+        f"30일 뒤 80% 예상 구간 {ranges['30'][0]:.2f}~{ranges['30'][1]:.2f}%",
+        f"90일 뒤 80% 예상 구간 {ranges['90'][0]:.2f}~{ranges['90'][1]:.2f}%",
+    ]
+    if w7 > 0:
+        pieces.append(f"90일 범위 폭 {w90 * 100:.0f}bp는 7일 범위 {w7 * 100:.0f}bp보다 {w90 / w7:.1f}배 넓은 모습")
+    if k10 is not None:
+        kr_day = day_of(korea.get("as_of_date") or day)
+        kr_text = f"한국 국고채 10년물 {k10:.3f}%"
+        if kr_day != day:
+            kr_text += f"({kr_day} 기준)"
+        if k10_change is not None:
+            kr_text += f", 전일 대비 {k10_change:+.1f}bp"
+        pieces.append(kr_text)
+    if spread is not None:
+        pieces.append(f"한·미 10년 금리차 {spread:.1f}bp")
+    pieces.append("예상 구간은 모형이 계산한 범위이며 금리의 방향을 예언하는 수치가 아닌 특성")
+    retrieved = str(j.get("retrieved_at") or "")
+    try:
+        source_at = (dt.datetime.fromisoformat(retrieved.replace("Z", "+00:00"))
+                     .astimezone(KST).isoformat(timespec="minutes"))
+    except ValueError:
+        source_at = day
+    return {
+        "id": "watch:debt:" + day, "service": "debt", "day": day,
+        "source_at": source_at,
+        "title": f"DEBT워치 | 미국 10년물 {y:.2f}% · 30일 예상범위 {ranges['30'][0]:.2f}~{ranges['30'][1]:.2f}%",
+        "text": prose(pieces), "sentence_count": len(pieces),
+        "source": "DEBT워치 · 미국 재무부 CMT 10년 금리",
+        "url": BASE["debt"],
+        "note": "전망 확률은 모형 검증 중이라 사용하지 않고 80% 예상 구간만 보입니다. 구간은 예측치이며 실제와 다를 수 있음.",
+    }
+
+
 def apt_update() -> dict:
     j = read_url(BASE["apt"] + "data.json")
     n, market = j.get("negoIndex") or {}, j.get("market") or {}
@@ -499,17 +564,18 @@ def collect_stories() -> list[dict]:
 SOURCES = [
     ("bok", bok_update),
     ("fx", fx_update),
+    ("debt", debt_update),
     ("apt", apt_update),
     ("records", records_update),
 ]
 
-# Only these four services currently publish a verified, documented daily
-# JSON schema. DEBT and PAY remain valid WATCH services, but do not imply a
-# daily reading until their public release endpoints have been audited.
+# These services publish a verified, documented JSON schema that is read daily.
+# PAY remains a valid WATCH service, but it does not imply a daily reading until
+# its public release endpoints have been audited (its data changes monthly).
 WATCH_CATALOG = [
     ("bok", "BOK워치", BASE["bok"], "daily"),
     ("fx", "FX워치", BASE["fx"], "daily"),
-    ("debt", "DEBT워치", "https://debtwatch.pages.dev/", "project"),
+    ("debt", "DEBT워치", "https://debtwatch.pages.dev/", "daily"),
     ("pay", "PAY워치", "https://raspos.github.io/pay-watch/", "project"),
     ("apt", "APT워치", BASE["apt"], "daily"),
     ("records", "서울 아파트 신고가", BASE["records"], "daily"),
