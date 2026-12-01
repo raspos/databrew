@@ -1,5 +1,22 @@
 [
   {
+    "id": "20261201-bokwatch",
+    "title": "추가 인상을 예고한 한은, 인하 가능성을 반영하기 시작한 시장",
+    "url": "articles/20261201-bokwatch/",
+    "outlet": "프로딴짓러",
+    "date": "2026-12-01",
+    "project": "bokwatch",
+    "tag": "BOK워치",
+    "tagAuto": true,
+    "image": "thumbs/bokwatch.webp",
+    "summary": "한은의 추가 긴축 메시지에도 BOK워치의 내년 1월 금통위 모형에 인하 확률이 등장했습니다. 11월 30일 종가 기준 인상 30.7%, 동결 64.6%, 인하 4.8%.",
+    "en": {
+      "title": "The BOK Signals More Hikes, but a Rate-Cut Scenario Appears",
+      "outlet": "databrew",
+      "summary": "BOK Watch's experimental model estimates a 4.8% chance of a January rate cut despite hawkish guidance."
+    }
+  },
+  {
     "id": "20261201-fx-watch",
     "title": "수출은 신기록, 원화는 박스권…달러는 어디로 갔을까?",
     "url": "articles/20261201-fx-watch/",
