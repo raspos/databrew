@@ -1,5 +1,22 @@
 [
   {
+    "id": "20261202-self-employed",
+    "title": "호황인데 불황인 대한민국…자영업자로 살아남기",
+    "url": "articles/20261202-self-employed/",
+    "outlet": "프로딴짓러",
+    "date": "2026-12-02",
+    "project": "self-employed",
+    "tag": "자영업자로 살아남기",
+    "tagAuto": true,
+    "image": "thumbs/magazine/self-employed.webp",
+    "summary": "반도체 호황에도 냉랭한 골목상권. K자형 성장과 긴축의 부담을 짚고, 36개월 자영업 경영 시뮬레이션을 소개합니다.",
+    "en": {
+      "title": "Boom and Bust in the Same Economy: Surviving as a Small Business Owner in Korea",
+      "outlet": "databrew",
+      "summary": "A semiconductor boom contrasts with struggling local businesses. A 36-month simulation explores the realities of running a small business amid K-shaped growth and monetary tightening."
+    }
+  },
+  {
     "id": "20261201-bokwatch",
     "title": "추가 인상을 예고한 한은, 인하 가능성을 반영하기 시작한 시장",
     "url": "articles/20261201-bokwatch/",
