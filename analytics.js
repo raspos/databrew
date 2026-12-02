@@ -19,7 +19,7 @@
     g.setAttribute('data-goatcounter', 'https://' + GC_CODE + '.goatcounter.com/count'); document.head.appendChild(g);
   }
   if (typeof fetch !== 'function') return;
-  var key = 'databrew_pv_' + pageKey(), flag = 'pv_' + key, hit = location.hostname === 'raspos.github.io';
+  var key = 'databrew_pv_' + pageKey(), flag = 'pv_' + key, hit = /^(raspos\.github\.io|(www\.)?databrew\.co\.kr)$/.test(location.hostname);
   try { if (sessionStorage.getItem(flag)) hit = false; } catch (e) {}
   fetch(API + (hit ? 'hit/' : 'get/') + key, { cache: 'no-store' })
     .then(function (r) { return r.json(); })

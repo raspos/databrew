@@ -51,7 +51,7 @@
   var els = document.querySelectorAll('[data-hub-views]');
   if (!els.length || typeof fetch !== 'function') return;
   var KEY = 'raspos_databrew_hub_total_v1', API = 'https://countapi.mileshilliard.com/api/v1/';
-  var hit = location.hostname === 'raspos.github.io';
+  var hit = /^(raspos\.github\.io|(www\.)?databrew\.co\.kr)$/.test(location.hostname);
   try { if (sessionStorage.getItem('databrew_hub_counted')) hit = false; } catch (e) {}
   fetch(API + (hit ? 'hit/' : 'get/') + KEY, { cache: 'no-store' })
     .then(function (r) { return r.json(); })

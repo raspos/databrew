@@ -10,7 +10,7 @@
 
 오스트리아 경제를 읽던 그날, 이런 생각이 들었습니다. '아, 이런 게 다 사회과 부도에 나오던 이야기인데. 지금의 데이터로 다시 만들면 어떨까?'
 
-![사회과부도 세계지도 첫 화면](https://raspos.github.io/databrew/shots/sahoegwabudo.jpg)
+![사회과부도 세계지도 첫 화면](https://databrew.co.kr/shots/sahoegwabudo.jpg)
 
 ## 세계지도를 펼치면 195개국이 열린다
 

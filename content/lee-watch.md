@@ -2,7 +2,7 @@
 
 **분야** SPORTS · **유형** DATA · **상태** PUBLIC
 **서비스** https://raspos.github.io/lee_watch/
-**프로젝트 상세** https://raspos.github.io/databrew/projects/lee-watch/
+**프로젝트 상세** https://databrew.co.kr/projects/lee-watch/
 
 ## 한 줄 소개
 

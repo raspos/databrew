@@ -28,7 +28,7 @@ ARTICLES = ROOT / "articles.json"
 KST = dt.timezone(dt.timedelta(hours=9))
 BASE = {
     "bok": "https://bokwatch.pages.dev/",
-    "fx": "https://raspos.github.io/fx-odds/",
+    "fx": "https://fx.databrew.co.kr/",
     "debt": "https://debtwatch.pages.dev/",
     "apt": "https://raspos.github.io/apt-watch/",
     "records": "https://raspos.github.io/seoul-apartment-tracker/",
@@ -101,8 +101,8 @@ def parse_projects() -> list[dict]:
             "name": name,
             "description": (clean(q.group(1)) if q else clean(desc.group(1)) if desc else "")[:260],
             "series": series.group(1) if series else "archive",
-            "project_url": "https://raspos.github.io/databrew/projects/" + slug + "/",
-            "url": html.unescape(service.group(1)) if service else "https://raspos.github.io/databrew/projects/" + slug + "/",
+            "project_url": "https://databrew.co.kr/projects/" + slug + "/",
+            "url": html.unescape(service.group(1)) if service else "https://databrew.co.kr/projects/" + slug + "/",
             "thumbnail": ("../" + html.unescape(art.group(1))) if art else "",
             "paused": slug == "lee-jae-myung-x" or name == "이재명 X 트래커",
             "story": editorial.get(slug, ""),
@@ -554,7 +554,7 @@ def collect_stories() -> list[dict]:
             continue
         out.append({
             "id": ident, "day": day, "title": title,
-            "url": path if path.startswith("http") else "https://raspos.github.io/databrew/" + path,
+            "url": path if path.startswith("http") else "https://databrew.co.kr/" + path,
             "project": article.get("project"), "summary_lines": lines,
             "summary_source": "editorial" if ident in curated or article.get("now_summary") else "source_extract",
         })

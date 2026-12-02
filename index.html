@@ -5,25 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>dataBREW(데이터브루) — AI·데이터 저널리즘 프로젝트 29개</title>
 <meta name="description" content="WATCH·CRAFT·SPORTS 세 시리즈로 만든 29개 데이터저널리즘 프로젝트 허브. 시장을 숫자로 읽고, 현실을 게임으로 플레이하고, 스포츠를 기록으로 읽습니다.">
-<link rel="canonical" href="https://raspos.github.io/databrew/">
-<link rel="alternate" hreflang="ko" href="https://raspos.github.io/databrew/">
-<link rel="alternate" hreflang="en" href="https://raspos.github.io/databrew/en/">
-<link rel="alternate" hreflang="x-default" href="https://raspos.github.io/databrew/">
+<link rel="canonical" href="https://databrew.co.kr/">
+<link rel="alternate" hreflang="ko" href="https://databrew.co.kr/">
+<link rel="alternate" hreflang="en" href="https://databrew.co.kr/en/">
+<link rel="alternate" hreflang="x-default" href="https://databrew.co.kr/">
 <meta name="robots" content="index, follow">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "databrew", "alternateName": ["데이터브루", "data BREW"], "url": "https://raspos.github.io/databrew/", "inLanguage": "ko-KR", "description": "WATCH·CRAFT·SPORTS 세 시리즈로 만든 29개 데이터저널리즘 프로젝트 허브. 시장을 숫자로 읽고, 현실을 게임으로 플레이하고, 스포츠를 기록으로 읽습니다.", "author": {"@type": "Person", "name": "프로딴짓러", "url": "https://www.facebook.com/rough1020"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "databrew", "alternateName": ["데이터브루", "data BREW"], "url": "https://databrew.co.kr/", "inLanguage": "ko-KR", "description": "WATCH·CRAFT·SPORTS 세 시리즈로 만든 29개 데이터저널리즘 프로젝트 허브. 시장을 숫자로 읽고, 현실을 게임으로 플레이하고, 스포츠를 기록으로 읽습니다.", "author": {"@type": "Person", "name": "프로딴짓러", "url": "https://www.facebook.com/rough1020"}}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="databrew">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="databrew — 데이터로 내린 풍미깊은 뉴스">
 <meta property="og:description" content="WATCH·CRAFT·SPORTS 세 시리즈로 만든 29개 데이터저널리즘 프로젝트 허브. 시장을 숫자로 읽고, 현실을 게임으로 플레이하고, 스포츠를 기록으로 읽습니다.">
-<meta property="og:url" content="https://raspos.github.io/databrew/">
-<meta property="og:image" content="https://raspos.github.io/databrew/og.png">
+<meta property="og:url" content="https://databrew.co.kr/">
+<meta property="og:image" content="https://databrew.co.kr/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="databrew — 데이터로 내린 풍미깊은 뉴스">
 <meta name="twitter:description" content="WATCH·CRAFT·SPORTS 세 시리즈로 만든 29개 데이터저널리즘 프로젝트 허브. 시장을 숫자로 읽고, 현실을 게임으로 플레이하고, 스포츠를 기록으로 읽습니다.">
-<meta name="twitter:image" content="https://raspos.github.io/databrew/og.png">
+<meta name="twitter:image" content="https://databrew.co.kr/og.png">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -676,7 +676,7 @@ html { scroll-behavior: smooth; }
         </a>
         <div class="card-actions">
           <a class="btn-detail" href="projects/fx-odds/">자세히 보기</a>
-          <a class="btn-service" href="https://raspos.github.io/fx-odds/" target="_blank" rel="noopener">서비스 열기 ↗</a>
+          <a class="btn-service" href="https://fx.databrew.co.kr/" target="_blank" rel="noopener">서비스 열기 ↗</a>
         </div>
       </article>
       <article class="card series-card" data-cat="경제" data-type="DATA" data-series="watch">
@@ -1277,7 +1277,7 @@ html { scroll-behavior: smooth; }
   var KEY = 'raspos_databrew_hub_total_v1', API = 'https://countapi.mileshilliard.com/api/v1/';
   var els = document.querySelectorAll('[data-hub-views]');
   if (!els.length || typeof fetch !== 'function') return;
-  var hit = location.hostname === 'raspos.github.io';
+  var hit = /^(raspos\.github\.io|(www\.)?databrew\.co\.kr)$/.test(location.hostname);
   try { if (sessionStorage.getItem('databrew_hub_counted')) hit = false; } catch (e) {}
   fetch(API + (hit ? 'hit/' : 'get/') + KEY, { cache: 'no-store' })
     .then(function (r) { return r.json(); })

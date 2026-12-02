@@ -185,7 +185,7 @@ class NowBuildTests(unittest.TestCase):
         for item in payload["stories"]:
             self.assertTrue(4 <= len(item["summary_lines"]) <= 5)
         self.assertEqual({w["service"] for w in payload["watch"]},
-                         {"bok", "fx", "apt", "records"})
+                         {"bok", "fx", "debt", "apt", "records"})
         for post in payload["watch"]:
             self.assertGreaterEqual(post["sentence_count"], 5)
             self.assertGreaterEqual(len(post["text"].split(". ")), 5)

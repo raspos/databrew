@@ -1,7 +1,7 @@
 # FX워치 — 환율의 확률과 압력을 읽다
 
 **유형** DATA · **분야** 경제 · **상태** PUBLIC (v0.3.0)
-**서비스** https://raspos.github.io/fx-odds/
+**서비스** https://fx.databrew.co.kr/
 
 ---
 

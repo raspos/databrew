@@ -38,7 +38,7 @@ The `Build databrew NOW daily feed` GitHub Action checks sources **six times dai
 | NOW item | Input | Observation-date rule |
 | --- | --- | --- |
 | BOK워치 | BOK `meta.json` + dated `snapshots/YYYY-MM-DD.json` | **50% 1-month synthetic KOFR OIS + 50% 91-day monetary stabilization bond (통안증권 91일)**; 91-day model uses BOK's `min_hike` method with all in-tenor policy meetings; CD91 original result is a calibration-only cross-check |
-| FX워치 | `https://raspos.github.io/fx-odds/data/latest.json` | `base_date` (ECOS reference rate; never call it the 15:30 closing price) |
+| FX워치 | `https://fx.databrew.co.kr/data/latest.json` | `base_date` (ECOS reference rate; never call it the 15:30 closing price) |
 | APT워치 | `https://raspos.github.io/apt-watch/data.json` | `negoIndex.asOf` or asking last success; withhold numeric index if verification is held |
 | 서울 아파트 신고가 | `https://raspos.github.io/seoul-apartment-tracker/data/{meta.json,daily.json.gz}` | `snapshotDate`; show the last 30 *contract dates*' records and delayed-reporting caveat |
 | Existing and new projects | Current `index.html` project cards | Old projects have no invented launch date; newly detected projects get first-seen timestamp |
@@ -117,7 +117,7 @@ Every WATCH, STORY and PROJECT entry now has a `댓글` button and a `공유` bu
 ### Share
 
 - `공유` opens per-post links to **Threads, X, Facebook** and a **copy-link** action; mobile browsers that support the Web Share API also show `다른 앱으로 공유` (which can offer KakaoTalk when available).
-- Shared links point to the exact NOW entry, e.g. `https://raspos.github.io/databrew/now/?filter=watch&item=watch%3Abok%3A2026-11-20`. The existing NOW deep-link handler selects the correct tab, expands the feed if needed and scrolls to the entry.
+- Shared links point to the exact NOW entry, e.g. `https://databrew.co.kr/now/?filter=watch&item=watch%3Abok%3A2026-11-20`. The existing NOW deep-link handler selects the correct tab, expands the feed if needed and scrolls to the entry.
 - No Threads, X, Facebook or Kakao SDK keys are needed to display these links. All third-party share composers require the **reader** to complete posting; databrew does not publish using the reader's account.
 - Open Graph crawlers on this static GitHub Pages site see the general NOW page metadata rather than a different title/image for every query-parameter deep link. Per-post social cards require generated static permalinks or a server-side OG metadata endpoint. The title is still prefilled for Threads and X.
 
@@ -127,7 +127,7 @@ This is a GitHub Pages static site with no authenticated database. Instead of di
 
 1. The repository owner must install and authorize the [utterances GitHub App](https://github.com/apps/utterances) for **`raspos/databrew`** (select only this repository). This action requires an interactive GitHub administrator approval; the deployment cannot silently install an app on the owner's behalf.
 2. Confirm **GitHub Issues** are enabled under the [repository's General settings](https://github.com/raspos/databrew/settings) (Features → Issues).
-3. Open [NOW](https://raspos.github.io/databrew/now/), choose any WATCH, STORY or PROJECT card and press `댓글`. The first real reader comment creates an issue automatically. Each item is mapped by the permanent identity `databrew-now:<post type>:<post id>`, **not** by the changing order of the feed or the shared page pathname.
+3. Open [NOW](https://databrew.co.kr/now/), choose any WATCH, STORY or PROJECT card and press `댓글`. The first real reader comment creates an issue automatically. Each item is mapped by the permanent identity `databrew-now:<post type>:<post id>`, **not** by the changing order of the feed or the shared page pathname.
 4. Visitors must authorize GitHub through utterances before posting. The discussion and replies are stored publicly as GitHub issues. Moderation is available in [databrew Issues](https://github.com/raspos/databrew/issues), including removing inappropriate comments and locking threads. Anonymous comments are not supported.
 5. The external utterances script and iframe are **lazy-loaded only when a user clicks** a comment button; they are not loaded for every card or on initial page view. At most one comment drawer is open at a time. Theme changes update the active iframe.
 6. Share buttons work immediately without the GitHub App. Until steps 1–2 are completed, the comments area may show an utterances access/configuration error: **do not claim live comment submission has been verified**. The GitHub App installation and a real end-to-end comment test are still required.
