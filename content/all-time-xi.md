@@ -1,7 +1,7 @@
 # 올타임 베스트 11 (ALL-TIME XI)
 
 **유형** EXPERIENCE · **분야** 스포츠 · **시리즈** 스포츠 시리즈 · **상태** PUBLIC
-**서비스** https://all-time-xi.vercel.app/
+**서비스** https://xi.databrew.co.kr/
 
 ---
 

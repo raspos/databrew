@@ -176,7 +176,7 @@
       "description": "역대 최강의 베스트 11을 만들어라.",
       "series": "sports",
       "project_url": "https://databrew.co.kr/projects/all-time-xi/",
-      "url": "https://all-time-xi.vercel.app/",
+      "url": "https://xi.databrew.co.kr/",
       "thumbnail": "../thumbs/magazine/all-time-xi.webp",
       "paused": false,
       "story": "펠레와 메시를 같은 팀에 세운다면 어떤 전술이 어울릴까. 국가대표 A매치 기록을 바탕으로 나라와 포메이션을 고르고 역대 베스트 11을 만드는 전술판입니다. 완성한 팀은 이미지와 링크로 공유할 수 있습니다.",
