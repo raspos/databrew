@@ -1,7 +1,7 @@
 # CHIP CYCLE
 
 **유형** DATA · **분야** 경제·산업 · **상태** PUBLIC  
-**서비스** https://chip-cycle-3xdv.vercel.app/
+**서비스** https://chip.databrew.co.kr/
 
 ---
 

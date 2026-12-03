@@ -1,7 +1,7 @@
 # 비비고지수
 
 **유형** DATA · **분야** 경제 · **상태** PUBLIC (2026 에디션)
-**서비스** https://bibigo-mandu-index.raspos.chatgpt.site/
+**서비스** https://bibigo.databrew.co.kr/
 
 ---
 

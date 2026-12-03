@@ -1,7 +1,7 @@
 # 경제학자의 도구상자
 
 **유형** INTELLIGENCE · **분야** 경제 · **상태** PUBLIC
-**서비스** https://nobel-world-economy.raspos.chatgpt.site/
+**서비스** https://nobel.databrew.co.kr/
 
 ---
 
