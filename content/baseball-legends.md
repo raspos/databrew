@@ -1,7 +1,7 @@
 # 추강대엽+김
 
 **유형** EXPERIENCE · **분야** 스포츠 · **상태** PUBLIC
-**서비스** https://claude.ai/artifact/5TfAtFKNjDAF9kJ1dWnPaa
+**서비스** https://baseball.databrew.co.kr/
 
 ---
 

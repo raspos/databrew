@@ -1,7 +1,7 @@
 # 이재명 X 트래커
 
 **유형** INTELLIGENCE · **분야** 정치 · **상태** PUBLIC  
-**서비스** https://lee-x-tracker.raspos.chatgpt.site/
+**서비스** https://leex.databrew.co.kr/
 
 ---
 
