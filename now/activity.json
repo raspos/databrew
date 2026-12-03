@@ -306,7 +306,7 @@
       "description": "대한민국은 세계 몇 등일까. 우리가 생각하는 한국과 숫자가 보여주는 한국이 얼마나 다른지 확인합니다.",
       "series": "archive",
       "project_url": "https://databrew.co.kr/projects/korea-ranked/",
-      "url": "https://korea-ranked.vercel.app/",
+      "url": "https://ranked.databrew.co.kr/",
       "thumbnail": "../thumbs/magazine/korea-ranked.webp",
       "paused": false,
       "story": "대한민국은 세계 몇 위일까. 세계은행·OECD 등 국제기구의 공식 통계로 한국의 경제·기술·사회·스포츠 순위를 비교합니다. 나라별 비교와 과거 타임라인으로 잘하는 것과 부족한 것을 함께 살펴봅니다.",

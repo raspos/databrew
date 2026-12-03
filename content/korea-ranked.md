@@ -1,7 +1,7 @@
 # 국뽕의 과학
 
 **유형** DATA · **분야** 사회 · **상태** PUBLIC  
-**서비스** https://korea-ranked.vercel.app/
+**서비스** https://ranked.databrew.co.kr/
 
 ---
 
