@@ -1,7 +1,7 @@
 # APT워치 — 서울 아파트 시장심리지수
 
 **유형** DATA · **분야** 경제 · **시리즈** 워치 시리즈 · **상태** PUBLIC
-**서비스** https://raspos.github.io/apt-watch/
+**서비스** https://apt.databrew.co.kr/
 
 ---
 

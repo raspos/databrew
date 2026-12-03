@@ -65,7 +65,7 @@ E-WAR가 추정한 허인서의 2027년 기대 WAR는 2.57입니다. 올해 실�
 협상 도우미는 적정 연봉을 정답처럼 제시하는 대신, 양측이 활용할 수 있는 객관적인 비교 자료를 제공합니다.
 
 E-WAR 협상 도우미
-[https://raspos.github.io/e-war/#/negotiate](https://raspos.github.io/e-war/#/negotiate)
+[https://ewar.databrew.co.kr/#/negotiate](https://ewar.databrew.co.kr/#/negotiate)
 
 그렇다면 연봉과 실제 성적은 얼마나 밀접한 관계가 있을까요?
 

@@ -1,7 +1,7 @@
 # 서울 아파트 신고가 트래커
 
 **유형** DATA · **분야** 경제 · **상태** PUBLIC
-**서비스** https://raspos.github.io/seoul-apartment-tracker/
+**서비스** https://records.databrew.co.kr/
 **자료 출처** 국토교통부 실거래가(공공데이터포털) https://www.data.go.kr/data/15126468/openapi.do
 
 ---

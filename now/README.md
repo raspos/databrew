@@ -39,8 +39,8 @@ The `Build databrew NOW daily feed` GitHub Action checks sources **six times dai
 | --- | --- | --- |
 | BOK워치 | BOK `meta.json` + dated `snapshots/YYYY-MM-DD.json` | **50% 1-month synthetic KOFR OIS + 50% 91-day monetary stabilization bond (통안증권 91일)**; 91-day model uses BOK's `min_hike` method with all in-tenor policy meetings; CD91 original result is a calibration-only cross-check |
 | FX워치 | `https://fx.databrew.co.kr/data/latest.json` | `base_date` (ECOS reference rate; never call it the 15:30 closing price) |
-| APT워치 | `https://raspos.github.io/apt-watch/data.json` | `negoIndex.asOf` or asking last success; withhold numeric index if verification is held |
-| 서울 아파트 신고가 | `https://raspos.github.io/seoul-apartment-tracker/data/{meta.json,daily.json.gz}` | `snapshotDate`; show the last 30 *contract dates*' records and delayed-reporting caveat |
+| APT워치 | `https://apt.databrew.co.kr/data.json` | `negoIndex.asOf` or asking last success; withhold numeric index if verification is held |
+| 서울 아파트 신고가 | `https://records.databrew.co.kr/data/{meta.json,daily.json.gz}` | `snapshotDate`; show the last 30 *contract dates*' records and delayed-reporting caveat |
 | Existing and new projects | Current `index.html` project cards | Old projects have no invented launch date; newly detected projects get first-seen timestamp |
 | STORIES | Current `articles.json`, article source HTML, and `now/story-summaries.json` | 4–5 line verified editorial summary; new articles fall back to 4–5 literal source excerpts, not AI guesses |
 | Threads | Existing `threads.json` | Meta's own timestamp, once the user authenticates |

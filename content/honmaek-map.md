@@ -1,7 +1,7 @@
 # 혼맥의 지도 — 대한민국 기업 가문 연결망
 
 **유형** INTELLIGENCE · **분야** 경제 · **상태** PUBLIC
-**서비스** https://raspos.github.io/honmaek-map/
+**서비스** https://honmaek.databrew.co.kr/
 
 ---
 

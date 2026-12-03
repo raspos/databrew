@@ -27,7 +27,7 @@ def activity(version="1"):
         "watch": [{
             "id": "watch:apt:2026-11-21", "day": "2026-11-21",
             "title": "APT워치 | 호가와 실거래 괴리 변화", "text": watch_text,
-            "url": "https://raspos.github.io/apt-watch/",
+            "url": "https://apt.databrew.co.kr/",
         }],
         "stories": [{
             "id": "story-1", "day": "2026-11-20", "title": "검증된 기사",

@@ -1,7 +1,7 @@
 # E-WAR — 기대를 뛰어넘은 선수들
 
 **유형** DATA · **분야** 스포츠 · **상태** PUBLIC (KBO 2026 시즌)
-**서비스** https://raspos.github.io/e-war/
+**서비스** https://ewar.databrew.co.kr/
 
 ---
 

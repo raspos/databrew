@@ -1,7 +1,7 @@
 # 기업 모멘텀 랭킹
 
 **유형** DATA · **분야** 경제 · **상태** PUBLIC (잠정 순위)  
-**서비스** https://raspos.github.io/korea-corporate-scorecard/
+**서비스** https://scorecard.databrew.co.kr/
 
 ---
 

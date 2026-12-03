@@ -1,7 +1,7 @@
 # 한은 총재 (BOK GOVERNOR) — 금리는 당신이 결정한다. 그 대가는 경제가 치른다.
 
 **유형** EXPERIENCE · **분야** 게임 · **상태** PUBLIC
-**서비스** https://raspos.github.io/bok-governor/
+**서비스** https://governor.databrew.co.kr/
 
 ---
 

@@ -1,7 +1,7 @@
 # 발칙한 상상 — 한국과 일본이 하나의 나라가 된다면?
 
 **유형** EXPERIENCE · **분야** 정치 · **상태** PUBLIC
-**서비스** https://raspos.github.io/balchik-imagination/
+**서비스** https://balchik.databrew.co.kr/
 
 ---
 

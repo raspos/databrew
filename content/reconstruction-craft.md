@@ -1,7 +1,7 @@
 # 재건축 크래프트 (RECONSTRUCTION CRAFT) — 시공사 수주전쟁
 
 **유형** EXPERIENCE · **분야** 게임 · **시리즈** 크래프트 시리즈 · **상태** PUBLIC
-**서비스** https://raspos.github.io/reconstruction-craft/
+**서비스** https://reconstruction.databrew.co.kr/
 
 ---
 

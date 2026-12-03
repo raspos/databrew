@@ -1,7 +1,7 @@
 # THE SE YOUNG ARCHIVE — 안세영, 기록의 코트
 
 **유형** INTELLIGENCE · **분야** 스포츠 · **상태** PUBLIC
-**서비스** https://raspos.github.io/se-young-archive/
+**서비스** https://seyoung.databrew.co.kr/
 
 ---
 

@@ -1,7 +1,7 @@
 # 홍담 크래프트 (HONGDAM CRAFT) — 기사 막기 전쟁
 
 **유형** EXPERIENCE · **분야** 게임 · **시리즈** 크래프트 시리즈 · **상태** PUBLIC
-**서비스** https://raspos.github.io/hongdam-craft/
+**서비스** https://hongdam.databrew.co.kr/
 
 ---
 

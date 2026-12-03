@@ -1,8 +1,8 @@
 # PAY워치 — 내 친구는 얼마 벌까?
 
 **유형** DATA · **분야** 경제 · **상태** PUBLIC (2026-11-07 공개, 방법론 버전 0.4.0-stage4)
-**서비스** https://raspos.github.io/pay-watch/
-**방법론** https://raspos.github.io/pay-watch/methodology.html
+**서비스** https://pay.databrew.co.kr/
+**방법론** https://pay.databrew.co.kr/methodology.html
 
 ---
 

@@ -38,7 +38,7 @@
     {
       "id": "pay",
       "name": "PAY워치",
-      "url": "https://raspos.github.io/pay-watch/",
+      "url": "https://pay.databrew.co.kr/",
       "mode": "project",
       "state": "project",
       "observed_day": null,
@@ -49,7 +49,7 @@
     {
       "id": "apt",
       "name": "APT워치",
-      "url": "https://raspos.github.io/apt-watch/",
+      "url": "https://apt.databrew.co.kr/",
       "mode": "daily",
       "state": "ok",
       "observed_day": "2026-11-30",
@@ -60,7 +60,7 @@
     {
       "id": "records",
       "name": "서울 아파트 신고가",
-      "url": "https://raspos.github.io/seoul-apartment-tracker/",
+      "url": "https://records.databrew.co.kr/",
       "mode": "daily",
       "state": "ok",
       "observed_day": "2026-12-03",

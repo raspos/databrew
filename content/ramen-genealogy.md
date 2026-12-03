@@ -1,7 +1,7 @@
 # 라면의 계보 — 한국 라면 60년, 맛의 파벌·분열·집권 계보도
 
 **유형** INTELLIGENCE · **분야** 사회 · **상태** PUBLIC
-**서비스** https://raspos.github.io/ramen-genealogy/#/
+**서비스** https://ramen.databrew.co.kr/#/
 
 ---
 

@@ -30,8 +30,8 @@ BASE = {
     "bok": "https://bok.databrew.co.kr/",
     "fx": "https://fx.databrew.co.kr/",
     "debt": "https://debt.databrew.co.kr/",
-    "apt": "https://raspos.github.io/apt-watch/",
-    "records": "https://raspos.github.io/seoul-apartment-tracker/",
+    "apt": "https://apt.databrew.co.kr/",
+    "records": "https://records.databrew.co.kr/",
 }
 # Public Pages builds can lag the already committed, fully published source JSON.
 # Check only the owner's canonical GitHub repo as an alternate dated release.
@@ -576,7 +576,7 @@ WATCH_CATALOG = [
     ("bok", "BOK워치", BASE["bok"], "daily"),
     ("fx", "FX워치", BASE["fx"], "daily"),
     ("debt", "DEBT워치", "https://debt.databrew.co.kr/", "daily"),
-    ("pay", "PAY워치", "https://raspos.github.io/pay-watch/", "project"),
+    ("pay", "PAY워치", "https://pay.databrew.co.kr/", "project"),
     ("apt", "APT워치", BASE["apt"], "daily"),
     ("records", "서울 아파트 신고가", BASE["records"], "daily"),
 ]

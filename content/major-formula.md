@@ -1,7 +1,7 @@
 # 메이저의 공식 (THE MAJOR FORMULA) — 우승에는 공식이 있는가.
 
 **유형** INTELLIGENCE · **분야** 스포츠 · **상태** PUBLIC
-**서비스** https://raspos.github.io/major-formula/
+**서비스** https://major.databrew.co.kr/
 
 ---
 

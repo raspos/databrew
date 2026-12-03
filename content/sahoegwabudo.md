@@ -1,7 +1,7 @@
 # 사회과부도 — 세계를 펼치다. 숫자로 발견하다.
 
 **유형** INTELLIGENCE · **분야** 사회 · **상태** PUBLIC (MVP 0.1)
-**서비스** https://raspos.github.io/sahoegwabudo/
+**서비스** https://atlas.databrew.co.kr/
 
 ---
 
