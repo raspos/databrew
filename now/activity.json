@@ -236,6 +236,19 @@
       "is_new": false
     },
     {
+      "id": "lee-gpt",
+      "name": "이재명GPT",
+      "description": "대통령의 말은 취임 이후 어떻게 이어지고 달라졌을까?",
+      "series": "archive",
+      "project_url": "https://databrew.co.kr/projects/lee-gpt/",
+      "url": "https://leegpt.databrew.co.kr/",
+      "thumbnail": "../thumbs/magazine/lee-gpt.webp",
+      "paused": false,
+      "story": "대통령의 말은 취임 이후 어떻게 이어지고 달라졌을까. 이재명GPT는 공개 발언을 주제별 타임라인으로 모으고 원문을 연결합니다. 말의 변화와 일관성, 말과 행동도 함께 살펴봅니다.",
+      "first_seen": "2026-12-03T22:48:04+09:00",
+      "is_new": true
+    },
+    {
       "id": "ramen-genealogy",
       "name": "라면의 계보",
       "description": "1963년부터 오늘까지, 한국 라면은 어떻게 갈라졌을까? 정당 계보도처럼 그린 라면 60년입니다.",
@@ -940,5 +953,5 @@
       "summary_source": "editorial"
     }
   ],
-  "updated_at": "2026-12-03T22:35:36+09:00"
+  "updated_at": "2026-12-03T22:48:04+09:00"
 }
