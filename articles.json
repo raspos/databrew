@@ -1,5 +1,22 @@
 [
   {
+    "id": "20261203-e-war",
+    "title": "구자욱의 308억원, 거품일까요?",
+    "url": "articles/20261203-e-war/",
+    "outlet": "프로딴짓러",
+    "date": "2026-12-03",
+    "project": "e-war",
+    "tag": "E-WAR",
+    "tagAuto": true,
+    "image": "thumbs/e-war.webp",
+    "summary": "프로야구의 산업 성장과 선수 보상, FA 시장 규모, E-WAR로 분석한 구자욱의 생산성을 통해 308억원 계약의 경제적 의미를 살펴봅니다.",
+    "en": {
+      "title": "Is Koo Ja-wook’s 30.8 Billion Won Contract a Bubble?",
+      "outlet": "databrew",
+      "summary": "A look at KBO industry growth, player compensation, free-agent spending and Koo’s on-field productivity using E-WAR."
+    }
+  },
+  {
     "id": "20261202-self-employed",
     "title": "호황인데 불황인 대한민국…자영업자로 살아남기",
     "url": "articles/20261202-self-employed/",
