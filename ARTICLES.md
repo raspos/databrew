@@ -57,3 +57,7 @@
 2. 저장소 Settings → General → Features에서 **Issues**가 켜져 있는지 확인(현재 켜져 있음)
 
 설치 전에는 댓글 영역에 utterances의 설정 오류 안내가 나옵니다. 설치 뒤 기사 아래에서 실제로 댓글을 하나 써서 이슈가 생기는지 확인하세요.
+
+## 검색 노출 (SEO)
+
+CMS 발행·수정·삭제 시 RSS, sitemap, 한국어 STORIES 정적 목록을 갱신합니다. GitHub에서 직접 수정하거나 다른 도구로 발행할 때는 저장소 루트에서 `node scripts/build-search-discovery.cjs`를 실행하고 생성된 파일도 함께 커밋합니다. `--check`로 누락을 검사할 수 있습니다. 기존 기사 주소는 유지합니다. RSS에는 자체 글 최대 50개를 본문 텍스트와 함께 포함하며 중앙일보 표시 글은 재배포 권한 확인 전 RSS에서 제외합니다. 네이버에는 https://databrew.co.kr/rss.xml 및 https://databrew.co.kr/sitemap.xml 을 제출합니다.
