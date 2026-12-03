@@ -1,7 +1,7 @@
 # DEBT워치 — 돌아오는 빚, 감당할 수 있을까?
 
 **유형** DATA · **분야** 경제 · **상태** PUBLIC (갱신 2026-11-10, 데이터 기준 2026-11-06)
-**서비스** https://debtwatch.pages.dev/
+**서비스** https://debt.databrew.co.kr/
 **부제** Global Debt & Refinancing Monitor — 빚과 차환압력
 
 ---

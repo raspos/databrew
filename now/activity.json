@@ -33,7 +33,7 @@
       "description": "돌아오는 빚, 감당할 수 있을까?",
       "series": "watch",
       "project_url": "https://databrew.co.kr/projects/debt-watch/",
-      "url": "https://debtwatch.pages.dev/",
+      "url": "https://debt.databrew.co.kr/",
       "thumbnail": "../thumbs/magazine/debt-watch.webp",
       "paused": false,
       "story": "국가부채 총액보다 중요한 건 언제 갚고 얼마의 이자를 새로 내느냐입니다. DEBT워치는 미국 국채 만기와 차환비용을 계산하고, 금리 변동 시나리오를 비교합니다. 한국과 미국 국채금리의 예상 구간도 확인할 수 있습니다.",
@@ -527,7 +527,7 @@
       "text": "2026-11-27 기준 미국 10년 국채금리 4.94%. 전일 대비 +9bp, 금리 상승. 7일 뒤 80% 예상 구간 4.76~5.12%. 30일 뒤 80% 예상 구간 4.58~5.30%. 90일 뒤 80% 예상 구간 4.31~5.57%. 90일 범위 폭 126bp는 7일 범위 36bp보다 3.5배 넓은 모습. 한국 국고채 10년물 3.832%, 전일 대비 +4.2bp. 한·미 10년 금리차 110.8bp. 예상 구간은 모형이 계산한 범위이며 금리의 방향을 예언하는 수치가 아닌 특성.",
       "sentence_count": 9,
       "source": "DEBT워치 · 미국 재무부 CMT 10년 금리",
-      "url": "https://debtwatch.pages.dev/",
+      "url": "https://debt.databrew.co.kr/",
       "note": "전망 확률은 모형 검증 중이라 사용하지 않고 80% 예상 구간만 보입니다. 구간은 예측치이며 실제와 다를 수 있음."
     },
     {

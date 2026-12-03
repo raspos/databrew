@@ -29,7 +29,7 @@ KST = dt.timezone(dt.timedelta(hours=9))
 BASE = {
     "bok": "https://bok.databrew.co.kr/",
     "fx": "https://fx.databrew.co.kr/",
-    "debt": "https://debtwatch.pages.dev/",
+    "debt": "https://debt.databrew.co.kr/",
     "apt": "https://raspos.github.io/apt-watch/",
     "records": "https://raspos.github.io/seoul-apartment-tracker/",
 }
@@ -575,7 +575,7 @@ SOURCES = [
 WATCH_CATALOG = [
     ("bok", "BOK워치", BASE["bok"], "daily"),
     ("fx", "FX워치", BASE["fx"], "daily"),
-    ("debt", "DEBT워치", "https://debtwatch.pages.dev/", "daily"),
+    ("debt", "DEBT워치", "https://debt.databrew.co.kr/", "daily"),
     ("pay", "PAY워치", "https://raspos.github.io/pay-watch/", "project"),
     ("apt", "APT워치", BASE["apt"], "daily"),
     ("records", "서울 아파트 신고가", BASE["records"], "daily"),
