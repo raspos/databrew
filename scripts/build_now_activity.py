@@ -27,7 +27,7 @@ STORY_SUMMARIES = ROOT / "now" / "story-summaries.json"
 ARTICLES = ROOT / "articles.json"
 KST = dt.timezone(dt.timedelta(hours=9))
 BASE = {
-    "bok": "https://bokwatch.pages.dev/",
+    "bok": "https://bok.databrew.co.kr/",
     "fx": "https://fx.databrew.co.kr/",
     "debt": "https://debtwatch.pages.dev/",
     "apt": "https://raspos.github.io/apt-watch/",

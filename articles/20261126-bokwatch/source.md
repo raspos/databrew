@@ -114,4 +114,4 @@ BOK워치는 시장의 기대를 추적하는 도구에서, 그 예측력까지 
 
 BOK WATCH 3.0 — 개발 진행 중
 
-https://bokwatch.pages.dev/
+https://bok.databrew.co.kr/

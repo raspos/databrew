@@ -36,4 +36,4 @@ BOK워치 모형 확률과 그래프는 중앙일보 기사에 포함되지 않�
 
 중앙일보 기사 원문: https://www.joongang.co.kr/article/25481156
 
-BOK워치: https://bokwatch.pages.dev/
+BOK워치: https://bok.databrew.co.kr/

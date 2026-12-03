@@ -1,7 +1,7 @@
 # BOK워치
 
 **유형** DATA · **분야** 경제 · **상태** PUBLIC  
-**서비스** https://bokwatch.pages.dev/
+**서비스** https://bok.databrew.co.kr/
 
 ---
 
