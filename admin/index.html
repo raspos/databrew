@@ -135,6 +135,7 @@ td.act button{padding:5px 10px;font-size:13px}
 </section>
 </div>
 
+<script src="../scripts/search-discovery.js"></script>
 <script>
 (function () {
   'use strict';
@@ -194,13 +195,13 @@ td.act button{padding:5px 10px;font-size:13px}
     var url = SITE + 'articles/' + a.id + '/', tg = a.tag ? '[' + a.tag + '] ' : '', img = firstImg(body), desc = a.summary || String(body || '').replace(/[#>*`!\[\]()\-]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 140);
     var og = img ? (/^https:/i.test(img) ? img : url + img) : SITE + 'shots/bokwatch.png';
     var proj = a.project ? projects.filter(function (p) { return p[0] === a.project; })[0] : null;
-    return '<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+    return DataBrewSEO.enrich(a, '<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
       '<title>' + esc(tg + a.title) + ' — databrew</title>\n<meta name="description" content="' + esc(desc) + '">\n<link rel="canonical" href="' + url + '">\n' +
       '<meta property="og:type" content="article">\n<meta property="og:site_name" content="databrew">\n<meta property="og:locale" content="ko_KR">\n<meta property="og:title" content="' + esc(tg + a.title) + '">\n<meta property="og:description" content="' + esc(desc) + '">\n<meta property="og:url" content="' + url + '">\n<meta property="og:image" content="' + esc(og) + '">\n' +
       '<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="' + esc(tg + a.title) + '">\n<meta name="twitter:description" content="' + esc(desc) + '">\n<meta name="twitter:image" content="' + esc(og) + '">\n' +
       '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">\n<link rel="stylesheet" href="../../detail.css">\n<link rel="stylesheet" href="../article.css">\n</head>\n<body>\n' +
       '<nav class="topnav">\n  <a class="brand" href="../../">←&nbsp; <strong>data</strong>brew</a>\n  <span class="breadcrumb"><a href="../../stories/">STORIES</a></span>\n</nav>\n<main class="art">\n' + headHtml(a, proj) + '\n<div class="art-body">\n' + md(body, '') + '\n</div>\n' + (a.project ? svcBox(a.project, '../../') + '\n' : '') + '</main>\n' +
-      '<footer class="foot">\n  <a href="../../">databrew</a>\n  <span>독립 데이터저널리즘 프로젝트</span>\n  <span>누적 방문 <b data-hub-views>–</b></span>\n</footer>\n<script src="../../detail.js" defer><\/script>\n</body>\n</html>\n';
+      '<footer class="foot">\n  <a href="../../">databrew</a>\n  <span>독립 데이터저널리즘 프로젝트</span>\n  <span>누적 방문 <b data-hub-views>–</b></span>\n</footer>\n<script src="../../detail.js" defer><\/script>\n</body>\n</html>\n');
   }
 
   /* ---------- GitHub API ---------- */
@@ -321,19 +322,24 @@ td.act button{padding:5px 10px;font-size:13px}
            .then(function () { return put(dir + 'source.md', b64s(body), 'CMS: 기사 원본 ' + a.id); });
     }
     p = p.then(function () { return saveIndex(function (list) { var i = list.findIndex(function (x) { return x.id === a.id; }); if (i >= 0) list[i] = a; else list.push(a); return list; }, 'CMS: 기사 ' + (cur.id ? '수정' : '추가') + ' - ' + title); });
-    if (m === 'local') p = p.then(function () { return sitemapSet(a.id, true); });
-    if (m === 'external' && wasLocal) p = p.then(function () { return removeDir('articles/' + cur.id); }).then(function () { return sitemapSet(cur.id, false); });
+    if (m === 'external' && wasLocal) p = p.then(function () { return removeDir('articles/' + cur.id); });
+    p = p.then(syncDiscovery);
     p.then(function () { $('btnSave').disabled = false; renderList(); show('vList'); say('listMsg', 'ok', '게시했습니다. 허브에는 1~2분 뒤 반영됩니다.'); })
      .catch(function (e) { $('btnSave').disabled = false; say('editMsg', 'bad', '실패: ' + e.message + ' (토큰 권한·만료를 확인하세요. 이미 올라간 일부 파일은 다시 게시하면 덮어씁니다.)'); });
   }
-  function sitemapSet(id, add) {
-    var loc = SITE + 'articles/' + id + '/', line = '  <url><loc>' + loc + '</loc></url>\n';
-    return getFile('sitemap.xml').then(function (f) {
-      var t = f.text, has = t.indexOf('<loc>' + loc + '</loc>') >= 0;
-      if (add === has) return;
-      t = add ? t.replace('</urlset>', line + '</urlset>') : t.replace(line, '');
-      return gh('/contents/sitemap.xml', { method: 'PUT', body: { message: 'CMS: 사이트맵 ' + (add ? '추가' : '삭제') + ' ' + id, content: b64s(t), sha: f.sha, branch: BRANCH } });
-    }).catch(function () {});
+  async function syncDiscovery() {
+    var list = JSON.parse((await getFile('articles.json')).text), htmls = {};
+    var selected = DataBrewSEO.rows(list).filter(function(a){return a.outlet !== '중앙일보';}).slice(0,50);
+    for (var a of selected) htmls[a.url] = (await getFile(a.url + 'index.html')).text;
+    var files = [
+      ['rss.xml', DataBrewSEO.feed(list, htmls)],
+      ['sitemap.xml', DataBrewSEO.sitemap(list, (await getFile('sitemap.xml')).text)],
+      ['stories/index.html', DataBrewSEO.archive(list, (await getFile('stories/index.html')).text)]
+    ];
+    for (var pair of files) {
+      var previous = await getFile(pair[0]);
+      if (previous.text !== pair[1]) await put(pair[0], b64s(pair[1]), 'CMS: search discovery ' + pair[0]);
+    }
   }
   function removeDir(dir) {
     return gh('/contents/' + dir + '?ref=' + BRANCH).then(function (items) { var p = Promise.resolve(); items.forEach(function (it) { p = p.then(function () { return gh('/contents/' + it.path, { method: 'DELETE', body: { message: 'CMS: 삭제 ' + it.path, sha: it.sha, branch: BRANCH } }); }); }); return p; }, function (e) { if (e.status !== 404) throw e; });
@@ -342,7 +348,8 @@ td.act button{padding:5px 10px;font-size:13px}
     if (!confirm('"' + a.title + '" 기사를 삭제할까요? 직접 쓴 기사는 페이지와 사진도 함께 지워집니다.')) return;
     say('listMsg', 'info', '삭제 중…');
     var p = saveIndex(function (list) { return list.filter(function (x) { return x.id !== a.id; }); }, 'CMS: 기사 삭제 - ' + a.title);
-    if (/^articles\//.test(a.url || '')) p = p.then(function () { return removeDir('articles/' + a.id); }).then(function () { return sitemapSet(a.id, false); });
+    if (/^articles\//.test(a.url || '')) p = p.then(function () { return removeDir('articles/' + a.id); });
+    p = p.then(syncDiscovery);
     p.then(function () { renderList(); say('listMsg', 'ok', '삭제했습니다.'); }).catch(function (e) { say('listMsg', 'bad', '실패: ' + e.message); });
   }
 
