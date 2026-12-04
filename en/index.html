@@ -544,6 +544,21 @@ html { scroll-behavior: smooth; }
 }
 @media(prefers-reduced-motion:reduce){.now-roll-link{transition:none}}
 
+.home-duo { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 24px; align-items: start; margin: 0 0 22px; }
+.home-duo .stories { margin: 0; }
+.home-duo:has(.stories[hidden]) { grid-template-columns: minmax(0, 1fr); }
+.people-latest { display: grid; grid-template-columns: minmax(0, 46%) minmax(0, 1fr); gap: 14px; align-items: start; border-top: 2px solid var(--ink); padding: 12px 2px 0; }
+.people-latest[hidden] { display: none; }
+.people-latest img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 6px; }
+.people-latest a { color: var(--ink); text-decoration: none; }
+.people-latest a:focus-visible, .people-more a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.people-name { margin: 0 0 4px; color: var(--accent); font-weight: 700; font-size: 16px; }
+.people-title { margin: 0 0 8px; font-weight: 700; font-size: 17px; line-height: 1.45; word-break: keep-all; }
+.people-title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.people-date { margin: 0; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.people-more { margin: 10px 2px 0; font-size: 14px; font-weight: 600; }
+.people-more a { color: var(--accent); text-decoration: none; }
+@media (max-width: 820px) { .home-duo { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
@@ -595,17 +610,22 @@ html { scroll-behavior: smooth; }
     </div>
     <a class="now-go" href="../now/" aria-label="See all NOW posts">View all →</a>
   </section>
-  <section class="now-promo" aria-labelledby="h-people">
-    <h2 id="h-people"><a href="https://people.databrew.co.kr/">By the Numbers</a></h2>
-    <a class="now-roll-link" href="https://people.databrew.co.kr/">Today's newsmaker in six numbers (Korean)</a>
-    <a class="now-go" href="https://people.databrew.co.kr/" aria-label="View all By the Numbers">View all →</a>
-  </section>
 
+  <div class="home-duo">
+  <section class="people-box" aria-labelledby="h-people">
+    <div class="stories-head"><h2 class="stories-title" id="h-people">By the Numbers</h2><p class="stories-sub">Today's newsmaker in six numbers (Korean)</p></div>
+    <article class="people-latest" id="people-latest" hidden>
+      <a href="https://people.databrew.co.kr/" tabindex="-1" aria-hidden="true"><img alt="" width="1080" height="1080" loading="lazy"></a>
+      <div><p class="people-name"></p><p class="people-title"><a href="https://people.databrew.co.kr/"></a></p><p class="people-date"></p></div>
+    </article>
+    <p class="people-more"><a href="https://people.databrew.co.kr/">View all →</a></p>
+  </section>
   <section class="stories" id="stories" aria-labelledby="h-stories" hidden>
     <div class="stories-head"><h2 class="stories-title" id="h-stories">STORIES</h2><p class="stories-sub">The stories behind the numbers, brewed strong</p></div>
     <ul class="stories-list" aria-label="STORIES"></ul>
     <p class="stories-more" hidden><a href="stories/">See all stories →</a></p>
   </section>
+  </div>
 
   <div class="project-search" role="search" aria-label="Search projects">
     <label for="projectSearch">Search projects</label>
@@ -1358,6 +1378,22 @@ html { scroll-behavior: smooth; }
     });
     var more = sec.querySelector('.stories-more'); if (more) more.hidden = total <= MAX;
     sec.hidden = list.length === 0;
+  }).catch(function () {});
+})();
+</script>
+<script>
+/* 숫자로 보는: 연재 사이트의 api/people.json(최신순)에서 첫 항목만 표시. 실패하면 제목과 전체 보기만 남긴다 */
+(function () {
+  var box = document.getElementById('people-latest'); if (!box || typeof fetch !== 'function') return;
+  fetch('https://people.databrew.co.kr/api/people.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+    var a = j && j.items && j.items[0];
+    if (!a || !/^https:\/\/people\.databrew\.co\.kr\//.test(a.url) || !/^https:\/\/people\.databrew\.co\.kr\//.test(a.image)) return;
+    box.querySelectorAll('a').forEach(function (l) { l.href = a.url; });
+    var img = box.querySelector('img'); img.src = a.image; img.alt = a.name;
+    box.querySelector('.people-name').textContent = a.name;
+    box.querySelector('.people-title a').textContent = a.title;
+    box.querySelector('.people-date').textContent = String(a.date).replace(/-/g, '.');
+    box.hidden = false;
   }).catch(function () {});
 })();
 </script>
