@@ -275,6 +275,19 @@
       "is_new": true
     },
     {
+      "id": "university-atlas",
+      "name": "대학의 좌표",
+      "description": "다섯 개의 평가체계, 새로운 대학 순위. 공시·논문으로 153개 대학을 평가한 ATLAS INDEX 베타입니다.",
+      "series": "archive",
+      "project_url": "https://databrew.co.kr/projects/university-atlas/",
+      "url": "https://univ-atlas.databrew.co.kr/",
+      "thumbnail": "../thumbs/magazine/university-atlas.webp",
+      "paused": false,
+      "story": "같은 대학도 평가기관마다 순위가 다릅니다. 대학의 좌표는 공시와 논문 자료로 국내 153개 대학을 평가한 베타 지수입니다. 가중치를 바꿔 보고 기존 대학평가 6종과 비교합니다.",
+      "first_seen": "2026-12-04T20:58:31+09:00",
+      "is_new": true
+    },
+    {
       "id": "economist-toolkit",
       "name": "경제학자의 도구상자",
       "description": "노벨 경제학상 수상자 101명의 연구와 대표 저작으로 세계경제를 설명해 온 이론과 방법을 살펴봅니다.",
@@ -1035,5 +1048,5 @@
       "summary_source": "editorial"
     }
   ],
-  "updated_at": "2026-12-04T16:14:32+09:00"
+  "updated_at": "2026-12-04T20:58:31+09:00"
 }
