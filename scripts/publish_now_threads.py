@@ -77,6 +77,8 @@ def candidates(activity: dict, today: dt.date | None = None) -> list[dict]:
     today = today or dt.datetime.now(KST).date()
     collected = []
     for post in activity.get("watch", []):
+        if isinstance(post, dict) and post.get("service") == "lee":  # NOW only until the owner approves Threads posting
+            continue
         if not isinstance(post, dict) or not all(post.get(k) for k in ("id", "day", "title", "text", "url")):
             continue
         if not within(post["day"], 3, today):

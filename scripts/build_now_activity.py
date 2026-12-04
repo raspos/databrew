@@ -32,6 +32,7 @@ BASE = {
     "debt": "https://debt.databrew.co.kr/",
     "apt": "https://apt.databrew.co.kr/",
     "records": "https://records.databrew.co.kr/",
+    "lee": "https://lee.databrew.co.kr/",
 }
 # Public Pages builds can lag the already committed, fully published source JSON.
 # Check only the owner's canonical GitHub repo as an alternate dated release.
@@ -497,6 +498,47 @@ def records_update() -> dict:
     }
 
 
+def lee_update() -> dict:
+    """Published LEE WATCH release. Probabilities only while the model is validated."""
+    j = read_url(BASE["lee"] + "data/latest.json")
+    games = read_url(BASE["lee"] + "data/lee-games.json").get("games") or []
+    day = day_of(j["data_date"])
+    if (j.get("model") or {}).get("status") != "validated":
+        raise ValueError("LEE WATCH model is not published as validated")
+    lee = j.get("lee") or {}
+    keys = ("twS", "twS_lo", "twS_hi", "anyS")
+    p, lo, hi, any_p = (number(lee.get(k)) for k in keys)
+    if any(v is None or not 0 <= v <= 1 for v in (p, lo, hi, any_p)) or not lo <= p <= hi:
+        raise ValueError("LEE WATCH probability unavailable")
+    if not games:
+        raise ValueError("LEE WATCH game log unavailable")
+    g = games[-1]
+    pieces = [
+        f"{day} 기준 이현중의 이번 시즌 투웨이 계약 확률 {p * 100:.1f}%",
+        f"모형이 함께 제시한 구간 {lo * 100:.1f}~{hi * 100:.1f}%",
+        f"투웨이를 포함한 NBA 계약 확률 {any_p * 100:.1f}%",
+    ]
+    prev = number(lee.get("prev_twS"))
+    if prev is not None and lee.get("prev_date"):
+        pieces.append(f"{day_of(lee['prev_date'])} 값 {prev * 100:.1f}% 대비 {(p - prev) * 100:+.1f}%p")
+    pieces.append(f"최근 경기 {day_of(g['date'])} {g['opp_name']}전 {int(g['min'])}분 "
+                  f"{int(g['pts'])}득점 {int(g['reb'])}리바운드 {int(g['ast'])}어시스트, "
+                  f"3점슛 {int(g['fg3m'])}/{int(g['fg3a'])}")
+    rank, pool = number(lee.get("rank_tw")), number(lee.get("n_tw"))
+    if rank is not None and pool is not None:
+        pieces.append(f"투웨이 확률 순위 비교 대상 {int(pool)}명 중 {int(rank)}위")
+    pieces.append("과거 G리그 선수의 계약 기록으로 학습한 모형의 추정치이며 구단의 결정을 뜻하지 않는 값")
+    return {
+        "id": "watch:lee:" + day, "service": "lee", "day": day,
+        "source_at": str(j.get("updated_at") or day),
+        "title": f"이현중 WATCH | 투웨이 계약 확률 {p * 100:.1f}%",
+        "text": prose(pieces), "sentence_count": len(pieces),
+        "source": "이현중 WATCH · NBA G리그 공개 기록",
+        "url": BASE["lee"],
+        "note": "모형 추정치. 계약을 보장하거나 예고하는 수치가 아님.",
+    }
+
+
 def _auto_story_lines(article: dict) -> list[str]:
     """Use four literal paragraphs from the published article if unedited.
 
@@ -567,6 +609,7 @@ SOURCES = [
     ("debt", debt_update),
     ("apt", apt_update),
     ("records", records_update),
+    ("lee", lee_update),
 ]
 
 # These services publish a verified, documented JSON schema that is read daily.
@@ -579,6 +622,7 @@ WATCH_CATALOG = [
     ("pay", "PAY워치", "https://pay.databrew.co.kr/", "project"),
     ("apt", "APT워치", BASE["apt"], "daily"),
     ("records", "서울 아파트 신고가", BASE["records"], "daily"),
+    ("lee", "이현중 WATCH", BASE["lee"], "daily"),
 ]
 
 
