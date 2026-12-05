@@ -32,6 +32,9 @@ header.editorial-masthead h1{font:800 clamp(38px,5vw,58px)/1 Outfit,system-ui,sa
 .series-chip-all span,.series-chip span{color:var(--muted);opacity:1}
 .series-chip:hover{border-color:var(--accent);color:var(--accent)}
 .filter-row button,.filter-status button{border-radius:4px}
+.s-archive .btn-service,
+.type-row button:is([data-type="DATA"],[data-type="EXPERIENCE"],[data-type="INTELLIGENCE"])[aria-pressed="true"]{color:var(--on-series)}
+.type-row button[aria-pressed="true"] .count{opacity:1}
 .series{margin-top:44px}
 .series-head{border-left:0;border-top:1px solid var(--rule);padding:16px 0 0;margin:0 0 16px;gap:4px}
 .series-kicker{font-size:11px;letter-spacing:.1em}
