@@ -95,9 +95,10 @@ h1 .acl { color: var(--accent); }
 .filter-row button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .filter-row button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--cell); }
 .filter-row .count { font-family: var(--font-mono); font-size: 11px; font-weight: 500; opacity: .7; }
-.type-row button[data-type="DATA"][aria-pressed="true"] { background: var(--data-c); border-color: var(--data-c); color: #fff; }
-.type-row button[data-type="EXPERIENCE"][aria-pressed="true"] { background: var(--exp-c); border-color: var(--exp-c); color: #fff; }
-.type-row button[data-type="INTELLIGENCE"][aria-pressed="true"] { background: var(--intel-c); border-color: var(--intel-c); color: #fff; }
+.type-row button[data-type="DATA"][aria-pressed="true"] { background: var(--data-c); border-color: var(--data-c); color: var(--on-series); }
+.type-row button[data-type="EXPERIENCE"][aria-pressed="true"] { background: var(--exp-c); border-color: var(--exp-c); color: var(--on-series); }
+.type-row button[data-type="INTELLIGENCE"][aria-pressed="true"] { background: var(--intel-c); border-color: var(--intel-c); color: var(--on-series); }
+.type-row button[aria-pressed="true"] .count { opacity: 1; }
 
 /* Grid */
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; }
@@ -379,7 +380,7 @@ html { scroll-behavior: smooth; }
 .series-title { margin: 0; font-size: clamp(26px, 4.2vw, 38px); font-weight: 700; letter-spacing: -.035em; line-height: 1.2; }
 .series-desc { margin: 0; max-width: 64ch; color: var(--muted); font-size: 15px; line-height: 1.7; }
 .series .btn-service { background: var(--series); border-color: var(--series); color: var(--on-series); }
-.s-archive .btn-service { background: var(--accent); border-color: var(--accent); color: #fff; }
+.s-archive .btn-service { background: var(--accent); border-color: var(--accent); color: var(--on-series); }
 .series .card:hover, .series .card:has(.card-inner:hover) { border-color: color-mix(in srgb, var(--series) 55%, var(--rule)); }
 .series-card .body { gap: 8px; }
 .series-card .q { margin: 2px 0 0; font-size: 16px; font-weight: 600; line-height: 1.5; letter-spacing: -.01em; }
