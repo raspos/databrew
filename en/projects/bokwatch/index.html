@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BOK Watch — databrew</title>
-<meta name="description" content="A data service that estimates the probabilities of Bank of Korea rate decisions from a KOFR futures model">
+<meta name="description" content="Bank of Korea rate decision probabilities estimated from synthetic KOFR OIS and 91-day Monetary Stabilization Bond yields, alongside the governor’s remarks and institutional forecasts.">
 <link rel="canonical" href="https://databrew.co.kr/en/projects/bokwatch/">
 <link rel="alternate" hreflang="ko" href="https://databrew.co.kr/projects/bokwatch/">
 <link rel="alternate" hreflang="en" href="https://databrew.co.kr/en/projects/bokwatch/">
@@ -12,12 +12,12 @@
 <meta property="og:site_name" content="databrew">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="BOK Watch — databrew">
-<meta property="og:description" content="A data service that estimates the probabilities of Bank of Korea rate decisions from a KOFR futures model">
+<meta property="og:description" content="Bank of Korea rate decision probabilities estimated from synthetic KOFR OIS and 91-day Monetary Stabilization Bond yields, alongside the governor’s remarks and institutional forecasts.">
 <meta property="og:url" content="https://databrew.co.kr/en/projects/bokwatch/">
 <meta property="og:image" content="https://databrew.co.kr/shots/bokwatch.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="BOK Watch — databrew">
-<meta name="twitter:description" content="A data service that estimates the probabilities of Bank of Korea rate decisions from a KOFR futures model">
+<meta name="twitter:description" content="Bank of Korea rate decision probabilities estimated from synthetic KOFR OIS and 91-day Monetary Stabilization Bond yields, alongside the governor’s remarks and institutional forecasts.">
 <meta name="twitter:image" content="https://databrew.co.kr/shots/bokwatch.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,7 +41,7 @@
     </div>
     <h1>BOK Watch</h1>
     <p class="tagline">Reading Bank of Korea monetary policy through data</p>
-    <p class="hero-desc">A service that estimates the next Monetary Policy Board rate decision from market data. See model probabilities backed out of KOFR futures prices, the governor's remarks and minutes, and expert forecasts on a single screen. Updated automatically every day at 10 a.m.</p>
+    <p class="hero-desc">BOK Watch estimates the probabilities of a hike, hold or cut at the next Monetary Policy Board meeting. It gives equal weight to separate probability estimates based on synthetic KOFR overnight indexed swaps (OIS) and 91-day Monetary Stabilization Bond yields. See the governor’s remarks, minutes and institutional forecasts alongside the estimates. Updated automatically every day at 10 a.m.</p>
     <div class="hero-cta">
       <a class="btn-primary" href="https://bok.databrew.co.kr/" target="_blank" rel="noopener">Try the service ↗</a>
       <a class="btn-secondary" href="../../../content/bokwatch.md" download>Intro document (.md, Korean)</a>
@@ -59,9 +59,9 @@
   <section class="section">
     <div class="sec-label">01 / WHY</div>
     <h2>Why we built it</h2>
-    <p>The press reports that "experts expect a hold," but there was no way to know, without separate calculations, how much probability the market actually assigns to a rate change. In financial markets, that collective judgment is already built into KOFR futures prices.</p>
+    <p>The press reports that "experts expect a hold," but there was no way to know, without separate calculations, how much probability the market actually assigns to a rate change. Market interest rates reflect expectations about future policy rates.</p>
     <p>We turned this into a model that presents hold, cut and hike probabilities as numbers, and lets you compare the governor's remarks, minutes and institutional forecasts on the same screen. The goal is a tool that reads monetary policy through data-based probabilities, not just a collection of expert opinions.</p>
-    <p class="note">Model probabilities are estimates backed out of KOFR futures prices, not a definitive market forecast. The model's assumptions and limitations are disclosed within the service.</p>
+    <p class="note">The figures combine two model estimates with equal weights. They are not official Bank of Korea forecasts. The model's assumptions and limitations are disclosed within the service.</p>
   </section>
 
   <section class="section">
@@ -70,7 +70,7 @@
     <div class="feat-grid">
       <div class="feat-card">
         <div class="feat-title">Rate decision probability estimates</div>
-        <p>Estimates hold, cut and hike probabilities for the next Monetary Policy Board meeting with a KOFR futures-based model and shows them as a gauge.</p>
+        <p>Estimates hold, cut and hike probabilities for the next Monetary Policy Board meeting by averaging the two model estimates and shows them as a gauge.</p>
       </div>
       <div class="feat-card">
         <div class="feat-title">Expected rate outlook by meeting</div>
@@ -109,11 +109,11 @@
     <div class="data-table">
       <div class="data-row">
         <div class="data-src">ECOS (Bank of Korea)</div>
-        <div class="data-desc">Automatically collects the policy rate (722Y001) and the 91-day CD market rate (817Y002). Core input data for the rate model.</div>
+        <div class="data-desc">Collects the policy rate and market rates, including 91-day Monetary Stabilization Bond yields.</div>
       </div>
       <div class="data-row">
-        <div class="data-src">KRX Open API</div>
-        <div class="data-desc">Collects settlement prices of 3-month KOFR futures. Used to back out hold, cut and hike probabilities for each meeting from KOFR futures.</div>
+        <div class="data-src">Synthetic KOFR OIS</div>
+        <div class="data-desc">A synthetic overnight indexed swap model estimates hike, hold and cut probabilities for each meeting.</div>
       </div>
       <div class="data-row">
         <div class="data-src">Bank of Korea official site</div>
@@ -149,7 +149,7 @@
       </div>
       <div class="use-item">
         <div class="use-who">Economics and finance researchers</div>
-        <p>Review the methodology and backtest results of the KOFR futures-based probability model directly and use them as reference material.</p>
+        <p>Review the methodology and backtest results of the synthetic KOFR OIS and 91-day Monetary Stabilization Bond models directly and use them as reference material.</p>
       </div>
     </div>
   </section>
@@ -165,7 +165,6 @@
       <span class="tech-tag">GitHub Actions</span>
       <span class="tech-tag">OpenAI API</span>
       <span class="tech-tag">ECOS API</span>
-      <span class="tech-tag">KRX Open API</span>
       <span class="tech-tag">Claude Code</span>
     </div>
     <p style="margin-top:14px; font-size:14px; color:var(--muted)">A static HTML site whose build output is deployed to Cloudflare Pages. GitHub Actions collects data and builds and deploys it automatically every day. The browser reads only same-origin JSON, with no server.</p>
