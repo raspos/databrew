@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-06T09:29:01+09:00",
+  "checked_at": "2026-12-06T10:45:26+09:00",
   "services": [
     {
       "id": "bok",
@@ -11,7 +11,7 @@
       "observed_day": "2026-12-04",
       "source_at": "2026-12-05T11:09+09:00",
       "lag_days": 2,
-      "last_success_at": "2026-12-06T09:29:01+09:00"
+      "last_success_at": "2026-12-06T10:45:26+09:00"
     },
     {
       "id": "fx",
@@ -22,7 +22,7 @@
       "observed_day": "2026-12-04",
       "source_at": "2026-12-04",
       "lag_days": 2,
-      "last_success_at": "2026-12-06T09:29:01+09:00"
+      "last_success_at": "2026-12-06T10:45:26+09:00"
     },
     {
       "id": "debt",
@@ -33,7 +33,7 @@
       "observed_day": "2026-12-03",
       "source_at": "2026-12-04T15:45+09:00",
       "lag_days": 3,
-      "last_success_at": "2026-12-06T09:29:01+09:00"
+      "last_success_at": "2026-12-06T10:45:26+09:00"
     },
     {
       "id": "pay",
@@ -55,7 +55,7 @@
       "observed_day": "2026-12-04",
       "source_at": "2026-12-04",
       "lag_days": 2,
-      "last_success_at": "2026-12-06T09:29:01+09:00"
+      "last_success_at": "2026-12-06T10:45:26+09:00"
     },
     {
       "id": "records",
@@ -63,10 +63,10 @@
       "url": "https://records.databrew.co.kr/",
       "mode": "daily",
       "state": "ok",
-      "observed_day": "2026-12-05",
-      "source_at": "2026-12-05T10:43:10+09:00",
-      "lag_days": 1,
-      "last_success_at": "2026-12-06T09:29:01+09:00"
+      "observed_day": "2026-12-06",
+      "source_at": "2026-12-06T10:10:39+09:00",
+      "lag_days": 0,
+      "last_success_at": "2026-12-06T10:45:26+09:00"
     },
     {
       "id": "lee",
@@ -74,10 +74,10 @@
       "url": "https://lee.databrew.co.kr/",
       "mode": "daily",
       "state": "ok",
-      "observed_day": "2026-12-04",
-      "source_at": "2026-12-05T03:37:02.929241+00:00",
-      "lag_days": 2,
-      "last_success_at": "2026-12-06T09:29:01+09:00"
+      "observed_day": "2026-12-05",
+      "source_at": "2026-12-06T00:33:50.980822+00:00",
+      "lag_days": 1,
+      "last_success_at": "2026-12-06T10:45:26+09:00"
     }
   ]
 }
