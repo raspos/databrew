@@ -18,110 +18,73 @@ class NowBuildTests(unittest.TestCase):
         self.assertTrue(any(p["name"] == "서울 아파트 신고가 트래커" for p in projects))
         self.assertTrue(any(p["name"] == "이재명 X 트래커" and p["paused"] for p in projects))
 
-    def test_bok_equal_weight_ois_and_msb91(self):
-        meta = {"latest": "2026-11-20", "built": "2026-11-21T11:09+09:00",
-                "upcoming": ["2026-11-26", "2027-01-14", "2027-02-25"]}
-        snapshot = {
-            "asof": "2026-11-20", "r0": 3.0,
-            "inputs": [
-                {"id": "msb91", "date": "2026-11-20", "rate": 3.198, "spread": -0.035},
-                {"id": "cd91", "date": "2026-11-20", "rate": 3.39, "spread": 0.18},
-                {"id": "ktb3y", "date": "2026-11-20", "rate": 3.642, "chg_bp": -7.4}
-            ],
-            "scenarios": {"0": {"meetings": [{
-                "date": "2026-11-26", "p_hike": 0.6494,
-                "p_hold": 0.3506, "expected": 3.1624,
-                "source": "KOFR OIS(자체 산출)", "method": "kofr_ois",
-                "ois_source": "1개월 OIS", "in_range": True,
-                "cd91": {"p_hike": 0.8049}
-            }]}}
+    @staticmethod
+    def bok_fixture(root, day, *, snapshot_day=None, tenor="ois_3m", kind="stored",
+                    hike=.4045, hold=.5955, cut=0, ois=.0527, msb=.756333):
+        meeting = "2027-01-14"
+        return {
+            root + "meta.json": {"latest": day, "built": "2026-12-07T01:04+09:00"},
+            root + "snapshots/" + day + ".json": {
+                "asof": snapshot_day or day, "r0": 3.25,
+                "inputs": [{"id": "ktb3y", "date": day, "rate": 3.642, "chg_bp": -7.4}],
+                # The snapshot identifies the meeting. Its OIS probability is not
+                # the representative result and must not override the stored row.
+                "scenarios": {"0": {"meetings": [{
+                    "date": meeting, "p_hike": .049, "p_hold": .951,
+                    "method": "kofr_ois", "in_range": True,
+                }]}}},
+            root + "awm_series.json": {"w_ois": .5, "meetings": {meeting: {day: {
+                "m5": {"hike": hike, "hold": hold, "cut": cut},
+                "ois": {"hike": ois, "hold": 1 - ois, "cut": 0},
+                "msb91": {"hike": msb, "hold": 1 - msb, "cut": 0},
+                "kind": kind, "ois_source": tenor,
+            }}}},
         }
-        reads = {
-            mod.BASE["bok"] + "data/meta.json": meta,
-            mod.BASE["bok"] + "data/snapshots/2026-11-20.json": snapshot
-        }
-        with patch.object(mod, "read_url", side_effect=lambda url: reads[url]):
+
+    def test_bok_uses_published_december_2_row_and_tenor(self):
+        reads = self.bok_fixture(mod.BASE["bok"] + "data/", "2026-12-02")
+        with patch.object(mod, "read_url", side_effect=reads.__getitem__):
             result = mod.bok_update()
-        self.assertIn("81.3%", result["title"])
-        self.assertIn("50:50", result["title"])
-        self.assertIn("64.9%", result["text"])
-        self.assertIn("97.6%", result["text"])
-        self.assertNotIn("CD 91일 기준", result["text"])
-        self.assertEqual(result["sentence_count"], 8)
-        self.assertEqual(result["components"]["weights"], [0.5, 0.5])
-        self.assertAlmostEqual(result["components"]["msb91"], 0.97576, places=4)
+        self.assertIn("40.45%", result["title"])
+        self.assertIn("2026-12-02 시장금리 기준", result["text"])
+        self.assertIn("합성 3개월 KOFR OIS 모형의 단독 인상확률 5.27%", result["text"])
+        self.assertIn("동결확률 59.55%, 인하확률 0.00%", result["text"])
+        self.assertEqual(result["components"]["weights"], [.5, .5])
+        self.assertEqual(result["components"]["msb91"], .756333)
+
+    def test_bok_uses_published_december_4_hold_and_cut(self):
+        reads = self.bok_fixture(mod.BASE["bok"] + "data/", "2026-12-04",
+                                 hike=.3977, hold=.5941, cut=.0082, ois=0, msb=.795381)
+        with patch.object(mod, "read_url", side_effect=reads.__getitem__):
+            result = mod.bok_update()
+        self.assertIn("39.77%", result["title"])
+        self.assertIn("동결확률 59.41%, 인하확률 0.82%", result["text"])
 
     def test_bok_prefers_newer_valid_public_github_release(self):
-        page = {
-            "latest": "2026-11-20",
-            "upcoming": ["2026-11-26", "2027-01-14"]
-        }
-        github = {
-            "latest": "2026-11-23",
-            "upcoming": ["2026-11-26", "2027-01-14"]
-        }
-        reads = {
-            mod.BASE["bok"] + "data/meta.json": page,
-            mod.BASE["bok"] + "data/snapshots/2026-11-20.json": {
-                "asof": "2026-11-20", "r0": 3.0,
-            },
-            mod.BOK_GITHUB_DATA + "meta.json": github,
-            mod.BOK_GITHUB_DATA + "snapshots/2026-11-23.json": {
-                "asof": "2026-11-23", "r0": 3.0,
-            }
-        }
-        with patch.object(mod, "read_url", side_effect=lambda url: reads[url]):
-            meta, snap, release = mod._bok_latest_release()
-        self.assertEqual(release, "github")
-        self.assertEqual(meta["latest"], "2026-11-23")
-        self.assertEqual(snap["asof"], "2026-11-23")
+        reads = self.bok_fixture(mod.BASE["bok"] + "data/", "2026-12-02")
+        reads.update(self.bok_fixture(mod.BOK_GITHUB_DATA, "2026-12-04", tenor="ois_1m"))
+        with patch.object(mod, "read_url", side_effect=reads.__getitem__):
+            result = mod.bok_update()
+        self.assertEqual(result["release_channel"], "github")
+        self.assertEqual(result["day"], "2026-12-04")
+        self.assertIn("합성 1개월 KOFR OIS", result["text"])
 
-    def test_bok_rejects_mismatched_github_snapshot(self):
-        reads = {
-            mod.BASE["bok"] + "data/meta.json": {"latest": "2026-11-20"},
-            mod.BASE["bok"] + "data/snapshots/2026-11-20.json": {
-                "asof": "2026-11-20", "r0": 3.0,
-            },
-            mod.BOK_GITHUB_DATA + "meta.json": {"latest": "2026-11-23"},
-            mod.BOK_GITHUB_DATA + "snapshots/2026-11-23.json": {
-                "asof": "2026-11-20", "r0": 3.0,
-            }
-        }
-        with patch.object(mod, "read_url", side_effect=lambda url: reads[url]):
-            _, snap, release = mod._bok_latest_release()
-        self.assertEqual(release, "pages")
-        self.assertEqual(snap["asof"], "2026-11-20")
+    def test_bok_does_not_publish_mismatched_or_retro_release(self):
+        for invalid in ({"snapshot_day": "2026-12-02"}, {"kind": "retro"}):
+            reads = self.bok_fixture(mod.BASE["bok"] + "data/", "2026-12-02")
+            reads.update(self.bok_fixture(mod.BOK_GITHUB_DATA, "2026-12-04", **invalid))
+            with patch.object(mod, "read_url", side_effect=reads.__getitem__):
+                result = mod.bok_update()
+            self.assertEqual(result["release_channel"], "pages")
+            self.assertEqual(result["day"], "2026-12-02")
 
     def test_bok_same_day_prefers_live_pages_release(self):
-        meta = {"latest": "2026-11-23"}
-        reads = {
-            mod.BASE["bok"] + "data/meta.json": meta,
-            mod.BASE["bok"] + "data/snapshots/2026-11-23.json": {
-                "asof": "2026-11-23", "r0": 3.0,
-            },
-            mod.BOK_GITHUB_DATA + "meta.json": meta,
-            mod.BOK_GITHUB_DATA + "snapshots/2026-11-23.json": {
-                "asof": "2026-11-23", "r0": 3.0,
-            }
-        }
-        with patch.object(mod, "read_url", side_effect=lambda url: reads[url]):
-            _, _, release = mod._bok_latest_release()
-        self.assertEqual(release, "pages")
-
-    def test_bok_20261123_official_snapshot_91day_calibration(self):
-        # Regression anchored to the actual 2026-11-23 public snapshot.
-        msb, msb_rate = mod._msb91_model("2026-11-23", 3.280, -0.035, 3.0,
-                                         ["2026-11-26", "2027-01-14"])
-        cd, cd_rate = mod._msb91_model("2026-11-23", 3.390, 0.18, 3.0,
-                                       ["2026-11-26", "2027-01-14"])
-        self.assertAlmostEqual(cd, .7437, places=4)
-        self.assertAlmostEqual(msb, .70735, places=4)
-        self.assertAlmostEqual(0.5 * (msb + .5816), .64447, places=4)
-
-    def test_91day_cd_model_reproduces_official_calibration(self):
-        prob, _ = mod._msb91_model("2026-11-20", 3.39, 0.18, 3.0,
-                                   ["2026-11-26", "2027-01-14", "2027-02-25"])
-        self.assertAlmostEqual(prob, 0.8049, places=4)
+        reads = self.bok_fixture(mod.BASE["bok"] + "data/", "2026-12-04")
+        reads.update(self.bok_fixture(mod.BOK_GITHUB_DATA, "2026-12-04", tenor="ois_1m"))
+        with patch.object(mod, "read_url", side_effect=reads.__getitem__):
+            result = mod.bok_update()
+        self.assertEqual(result["release_channel"], "pages")
+        self.assertIn("합성 3개월 KOFR OIS", result["text"])
 
     def test_project_stories_are_concise_3_to_4_line_intros(self):
         projects = mod.parse_projects()

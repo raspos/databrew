@@ -141,54 +141,11 @@ def _bok_meeting(snapshot: dict) -> dict:
     raise ValueError("Published KOFR OIS next-meeting scenario unavailable")
 
 
-def _msb91_model(asof: str, rate: float, spread: float, r0: float,
-                 meeting_days: list[str]) -> tuple[float, float]:
-    """Reproduce bokwatch/model.py's *min_hike* first-meeting 91-day inversion.
-
-    The 91-day bond spans multiple decisions; this model assigns the
-    unobserved changes to later meetings first, testing 25bp, 50bp...
-    ceilings. No simplistic rate/25bp conversion or silent single-meeting
-    assumption is allowed.
-    """
-    day = dt.date.fromisoformat(asof)
-    start = day + dt.timedelta(days=1)
-    end = start + dt.timedelta(days=91)
-    meetings = sorted({dt.date.fromisoformat(x) for x in meeting_days
-                       if day < dt.date.fromisoformat(x) < end})
-    if not meetings:
-        raise ValueError("No policy meeting within 91-day bond tenor")
-    widths = [(meetings[i + 1] if i + 1 < len(meetings) else end) - m
-              for i, m in enumerate(meetings)]
-    widths = [x.days for x in widths]
-    target = 91 * (rate - spread - r0)
-    sign = 1 if target >= 0 else -1
-    changes = None
-    for k in range(1, 42):
-        cap, remain = 0.25 * k, abs(target)
-        values = [0.0] * len(meetings)
-        for i in range(len(meetings) - 1, -1, -1):
-            values[i] = min(cap, remain / widths[i])
-            remain -= values[i] * widths[i]
-            if remain <= 1e-9:
-                break
-        if remain <= 1e-9:
-            changes = values
-            break
-    if changes is None:
-        raise ValueError("91-day bond min_hike solution unavailable")
-    delta = sign * changes[0]
-    if delta > 0:
-        probability = min(1.0, delta / 0.25)
-    else:
-        probability = 0.0
-    return probability, r0 + delta
-
-
-def _bok_latest_release() -> tuple[dict, dict, str]:
+def _bok_latest_release() -> tuple[dict, dict, dict, str]:
     """Read the latest verified BOK release, even when Pages deploy is lagging.
 
     Both sources are the owner's public, immutable-by-day JSON artifacts.
-    Accept only a matching meta/latest+snapshot/asof pair. Prefer the live
+    Accept only a matching meta/latest, snapshot/asof and stored series row. Prefer the live
     BOK Pages release for equal dates; GitHub is only an alternate when newer.
     """
     candidates = []
@@ -206,87 +163,79 @@ def _bok_latest_release() -> tuple[dict, dict, str]:
                 raise ValueError("BOK meta/snapshot date mismatch")
             if number(snapshot.get("r0")) is None:
                 raise ValueError("BOK release has no published base rate")
+            meeting_day = day_of(_bok_meeting(snapshot)["date"])
+            published = _bok_stored_row(read_url(root + "awm_series.json"), meeting_day, latest)
             candidates.append((latest, 1 if kind == "pages" else 0,
-                               meta, snapshot, kind))
+                               meta, snapshot, published, kind))
         except (ValueError, KeyError, TypeError, OSError,
                 urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
             problems.append(kind + ":" + type(exc).__name__)
     if not candidates:
         raise ValueError("No valid BOK release available (" + ", ".join(problems) + ")")
-    latest, _, meta, snapshot, kind = max(candidates, key=lambda row: (row[0], row[1]))
+    latest, _, meta, snapshot, published, kind = max(candidates, key=lambda row: (row[0], row[1]))
     if len(candidates) == 2 and candidates[0][0] != candidates[1][0]:
         print("BOK source lag: Pages", candidates[0][0],
               "GitHub", candidates[1][0], "→ using", kind, latest)
     elif problems:
         print("BOK source fallback:", ", ".join(problems), "→ using", kind, latest)
-    return meta, snapshot, kind
+    return meta, snapshot, published, kind
 
 
-def bok_update() -> dict:
-    meta, snapshot, release = _bok_latest_release()
+def _bok_stored_row(series: dict, meeting: str, day: str) -> dict:
+    """Use only the model values BOK Watch saved for that meeting and market day."""
+    if series.get("w_ois") != 0.5:
+        raise ValueError("Unexpected BOK headline model weight")
+    row = series["meetings"][meeting][day]
+    if row.get("kind") != "stored":
+        raise ValueError("BOK Watch has no contemporaneous stored estimate")
+    if row.get("ois_source") not in ("ois_1m", "ois_3m"):
+        raise ValueError("Unknown published BOK OIS tenor")
+    for component in ("m5", "ois", "msb91"):
+        for key in ("hike", "hold", "cut"):
+            p = number(row[component][key])
+            if p is None or not 0 <= p <= 1:
+                raise ValueError("Invalid BOK Watch probability")
+    return row
+
+
+def _bok_card(meta: dict, snapshot: dict, row: dict, release: str) -> dict:
     day = day_of(meta["latest"])
-    next_meeting = _bok_meeting(snapshot)
-    meeting_day = day_of(next_meeting["date"])
-    ois = number(next_meeting["p_hike"])
-    if ois is None:
-        raise ValueError("Missing OIS probability")
-    r0 = number(snapshot.get("r0"))
-    if r0 is None:
-        raise ValueError("Missing current base rate")
-    inp = {r.get("id"): r for r in snapshot.get("inputs") or []}
-    msb = inp.get("msb91")
-    cd = inp.get("cd91")
-    if not msb or not cd or day_of(msb.get("date")) != day:
-        raise ValueError("Same-date 91-day MSB/CD source unavailable")
-    upcoming = meta.get("upcoming") or []
-    msb_p, msb_expected = _msb91_model(
-        day, float(msb["rate"]), float(msb["spread"]), r0, upcoming)
-    # Reproduce the site's known 91-day CD model as a unit-level control
-    # before trusting the analogous MSB calculation.
-    control, _ = _msb91_model(
-        day, float(cd["rate"]), float(cd["spread"]), r0, upcoming)
-    cd_reference = number((next_meeting.get("cd91") or {}).get("p_hike"))
-    if cd_reference is None or abs(control - cd_reference) > 0.005:
-        raise ValueError("91-day inference changed relative to original BOK model")
-    blend = 0.5 * ois + 0.5 * msb_p
-    ois_hold = number(next_meeting.get("p_hold"))
-    if ois_hold is None:
-        raise ValueError("OIS hold probability missing")
-    msb_hold = (1 - msb_p) if msb_expected >= r0 else max(
-        0.0, 1 - min(1.0, abs(msb_expected - r0) / 0.25))
-    blend_hold = 0.5 * ois_hold + 0.5 * msb_hold
-    direction = ("인상 기대가 동결 기대보다 큰 구간" if blend > blend_hold
-                 else "동결 기대가 인상 기대와 같거나 더 큰 구간")
-    expected_ois = number(next_meeting.get("expected"))
+    meeting_day = day_of(_bok_meeting(snapshot)["date"])
+    tenor = {"ois_1m": "1개월", "ois_3m": "3개월"}[row["ois_source"]]
+    ois = float(row["ois"]["hike"])
+    msb_p = float(row["msb91"]["hike"])
+    blend = float(row["m5"]["hike"])
+    hold = float(row["m5"]["hold"])
+    cut = float(row["m5"]["cut"])
     title = (f"BOK워치 | {int(meeting_day[5:7])}월 {int(meeting_day[8:10])}일 "
-             f"인상확률 {blend * 100:.1f}% · KOFR OIS·통안채 91일 50:50")
+             f"인상확률 {blend * 100:.2f}% · KOFR OIS·통안채 91일 50:50")
     pieces = [
-        f"{day} 기준 다음 금통위 인상확률 {blend * 100:.1f}%, 두 시장모형에 각각 50% 가중치를 부여한 혼합 추정",
-        f"1개월 KOFR OIS의 단독 인상확률 {ois * 100:.1f}%",
-        f"통안증권 91일물의 금리경로 역산 인상확률 {msb_p * 100:.1f}%",
-        f"통안채 91일 수익률 {float(msb['rate']):.3f}%, 정상 스프레드 {float(msb['spread']) * 100:+.1f}bp 적용",
-        f"두 모형을 혼합한 동결확률 {blend_hold * 100:.1f}%, {direction}",
+        f"{day} 시장금리 기준 다음 금통위 인상확률 {blend * 100:.2f}%",
+        f"종합 예측의 동결확률 {hold * 100:.2f}%, 인하확률 {cut * 100:.2f}%",
+        f"합성 {tenor} KOFR OIS 모형의 단독 인상확률 {ois * 100:.2f}%",
+        f"통안증권 91일물 모형의 단독 인상확률 {msb_p * 100:.2f}%",
+        "두 구성 모형의 확률을 50:50으로 평균한 BOK워치 종합 예측",
     ]
-    if expected_ois is not None:
-        pieces.append(f"KOFR OIS 단독 기대 기준금리 {expected_ois:.2f}%, 통안채 모형 기대 기준금리 {msb_expected:.2f}%")
-    bond = inp.get("ktb3y") or {}
-    if number(bond.get("rate")) is not None and number(bond.get("chg_bp")) is not None:
-        pieces.append(f"같은 날 국고채 3년 금리 {float(bond['rate']):.3f}%, 전일 대비 {float(bond['chg_bp']):+.1f}bp")
-    pieces.append("통안채 91일물에는 복수 금통위 기대가 섞여 있어 근월 회의 확률이 금리경로 배분 가정에 민감한 구조")
+    bond = next((item for item in snapshot.get("inputs", []) if item.get("id") == "ktb3y"), {})
+    if (bond.get("date") == day and number(bond.get("rate")) is not None
+            and number(bond.get("chg_bp")) is not None):
+        pieces.append(f"같은 날 국고채 3년물 금리 {float(bond['rate']):.3f}%, 전일 대비 {float(bond['chg_bp']):+.1f}bp")
     return {
         "id": "watch:bok:" + day, "service": "bok", "day": day,
         "source_at": str(meta.get("built") or day),
         "title": title, "text": prose(pieces), "sentence_count": len(pieces),
         "source": "BOK워치 · KOFR OIS(50%) + 통안증권 91일(50%)",
         "url": BASE["bok"],
-        "note": ("NOW 혼합 추정. 통안채 91일물에는 여러 회의의 금리 기대가 포함되며, "
-                 "실제 정책 결정과 다를 수 있음."
-                 + (" 이번 관측은 BOK워치 공개 GitHub 스냅샷을 기준으로 작성 "
-                    "(Pages 배포 시각 차이)." if release == "github" else "")),
+        "note": ("BOK워치가 해당 회의·금리 기준일에 저장한 종합 예측. 실제 정책 결정과 다를 수 있음."
+                 + (" BOK워치 공개 GitHub 자료 기준(Pages 배포 시각 차이)." if release == "github" else "")),
         "release_channel": release,
-        "components": {"kofr_ois": round(ois, 5), "msb91": round(msb_p, 5),
-                       "weights": [0.5, 0.5], "bond_model": "min_hike"},
+        "components": {"kofr_ois": ois, "msb91": msb_p, "ois_source": row["ois_source"],
+                       "weights": [0.5, 0.5]},
     }
+
+
+def bok_update() -> dict:
+    return _bok_card(*_bok_latest_release())
 
 
 def fx_update() -> dict:
