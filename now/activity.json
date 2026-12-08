@@ -275,6 +275,19 @@
       "is_new": false
     },
     {
+      "id": "parcel-nation",
+      "name": "택배의 민족",
+      "description": "대한민국은 어떻게 택배 강국이 되었을까?",
+      "series": "archive",
+      "project_url": "https://databrew.co.kr/projects/parcel-nation/",
+      "url": "https://parcel.databrew.co.kr/",
+      "thumbnail": "../thumbs/magazine/parcel-nation.webp",
+      "paused": false,
+      "story": "대한민국은 어떻게 택배 강국이 되었을까. 택배의 민족은 국민 1인당 물동량과 육지 1㎢당 택배 밀도를 나라별로 비교합니다. 아파트, 온라인 쇼핑, 물류 허브까지 따라갑니다.",
+      "first_seen": "2026-12-08T16:16:56+09:00",
+      "is_new": true
+    },
+    {
       "id": "sahoegwabudo",
       "name": "사회과부도",
       "description": "세계지도 위에서 나라를 찾고, 도감과 랭킹으로 비교하고, 게임으로 확인합니다.",
@@ -1225,5 +1238,5 @@
       "summary_source": "editorial"
     }
   ],
-  "updated_at": "2026-12-08T16:10:34+09:00"
+  "updated_at": "2026-12-08T16:16:56+09:00"
 }
