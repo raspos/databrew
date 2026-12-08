@@ -35,4 +35,4 @@
 })();
 
 /* databrew GA4 pilot: consent is required; existing page counter remains intact. */
-(function(){var cs=document.currentScript;if(!cs||!cs.src)return;var s=document.createElement('script');s.src=new URL('databrew-analytics.js?v=43773d8e2ed7',cs.src).href;s.defer=true;s.dataset.databrewSdkLoader='pilot';document.head.appendChild(s);})();
+(function(){var cs=document.currentScript;if(!cs||!cs.src)return;var s=document.createElement('script');s.src=new URL('databrew-analytics.js?v=ff924f2904a1',cs.src).href;s.defer=true;s.dataset.databrewSdkLoader='pilot';document.head.appendChild(s);})();
