@@ -1,5 +1,21 @@
 [
   {
+    "id": "20261208-parcel-nation",
+    "title": "택배의 민족, 대한민국은 어떻게 택배 강국이 되었을까.",
+    "url": "articles/20261208-parcel-nation/",
+    "outlet": "프로딴짓러",
+    "date": "2026-12-08",
+    "tag": "택배의 민족",
+    "tagAuto": false,
+    "image": "https://parcel.databrew.co.kr/images/gonjiam-hero.webp",
+    "summary": "국민 한 사람당 연간 124.2개, 육지면적 1㎢당 하루 180개. 한국의 주거·소비 구조와 물류 인프라를 통해 택배 강국이 된 이유를 살펴봅니다.",
+    "en": {
+      "title": "The Republic of Parcels: How South Korea Became a Parcel Delivery Powerhouse",
+      "outlet": "databrew",
+      "summary": "How housing, online consumption and logistics infrastructure shape Korea’s exceptionally dense parcel delivery network."
+    }
+  },
+  {
     "id": "20261207-australia-tightening",
     "title": "금리 다섯 번 올리자 집값 40년 만에 최대 낙폭…한국처럼 ‘가계빚 많은’ 호주의 경고",
     "url": "articles/20261207-australia-tightening/",
