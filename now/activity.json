@@ -446,6 +446,28 @@
   ],
   "watch": [
     {
+      "id": "watch:bok:2026-12-09",
+      "service": "bok",
+      "day": "2026-12-09",
+      "source_at": "2026-12-09T19:36+09:00",
+      "title": "BOK워치 | 1월 14일 인상확률 29.92% · KOFR OIS·통안채 91일 50:50",
+      "text": "2026-12-09 시장금리 기준 다음 금통위 인상확률 29.92%. 종합 예측의 동결확률 68.98%, 인하확률 1.11%. 합성 3개월 KOFR OIS 모형의 단독 인상확률 0.00%. 통안증권 91일물 모형의 단독 인상확률 59.83%. 두 구성 모형의 확률을 50:50으로 평균한 BOK워치 종합 예측. 같은 날 국고채 3년물 금리 3.640%, 전일 대비 -4.2bp.",
+      "sentence_count": 6,
+      "source": "BOK워치 · KOFR OIS(50%) + 통안증권 91일(50%)",
+      "url": "https://bok.databrew.co.kr/",
+      "note": "BOK워치가 해당 회의·금리 기준일에 저장한 종합 예측. 실제 정책 결정과 다를 수 있음.",
+      "release_channel": "pages",
+      "components": {
+        "kofr_ois": 0.0,
+        "msb91": 0.598333,
+        "ois_source": "ois_3m",
+        "weights": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    {
       "id": "watch:records:2026-12-08",
       "service": "records",
       "day": "2026-12-08",
@@ -1250,5 +1272,5 @@
       "summary_source": "editorial"
     }
   ],
-  "updated_at": "2026-12-09T00:39:18+09:00"
+  "updated_at": "2026-12-10T02:59:51+09:00"
 }
