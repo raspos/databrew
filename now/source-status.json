@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-10T10:04:15+09:00",
+  "checked_at": "2026-12-10T17:53:39+09:00",
   "services": [
     {
       "id": "bok",
@@ -9,9 +9,9 @@
       "mode": "daily",
       "state": "ok",
       "observed_day": "2026-12-09",
-      "source_at": "2026-12-10T09:57+09:00",
+      "source_at": "2026-12-10T10:27+09:00",
       "lag_days": 1,
-      "last_success_at": "2026-12-10T10:04:15+09:00"
+      "last_success_at": "2026-12-10T17:53:39+09:00"
     },
     {
       "id": "fx",
@@ -22,7 +22,7 @@
       "observed_day": "2026-12-08",
       "source_at": "2026-12-08",
       "lag_days": 2,
-      "last_success_at": "2026-12-10T10:04:15+09:00"
+      "last_success_at": "2026-12-10T17:53:39+09:00"
     },
     {
       "id": "debt",
@@ -33,7 +33,7 @@
       "observed_day": "2026-12-03",
       "source_at": "2026-12-04T15:45+09:00",
       "lag_days": 7,
-      "last_success_at": "2026-12-10T10:04:15+09:00"
+      "last_success_at": "2026-12-10T17:53:39+09:00"
     },
     {
       "id": "pay",
@@ -55,7 +55,7 @@
       "observed_day": "2026-12-07",
       "source_at": "2026-12-07",
       "lag_days": 3,
-      "last_success_at": "2026-12-10T10:04:15+09:00"
+      "last_success_at": "2026-12-10T17:53:39+09:00"
     },
     {
       "id": "records",
@@ -66,7 +66,7 @@
       "observed_day": "2026-12-10",
       "source_at": "2026-12-10T08:44:39+09:00",
       "lag_days": 0,
-      "last_success_at": "2026-12-10T10:04:15+09:00"
+      "last_success_at": "2026-12-10T17:53:39+09:00"
     },
     {
       "id": "lee",
@@ -74,10 +74,10 @@
       "url": "https://lee.databrew.co.kr/",
       "mode": "daily",
       "state": "ok",
-      "observed_day": "2026-12-08",
-      "source_at": "2026-12-08T06:16:19.937078+00:00",
-      "lag_days": 2,
-      "last_success_at": "2026-12-10T10:04:15+09:00"
+      "observed_day": "2026-12-10",
+      "source_at": "2026-12-10T01:46:17.008523+00:00",
+      "lag_days": 0,
+      "last_success_at": "2026-12-10T17:53:39+09:00"
     }
   ]
 }
