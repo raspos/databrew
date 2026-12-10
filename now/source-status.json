@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-10T18:59:46+09:00",
+  "checked_at": "2026-12-11T02:11:54+09:00",
   "services": [
     {
       "id": "bok",
@@ -10,8 +10,8 @@
       "state": "ok",
       "observed_day": "2026-12-09",
       "source_at": "2026-12-10T10:27+09:00",
-      "lag_days": 1,
-      "last_success_at": "2026-12-10T18:59:46+09:00"
+      "lag_days": 2,
+      "last_success_at": "2026-12-11T02:11:54+09:00"
     },
     {
       "id": "fx",
@@ -19,10 +19,10 @@
       "url": "https://fx.databrew.co.kr/",
       "mode": "daily",
       "state": "ok",
-      "observed_day": "2026-12-08",
-      "source_at": "2026-12-08",
-      "lag_days": 2,
-      "last_success_at": "2026-12-10T18:59:46+09:00"
+      "observed_day": "2026-12-10",
+      "source_at": "2026-12-10",
+      "lag_days": 1,
+      "last_success_at": "2026-12-11T02:11:54+09:00"
     },
     {
       "id": "debt",
@@ -32,8 +32,8 @@
       "state": "ok",
       "observed_day": "2026-12-03",
       "source_at": "2026-12-04T15:45+09:00",
-      "lag_days": 7,
-      "last_success_at": "2026-12-10T18:59:46+09:00"
+      "lag_days": 8,
+      "last_success_at": "2026-12-11T02:11:54+09:00"
     },
     {
       "id": "pay",
@@ -54,8 +54,8 @@
       "state": "ok",
       "observed_day": "2026-12-07",
       "source_at": "2026-12-07",
-      "lag_days": 3,
-      "last_success_at": "2026-12-10T18:59:46+09:00"
+      "lag_days": 4,
+      "last_success_at": "2026-12-11T02:11:54+09:00"
     },
     {
       "id": "records",
@@ -65,8 +65,8 @@
       "state": "ok",
       "observed_day": "2026-12-10",
       "source_at": "2026-12-10T08:44:39+09:00",
-      "lag_days": 0,
-      "last_success_at": "2026-12-10T18:59:46+09:00"
+      "lag_days": 1,
+      "last_success_at": "2026-12-11T02:11:54+09:00"
     },
     {
       "id": "lee",
@@ -76,8 +76,8 @@
       "state": "ok",
       "observed_day": "2026-12-10",
       "source_at": "2026-12-10T01:46:17.008523+00:00",
-      "lag_days": 0,
-      "last_success_at": "2026-12-10T18:59:46+09:00"
+      "lag_days": 1,
+      "last_success_at": "2026-12-11T02:11:54+09:00"
     }
   ]
 }
