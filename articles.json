@@ -1,5 +1,22 @@
 [
   {
+    "id": "20261211-road-to-50k",
+    "title": "1인당 국민소득 4만5000달러 시대를 눈앞에 둔 대한민국, 다음 성장의 공식은 무엇일까요.",
+    "url": "articles/20261211-road-to-50k/",
+    "outlet": "프로딴짓러",
+    "date": "2026-12-11",
+    "tag": "ROAD TO $50K",
+    "tagAuto": true,
+    "image": "shots/road-to-50k.png",
+    "summary": "한은의 올해 1인당 GNI 4만5000달러 돌파 전망을 계기로 주요국의 성장 경로와 한국의 다음 성장 공식, 5만 달러의 의미를 탐구합니다.",
+    "en": {
+      "title": "Korea Nears $45,000 in Income per Person: What Is Its Next Growth Formula?",
+      "outlet": "databrew",
+      "summary": "An interactive examination of Korea's growth trajectory, the path to $50,000 in GNI per capita, and the gap between national income and household prosperity."
+    },
+    "project": "road-to-50k"
+  },
+  {
     "id": "20261208-parcel-nation",
     "title": "택배의 민족, 대한민국은 어떻게 택배 강국이 되었을까.",
     "url": "articles/20261208-parcel-nation/",
