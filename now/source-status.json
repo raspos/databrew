@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-11T02:11:54+09:00",
+  "checked_at": "2026-12-11T14:57:42+09:00",
   "services": [
     {
       "id": "bok",
@@ -8,10 +8,10 @@
       "url": "https://bok.databrew.co.kr/",
       "mode": "daily",
       "state": "ok",
-      "observed_day": "2026-12-09",
-      "source_at": "2026-12-10T10:27+09:00",
-      "lag_days": 2,
-      "last_success_at": "2026-12-11T02:11:54+09:00"
+      "observed_day": "2026-12-10",
+      "source_at": "2026-12-11T14:56+09:00",
+      "lag_days": 1,
+      "last_success_at": "2026-12-11T14:57:42+09:00"
     },
     {
       "id": "fx",
@@ -19,10 +19,10 @@
       "url": "https://fx.databrew.co.kr/",
       "mode": "daily",
       "state": "ok",
-      "observed_day": "2026-12-10",
-      "source_at": "2026-12-10",
-      "lag_days": 1,
-      "last_success_at": "2026-12-11T02:11:54+09:00"
+      "observed_day": "2026-12-11",
+      "source_at": "2026-12-11",
+      "lag_days": 0,
+      "last_success_at": "2026-12-11T14:57:42+09:00"
     },
     {
       "id": "debt",
@@ -33,7 +33,7 @@
       "observed_day": "2026-12-03",
       "source_at": "2026-12-04T15:45+09:00",
       "lag_days": 8,
-      "last_success_at": "2026-12-11T02:11:54+09:00"
+      "last_success_at": "2026-12-11T14:57:42+09:00"
     },
     {
       "id": "pay",
@@ -55,7 +55,7 @@
       "observed_day": "2026-12-07",
       "source_at": "2026-12-07",
       "lag_days": 4,
-      "last_success_at": "2026-12-11T02:11:54+09:00"
+      "last_success_at": "2026-12-11T14:57:42+09:00"
     },
     {
       "id": "records",
@@ -63,10 +63,10 @@
       "url": "https://records.databrew.co.kr/",
       "mode": "daily",
       "state": "ok",
-      "observed_day": "2026-12-10",
-      "source_at": "2026-12-10T08:44:39+09:00",
-      "lag_days": 1,
-      "last_success_at": "2026-12-11T02:11:54+09:00"
+      "observed_day": "2026-12-11",
+      "source_at": "2026-12-11T09:08:14+09:00",
+      "lag_days": 0,
+      "last_success_at": "2026-12-11T14:57:42+09:00"
     },
     {
       "id": "lee",
@@ -74,10 +74,10 @@
       "url": "https://lee.databrew.co.kr/",
       "mode": "daily",
       "state": "ok",
-      "observed_day": "2026-12-10",
-      "source_at": "2026-12-10T01:46:17.008523+00:00",
-      "lag_days": 1,
-      "last_success_at": "2026-12-11T02:11:54+09:00"
+      "observed_day": "2026-12-11",
+      "source_at": "2026-12-11T05:35:21.915709+00:00",
+      "lag_days": 0,
+      "last_success_at": "2026-12-11T14:57:42+09:00"
     }
   ]
 }
