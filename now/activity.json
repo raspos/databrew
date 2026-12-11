@@ -288,6 +288,19 @@
       "is_new": true
     },
     {
+      "id": "road-to-50k",
+      "name": "ROAD TO $50K",
+      "description": "한국은 무엇으로 다음 1만 달러를 벌 것인가?",
+      "series": "archive",
+      "project_url": "https://databrew.co.kr/projects/road-to-50k/",
+      "url": "https://50k.databrew.co.kr/",
+      "thumbnail": "../thumbs/magazine/road-to-50k.webp",
+      "paused": false,
+      "story": "한국은 무엇으로 다음 1만 달러를 벌 것인가. ROAD TO $50K는 14개국 소득 비교와 산업 구조, 성장 요인 분해를 거쳐 5만 달러 도달 시점을 시뮬레이터로 살펴봅니다.",
+      "first_seen": "2026-12-11T16:45:56+09:00",
+      "is_new": true
+    },
+    {
       "id": "sahoegwabudo",
       "name": "사회과부도",
       "description": "세계지도 위에서 나라를 찾고, 도감과 랭킹으로 비교하고, 게임으로 확인합니다.",
@@ -1366,5 +1379,5 @@
       "summary_source": "editorial"
     }
   ],
-  "updated_at": "2026-12-11T15:50:37+09:00"
+  "updated_at": "2026-12-11T16:45:56+09:00"
 }
