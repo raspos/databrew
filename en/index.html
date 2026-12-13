@@ -546,9 +546,7 @@ html { scroll-behavior: smooth; }
 }
 @media(prefers-reduced-motion:reduce){.now-roll-link{transition:none}}
 
-.home-duo { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 24px; align-items: start; margin: 0 0 22px; }
-.home-duo .stories { margin: 0; }
-.home-duo:has(.stories[hidden]) { grid-template-columns: minmax(0, 1fr); }
+.home-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 0 0 22px; }
 .people-latest { display: grid; grid-template-columns: minmax(0, 46%) minmax(0, 1fr); gap: 14px; align-items: start; border-top: 2px solid var(--ink); padding: 12px 2px 0; }
 .people-latest[hidden] { display: none; }
 .people-latest img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 6px; }
@@ -562,6 +560,7 @@ html { scroll-behavior: smooth; }
 .people-more a { color: var(--accent); text-decoration: none; }
 @media (max-width: 820px) { .home-duo { grid-template-columns: minmax(0, 1fr); } }
 </style>
+<link rel="stylesheet" href="../videos/hub.css">
 </head>
 <body>
 <div class="wrap">
@@ -622,12 +621,18 @@ html { scroll-behavior: smooth; }
     </article>
     <p class="people-more"><a href="https://people.databrew.co.kr/">View all →</a></p>
   </section>
+  <section id="videos" aria-labelledby="h-videos" hidden>
+    <div class="stories-head"><h2 class="stories-title" id="h-videos">VIDEOS</h2><p class="stories-sub"></p></div>
+    <article class="video-latest"></article>
+    <button class="video-all" type="button" aria-haspopup="dialog">See all videos →</button>
+  </section>
+  </div>
+
   <section class="stories" id="stories" aria-labelledby="h-stories" hidden>
     <div class="stories-head"><h2 class="stories-title" id="h-stories">STORIES</h2><p class="stories-sub">The stories behind the numbers, brewed strong</p></div>
     <ul class="stories-list" aria-label="STORIES"></ul>
     <p class="stories-more" hidden><a href="stories/">See all stories →</a></p>
   </section>
-  </div>
 
   <div class="project-search" role="search" aria-label="Search projects">
     <label for="projectSearch">Search projects</label>
@@ -1464,6 +1469,7 @@ html { scroll-behavior: smooth; }
 })();
 </script>
 <script src="../now/teaser.js" defer></script>
+<script src="../videos/hub.js" defer></script>
 <script src="../analytics.js" defer></script>
 </body>
 </html>

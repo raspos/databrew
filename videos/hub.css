@@ -1,0 +1,78 @@
+/* Match the height of the adjacent 46%-wide square portrait at 9:16. */
+.home-duo > section:not([hidden]) { display: flex; flex-direction: column; min-width: 0; }
+.home-duo .people-latest:not([hidden]), .video-latest { flex: 1; }
+.home-duo .people-more, .video-all { margin: 0 2px; }
+.home-duo .people-more a, .video-all, .video-related, .video-download {
+  display: inline-flex; align-items: center; min-height: 44px;
+  color: var(--accent); font-size: 14px; font-weight: 600; text-decoration: none;
+}
+.home-duo .people-more a:hover, .video-all:hover, .video-related:hover, .video-download:hover, .video-title:hover {
+  text-decoration: underline; text-underline-offset: 3px;
+}
+#videos button { padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer; line-height: inherit; }
+#videos :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.video-all { align-self: flex-start; }
+.video-latest { border-top: 2px solid var(--ink); padding: 12px 2px 0; }
+.video-open {
+  position: relative;
+  display: grid; grid-template-columns: max(104px, 25.875%) minmax(0, 1fr); gap: 14px;
+  text-align: left; color: var(--ink); align-items: start; width: 100%;
+}
+.video-poster {
+  position: relative; display: grid; place-items: center; overflow: hidden;
+  width: 100%; aspect-ratio: 9 / 16; border-radius: 6px; background: var(--shot);
+}
+.video-poster img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; }
+.video-play {
+  display: grid; place-items: center; position: relative; width: 44px; height: 44px;
+  background: rgb(0 0 0 / 70%); border: 1px solid rgb(255 255 255 / 80%); border-radius: 50%;
+}
+.video-play::after { content: ""; border: 8px solid transparent; border-left: 13px solid white; margin-right: -11px; }
+.video-open:has(button:hover) .video-play { background: #000; }
+.video-duration {
+  position: absolute; bottom: 6px; right: 6px; padding: 2px 5px; border-radius: 3px;
+  font: 500 12px/1.4 var(--font-mono); background: rgb(0 0 0 / 80%); color: #fff;
+}
+.video-copy { display: grid; gap: 6px; min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
+.video-name { color: var(--accent); font-size: 16px; font-weight: 700; }
+#videos .video-title { text-align: left; font-size: 17px; font-weight: 700; line-height: 1.45; color: inherit; word-break: inherit; }
+.video-title::after { content: ""; position: absolute; inset: 0; }
+.video-subtitle { font-size: 14px; }
+.video-date { font: 12px/1.6 var(--font-mono); color: var(--muted); }
+.video-copy .video-related { position: relative; justify-self: start; }
+
+html:has(.video-dialog[open]) { overflow: hidden; }
+.video-dialog {
+  width: min(520px, calc(100% - 24px)); max-width: none; max-height: 94vh; max-height: 94dvh;
+  margin: auto; border: 1px solid var(--rule); padding: 0; border-radius: 6px;
+  background: var(--board); color: var(--ink); overscroll-behavior: contain;
+}
+.video-dialog::backdrop { background: rgb(0 0 0 / 68%); }
+.video-archive { scroll-padding-top: 60px; }
+.video-archive .video-dialog-head { position: sticky; top: 0; z-index: 1; background: var(--board); }
+.video-dialog-head { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 6px 10px 6px 16px; }
+.video-dialog-head h3 { margin: 0; font-size: 16px; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+.video-close { min-width: 44px; min-height: 44px; font-size: 14px; font-weight: 600; color: var(--accent); }
+.video-player { width: min(400px, calc(100% - 24px)); }
+.video-player video {
+  display: block; margin: auto; width: 100%; aspect-ratio: 9 / 16;
+  max-height: calc(94vh - 148px); max-height: calc(94dvh - 148px); background: #000;
+}
+.video-player video:fullscreen { max-height: none; height: 100%; }
+.video-actions { display: flex; flex-wrap: wrap; column-gap: 10px; justify-content: space-between; padding: 2px 14px; }
+.video-feedback { margin: 8px 16px; font-size: 14px; }
+.video-list { margin: 0; padding: 0 16px; list-style: none; }
+.video-list li { border-top: 1px solid var(--rule); padding: 12px 0; }
+.video-list .video-open { grid-template-columns: 72px minmax(0, 1fr); align-items: center; }
+.video-list .video-play { width: 32px; height: 32px; }
+.video-list .video-name { font-size: 13px; }
+#videos .video-list .video-title { font-size: 16px; }
+.video-more { display: block; min-height: 44px; margin: 0 auto 8px; font-size: 14px; color: var(--accent); font-weight: 600; }
+#videos [hidden] { display: none; }
+@media (min-width: 821px) {
+  .home-duo:has(#videos[hidden]) { grid-template-columns: minmax(0, 1fr); }
+  .home-duo:has(#videos[hidden]) .people-latest { grid-template-columns: min(22%, 254px) minmax(0, 1fr); }
+}
+@media (max-width: 820px) {
+  .video-open { grid-template-columns: clamp(110px, 32%, 168px) minmax(0, 1fr); }
+}
