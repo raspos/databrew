@@ -4,32 +4,50 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 활용 — databrew</title>
-<meta name="description" content="AI의 도움을 받은 범위와 결과를 확인한 방법을 독자에게 설명합니다.">
+<meta name="description" content="databrew에서 AI는 단순히 글을 대신 써주는 도구가 아닙니다.">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://databrew.co.kr/ai-policy/">
 <link rel="stylesheet" href="/detail.css">
 <style>
 :root{--board:#faf9f6;--cell:#fff;--ink:#17242b;--rule:#dadfe0;--accent:#8a4b1c;--muted:#53626a}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--board:#12191e;--cell:#19242a;--ink:#f1f3f3;--muted:#aab7be;--rule:#36464d;--accent:#f2c4a0}}
 body{background:var(--board);color:var(--ink);font-family:var(--font-body);word-break:keep-all;overflow-wrap:anywhere}
-main{max-width:720px;margin:32px auto;padding:0 20px}
-h1{font-size:32px;margin:0 0 16px}
-h2{font-size:18px;border-top:1px solid var(--rule);padding-top:20px;margin:24px 0 8px}
-p{font-size:16px;line-height:1.8;margin:0}main a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+main,.foot{width:min(100% - 40px,680px);margin-inline:auto}
+main{padding:clamp(32px,6vw,64px) 0 48px}
+h1,h2,h3{line-height:1.4;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,36px);margin:0 0 24px}
+h2{font-size:clamp(21px,3vw,25px);margin:40px 0 12px;padding-top:20px;border-top:1px solid var(--rule)}
+h3{font-size:19px;margin:28px 0 8px}
+p,li{font-size:16px;line-height:1.85}
+p{margin:0 0 16px}
+ul{padding-left:20px}
+.statement{font-size:clamp(21px,3vw,28px);line-height:1.5;letter-spacing:-.035em;margin:0 0 8px;text-wrap:balance}
+.subtitle{color:var(--muted);font-family:var(--font-mono);font-size:13px}
+.related{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:32px}
+.technical{margin:24px 0 0;color:var(--muted);font-size:14px}
+body .foot{margin:0 auto;padding:20px 0 32px}
 </style>
 </head>
 <body>
 <nav class="topnav" aria-label="서비스 이동"><a class="brand" href="/">← databrew</a><a href="/stories/">STORIES</a></nav>
 <main>
-<h1>AI 활용</h1>
-<p>AI의 도움을 받은 범위와 결과를 확인한 방법을 독자에게 설명합니다.</p>
-<h2>사용 범위</h2>
-<p>자료 정리, 코드 작성, 그래프 생성과 문장 점검에 AI를 사용할 수 있습니다. 예를 들어 <a href="/articles/20261121-atls/">사회과부도 제작기</a>는 AI와 함께 서비스를 만든 과정을 다룹니다. 기사와 소개된 도구의 제작 과정은 구분합니다.</p>
-<h2>검증</h2>
-<p>AI가 제안한 수치와 인용문은 원문에서 다시 확인합니다. 그래프는 축과 단위, 비교 기간, 원자료 값을 대조합니다. 확인되지 않은 발언을 인용하거나 불명확한 통계를 채워 넣지 않습니다.</p>
-<h2>공개 범위</h2>
-<p>기사 하단의 출처와 제작 정보에서 AI가 도운 작업과 확인 방법을 알립니다. 과거 기록이 없을 때는 사용 여부를 단정하지 않습니다. 편집과 정정 책임은 운영자에게 있습니다.</p>
+<h1>AI와 함께 만드는 저널리즘</h1>
+<p>databrew에서 AI는 단순히 글을 대신 써주는 도구가 아닙니다.</p>
+<p>새로운 질문을 발견하고, 자료를 분석하고, 코드를 작성하며, 기존에는 구현하기 어려웠던 콘텐트와 서비스를 만드는 데 활용하는 협업 도구입니다.</p>
+<p>AI가 저널리즘을 어떻게 바꿀 수 있는지를 탐색하는 것 자체가 databrew의 핵심 실험 중 하나입니다.</p>
+<h2>AI를 활용하는 영역</h2>
+<p>기획, 자료 조사, 데이터 처리, 통계 분석, 프로그래밍, 시각화, 원고 작성과 편집, 영상 제작, 서비스 운영 등 콘텐트 제작의 다양한 과정에서 AI를 활용합니다.</p>
+<h2>AI의 결과를 그대로 믿지 않습니다.</h2>
+<p>AI는 존재하지 않는 출처를 만들어내거나 숫자를 잘못 계산하고, 그럴듯하지만 근거 없는 결론을 제시할 수 있습니다.</p>
+<p>AI가 생성한 정보 자체를 사실의 근거로 삼지 않으며, 중요한 수치와 인용은 원자료와 대조하는 것을 원칙으로 합니다.</p>
+<h2>자동화와 판단의 구분</h2>
+<p>반복적인 데이터 수집과 갱신은 자동화할 수 있습니다. 그러나 콘텐트의 방향과 의미에 대한 편집 판단, 오류를 수정할 책임은 운영자에게 있습니다.</p>
+<p>자동으로 생성되거나 갱신되는 콘텐트는 그 성격을 독자가 이해할 수 있도록 표시합니다.</p>
+<h2>활용 과정의 투명성</h2>
+<p>AI가 콘텐트의 내용이나 제작 방식에 실질적으로 영향을 미친 경우 그 활용 범위를 가능한 한 설명합니다. 과거 작업의 AI 활용 기록이 남아 있지 않은 경우 이를 임의로 추정하지 않습니다.</p>
+<p>databrew는 AI를 사용하지 않는 저널리즘을 지향하지 않습니다. AI를 적극적으로 활용하면서도 정확성과 신뢰성을 유지할 수 있는 저널리즘을 실험합니다.</p>
 </main>
-<footer class="foot"><a href="/">databrew</a><a href="/privacy/">개인정보처리방침</a><nav data-databrew-policies aria-label="운영 정보" style="width:100%;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px"><a href="/about/">소개</a><a href="/author/">저자</a><a href="/editorial-policy/">편집 원칙</a><a href="/data-methodology/">데이터 방법론</a><a href="/ai-policy/">AI 활용</a><a href="/corrections/">정정</a><a href="/contact/">문의</a></nav></footer>
+<footer class="foot"><nav data-databrew-policies aria-label="운영 정보" style="display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;font-size:13px;line-height:1.7"><a style="color:var(--ink,inherit);white-space:nowrap" href="/about/">ABOUT</a><span aria-hidden="true">·</span><a style="color:var(--ink,inherit);white-space:nowrap" href="/editorial-policy/">편집 원칙</a><span aria-hidden="true">·</span><a style="color:var(--ink,inherit);white-space:nowrap" href="/contact/">문의</a><span aria-hidden="true">·</span><a style="color:var(--ink,inherit);white-space:nowrap" href="/privacy/">개인정보처리방침</a></nav></footer>
 <script src="/analytics.js" defer></script>
 </body>
 </html>

@@ -8,16 +8,19 @@ const DataBrewSEO = (function seoModule(){
  const rows=list=>list.filter(a=>a&&/^articles\/[\w-]+\/$/.test(a.url||'')&&a.title&&date(a.date)).sort((a,b)=>b.date.localeCompare(a.date)||a.url.localeCompare(b.url));
  function body(html){const m=/<div\b[^>]*class=["'][^"']*\bart-body\b[^"']*["'][^>]*>/i.exec(html);if(!m)throw Error('article body missing');const start=m.index+m[0].length,re=/<\/?div\b[^>]*>/gi;re.lastIndex=start;let depth=1,t;while((t=re.exec(html))){depth+=t[0][1]==='/'?-1:1;if(!depth)return html.slice(start,t.index);}throw Error('unclosed article body');}
  const policies={
-  'about':'소개', 'author':'저자', 'editorial-policy':'편집 원칙', 'data-methodology':'데이터 방법론',
+  'about':'ABOUT', 'author':'운영자 소개', 'editorial-policy':'편집 원칙', 'data-methodology':'데이터 방법론',
   'ai-policy':'AI 활용', 'corrections':'정정', 'contact':'문의'
  };
- function footer(html){
-  const nav='<nav data-databrew-policies aria-label="운영 정보" style="width:100%;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px">'+
-   Object.entries(policies).map(([slug,label])=>'<a href="/'+slug+'/">'+label+'</a>').join('')+'</nav>';
+ const footerLinks = {
+  about:'ABOUT', 'editorial-policy':'편집 원칙', contact:'문의', privacy:'개인정보처리방침'
+};
+function footer(html){
+  const nav='<nav data-databrew-policies aria-label="운영 정보" style="display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;font-size:13px;line-height:1.7">'+
+    Object.entries(footerLinks).map(([slug,label])=>'<a style="color:var(--ink,inherit);white-space:nowrap" href="/'+slug+'/">'+label+'</a>').join('<span aria-hidden="true">·</span>')+'</nav>';
   if(/<nav data-databrew-policies\b/.test(html))return html.replace(/<nav data-databrew-policies\b[^>]*>[\s\S]*?<\/nav>/,nav);
   return html.replace(/<\/footer>/i,nav+'</footer>');
- }
- function validate(a){
+}
+function validate(a){
   const check=(ok,msg)=>{if(!ok)throw Error((a.id||'기사')+' · '+msg);};
   check(/^[\w-]+$/.test(a.id)&&a.url==='articles/'+a.id+'/','잘못된 기사 경로');
   check(date(a.date)&&(!a.updated||date(a.updated)&&a.updated>=a.date),'최초 발행일 또는 수정일 오류');
@@ -81,6 +84,6 @@ const DataBrewSEO = (function seoModule(){
  function sitemap(list,old){let clean=old.replace(/^\s*<url>\s*<loc>https:\/\/databrew\.co\.kr\/articles\/[^<]+<\/loc>[\s\S]*?<\/url>\s*\n/gm,'');if(!clean.includes('</urlset>'))throw Error('invalid sitemap');const info=Object.keys(policies).map(s=>SITE+s+'/').filter(url=>!clean.includes('<loc>'+url+'</loc>')).map(url=>'  <url><loc>'+url+'</loc></url>\n').join('');return clean.replace('</urlset>',info+rows(list).map(a=>'  <url><loc>'+SITE+a.url+'</loc><lastmod>'+(date(a.updated)||a.date)+'</lastmod></url>\n').join('')+'</urlset>');}
  const rssLink='<link rel="alternate" type="application/rss+xml" title="databrew STORIES" href="'+SITE+'rss.xml">';
  function archive(list,html){const items=list.filter(a=>a&&a.title&&(/^articles\/[\w-]+\/$/.test(a.url||'')||/^https?:\/\/\S+$/.test(a.url||''))).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));const markup=items.map((a,i)=>'<tr><td class="bd-n">'+(items.length-i)+'</td><td class="bd-t"><a href="'+esc(/^articles\//.test(a.url)?'../'+a.url:a.url)+'">'+esc(a.title)+'</a><p class="bd-m">'+esc(a.date||'')+'</p></td><td class="bd-svc">'+esc(a.project||'')+'</td><td class="bd-d">'+esc(a.date||'')+'</td><td class="bd-v"></td></tr>').join('\n');if(!/<tbody id="bdBody">[\s\S]*?<\/tbody>/.test(html))throw Error('archive template missing');html=html.replace(/<tbody id="bdBody">[\s\S]*?<\/tbody>/,()=>'<tbody id="bdBody">\n'+markup+'\n</tbody>').replace(/(<b id="arCount">)\d+(<\/b>)/,(_,a,b)=>a+items.length+b).replace(".catch(function () { msg(EN ? 'Could not load the stories.' : '기사를 불러오지 못했습니다.'); });",".catch(function () { if (!body.querySelector('a')) msg(EN ? 'Could not load the stories.' : '기사를 불러오지 못했습니다.'); });");html=footer(largePreview(html.replace(/databrew STORIES/gi,'databrew STORIES')));return html.includes(rssLink)?html:html.replace('</head>',rssLink+'\n</head>');}
- return {body,plain,validate,policies,footer,largePreview,rows,feed,sitemap,archive,enrich,articleMeta,rssLink};
+ return {body,plain,validate,policies,footerLinks,footer,largePreview,rows,feed,sitemap,archive,enrich,articleMeta,rssLink};
 })();
 if (typeof module !== 'undefined') module.exports = DataBrewSEO;

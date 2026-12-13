@@ -4,32 +4,51 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>데이터 방법론 — databrew</title>
-<meta name="description" content="자료의 시점과 분모를 먼저 확인하면 같은 수치에서 다른 결론이 나오는 이유를 알 수 있습니다.">
+<meta name="description" content="데이터는 세상을 이해하는 강력한 도구지만, 숫자 자체가 언제나 정답을 말해주는 것은 아닙니다.">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://databrew.co.kr/data-methodology/">
 <link rel="stylesheet" href="/detail.css">
 <style>
 :root{--board:#faf9f6;--cell:#fff;--ink:#17242b;--rule:#dadfe0;--accent:#8a4b1c;--muted:#53626a}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--board:#12191e;--cell:#19242a;--ink:#f1f3f3;--muted:#aab7be;--rule:#36464d;--accent:#f2c4a0}}
 body{background:var(--board);color:var(--ink);font-family:var(--font-body);word-break:keep-all;overflow-wrap:anywhere}
-main{max-width:720px;margin:32px auto;padding:0 20px}
-h1{font-size:32px;margin:0 0 16px}
-h2{font-size:18px;border-top:1px solid var(--rule);padding-top:20px;margin:24px 0 8px}
-p{font-size:16px;line-height:1.8;margin:0}main a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+main,.foot{width:min(100% - 40px,680px);margin-inline:auto}
+main{padding:clamp(32px,6vw,64px) 0 48px}
+h1,h2,h3{line-height:1.4;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,36px);margin:0 0 24px}
+h2{font-size:clamp(21px,3vw,25px);margin:40px 0 12px;padding-top:20px;border-top:1px solid var(--rule)}
+h3{font-size:19px;margin:28px 0 8px}
+p,li{font-size:16px;line-height:1.85}
+p{margin:0 0 16px}
+ul{padding-left:20px}
+.statement{font-size:clamp(21px,3vw,28px);line-height:1.5;letter-spacing:-.035em;margin:0 0 8px;text-wrap:balance}
+.subtitle{color:var(--muted);font-family:var(--font-mono);font-size:13px}
+.related{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:32px}
+.technical{margin:24px 0 0;color:var(--muted);font-size:14px}
+body .foot{margin:0 auto;padding:20px 0 32px}
 </style>
 </head>
 <body>
 <nav class="topnav" aria-label="서비스 이동"><a class="brand" href="/">← databrew</a><a href="/stories/">STORIES</a></nav>
 <main>
-<h1>데이터 방법론</h1>
-<p>자료의 시점과 분모를 먼저 확인하면 같은 수치에서 다른 결론이 나오는 이유를 알 수 있습니다.</p>
-<h2>기준일과 갱신</h2>
-<p>관측일은 수치가 가리키는 때, 발표일은 생산기관이 공개한 때입니다. 예를 들어 <a href="/articles/20261201-bokwatch/">12월 1일 금통위 전망</a>은 11월 30일 시장금리를 사용했습니다. 실시간 서비스가 갱신돼도 기사의 기준일은 유지합니다.</p>
-<h2>단위와 분모</h2>
-<p>택배 밀도는 연간 물량을 육지 면적과 그해 일수로 나눠 비교합니다. 1인당 이용량은 연간 물량을 인구로 나눈 값입니다. 국가에 따라 집계 대상이 다르면 비교 범위를 밝힙니다.</p>
-<h2>결측과 추정</h2>
-<p>수집 실패와 관측값 0을 구분합니다. 확률에는 대상 사건, 모형에 넣은 관측일과 한계를 표시합니다. 반올림으로 합계가 달라질 수 있습니다. 결과가 나온 뒤에는 사전 기록과 비교합니다.</p>
+<h1>숫자를 다루는 방법</h1>
+<p>데이터는 세상을 이해하는 강력한 도구지만, 숫자 자체가 언제나 정답을 말해주는 것은 아닙니다.</p>
+<p>같은 데이터라도 어떤 기간을 선택하고, 무엇과 비교하며, 어떤 방법으로 계산하느냐에 따라 전혀 다른 이야기가 만들어질 수 있습니다.</p>
+<p>databrew는 다음 기준에 따라 데이터를 분석합니다.</p>
+<h2>출처와 기준 시점</h2>
+<p>공공기관, 국제기구, 기업 공시, 거래소 등 확인 가능한 자료를 우선 활용합니다. 관측 시점과 발표 시점, 서비스 업데이트 시점을 구분합니다.</p>
+<h2>비교 가능한 숫자</h2>
+<p>국가 간 비교, 시계열 분석, 순위 산출 과정에서 통계의 정의와 단위, 조사 대상이 일치하는지 확인합니다. 서로 다른 기준의 자료를 비교할 때는 그 한계를 밝힙니다.</p>
+<h2>추정과 예측</h2>
+<p>databrew의 일부 프로젝트는 시장가격과 과거 데이터 등을 활용해 미래 사건의 발생 가능성을 추정합니다. 이는 공식 전망이나 확정된 결과가 아닙니다.</p>
+<p>모형의 정확도와 한계를 지속적으로 점검하고, 가능한 경우 과거 예측과 실제 결과를 비교합니다.</p>
+<h2>누락과 갱신</h2>
+<p>수집하지 못한 값과 실제로 0인 값을 구분합니다. 최신 자료를 확보하지 못했을 때는 확인 가능한 마지막 자료의 기준일을 표시하는 것을 원칙으로 합니다.</p>
+<h2>프로젝트별 방법론</h2>
+<p>데이터의 성격과 분석 목적이 서로 다르기 때문에 세부 산식과 자료 출처는 개별 프로젝트의 방법론을 따릅니다.</p>
+<nav class="related" aria-label="관련 링크"><a href="https://pay.databrew.co.kr/methodology.html" rel="noreferrer">PAY워치</a><a href="https://gaemi.databrew.co.kr/method.html" rel="noreferrer">개미 지수</a><a href="https://github.com/raspos/lee_watch/blob/main/docs/model-protocol.md" rel="noreferrer">이현중 WATCH</a></nav>
 </main>
-<footer class="foot"><a href="/">databrew</a><a href="/privacy/">개인정보처리방침</a><nav data-databrew-policies aria-label="운영 정보" style="width:100%;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px"><a href="/about/">소개</a><a href="/author/">저자</a><a href="/editorial-policy/">편집 원칙</a><a href="/data-methodology/">데이터 방법론</a><a href="/ai-policy/">AI 활용</a><a href="/corrections/">정정</a><a href="/contact/">문의</a></nav></footer>
+<footer class="foot"><nav data-databrew-policies aria-label="운영 정보" style="display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;font-size:13px;line-height:1.7"><a style="color:var(--ink,inherit);white-space:nowrap" href="/about/">ABOUT</a><span aria-hidden="true">·</span><a style="color:var(--ink,inherit);white-space:nowrap" href="/editorial-policy/">편집 원칙</a><span aria-hidden="true">·</span><a style="color:var(--ink,inherit);white-space:nowrap" href="/contact/">문의</a><span aria-hidden="true">·</span><a style="color:var(--ink,inherit);white-space:nowrap" href="/privacy/">개인정보처리방침</a></nav></footer>
 <script src="/analytics.js" defer></script>
 </body>
 </html>

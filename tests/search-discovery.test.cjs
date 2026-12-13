@@ -18,7 +18,11 @@ function schema(h) {
 }
 
 function policies(h) {
-  for(const slug of Object.keys(seo.policies)) assert.ok(h.includes('href="/'+slug+'/"'));
+  const nav=h.match(/<nav data-databrew-policies\b[^>]*>([\s\S]*?)<\/nav>/g);
+  assert.equal(nav?.length,1);
+  assert.deepEqual([...nav[0].matchAll(/href="([^"]+)"/g)].map(m=>m[1]),['/about/','/editorial-policy/','/contact/','/privacy/']);
+  assert.equal(seo.plain(nav[0]).replace(/\s/g,''),'ABOUT·편집원칙·문의·개인정보처리방침');
+  assert.equal(seo.footer(h),h);
 }
 
 for(const a of seo.rows(list)) {
@@ -118,4 +122,19 @@ test('CMS checks image and source before writes, preserves publication date',asy
   await assert.rejects(ctx.prepareStory(a,'edited',[],true),/열리지/);
   ctx.originalSource=null;
   await assert.rejects(ctx.prepareStory(a,'edited',[],true),/덮어쓰기/);
+});
+
+test('reader navigation is distinct from all seven indexed pages',()=>{
+  assert.equal(Object.keys(seo.policies).length,7);
+  assert.equal(Object.keys(seo.footerLinks).length,4);
+  const about=read('about/index.html');
+  for (const path of ['/#watch','/#craft','/stories/','https://people.databrew.co.kr/','/#videos','/now/','/author/'])
+    assert.ok(about.includes('href="'+path+'"'),path);
+  assert.ok(about.includes('데이터로 세상을 읽고, AI로 저널리즘의 가능성을 넓힙니다.'));
+  for (const path of ['/data-methodology/','/ai-policy/','/corrections/'])
+    assert.ok(read('editorial-policy/index.html').includes('href="'+path+'"'));
+  assert.match(read('contact/index.html'),/비공개 취재 자료/);
+  assert.match(read('corrections/index.html'),/href="\/contact\/"/);
+  assert.match(read('author/index.html'),/프로딴짓러/);
+  assert.doesNotMatch(read('author/index.html'),/중앙일보|mailto:/);
 });

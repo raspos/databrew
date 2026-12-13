@@ -4,32 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>편집 원칙 — databrew</title>
-<meta name="description" content="발표된 사실, 계산한 수치, 모형의 추정과 필자의 해석을 구분합니다.">
+<meta name="description" content="databrew는 새로운 형식의 저널리즘을 실험하지만, 새로운 기술이 저널리즘의 기본 원칙을 대체할 수 있다고 생각하지 않습니다.">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://databrew.co.kr/editorial-policy/">
 <link rel="stylesheet" href="/detail.css">
 <style>
 :root{--board:#faf9f6;--cell:#fff;--ink:#17242b;--rule:#dadfe0;--accent:#8a4b1c;--muted:#53626a}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--board:#12191e;--cell:#19242a;--ink:#f1f3f3;--muted:#aab7be;--rule:#36464d;--accent:#f2c4a0}}
 body{background:var(--board);color:var(--ink);font-family:var(--font-body);word-break:keep-all;overflow-wrap:anywhere}
-main{max-width:720px;margin:32px auto;padding:0 20px}
-h1{font-size:32px;margin:0 0 16px}
-h2{font-size:18px;border-top:1px solid var(--rule);padding-top:20px;margin:24px 0 8px}
-p{font-size:16px;line-height:1.8;margin:0}main a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+main,.foot{width:min(100% - 40px,680px);margin-inline:auto}
+main{padding:clamp(32px,6vw,64px) 0 48px}
+h1,h2,h3{line-height:1.4;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,36px);margin:0 0 24px}
+h2{font-size:clamp(21px,3vw,25px);margin:40px 0 12px;padding-top:20px;border-top:1px solid var(--rule)}
+h3{font-size:19px;margin:28px 0 8px}
+p,li{font-size:16px;line-height:1.85}
+p{margin:0 0 16px}
+ul{padding-left:20px}
+.statement{font-size:clamp(21px,3vw,28px);line-height:1.5;letter-spacing:-.035em;margin:0 0 8px;text-wrap:balance}
+.subtitle{color:var(--muted);font-family:var(--font-mono);font-size:13px}
+.related{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:32px}
+.technical{margin:24px 0 0;color:var(--muted);font-size:14px}
+body .foot{margin:0 auto;padding:20px 0 32px}
 </style>
 </head>
 <body>
 <nav class="topnav" aria-label="서비스 이동"><a class="brand" href="/">← databrew</a><a href="/stories/">STORIES</a></nav>
 <main>
-<h1>편집 원칙</h1>
-<p>발표된 사실, 계산한 수치, 모형의 추정과 필자의 해석을 구분합니다.</p>
-<h2>원자료 확인</h2>
-<p>통계 생산기관과 발표 자료를 먼저 확인합니다. 수치를 인용할 때는 조사 대상, 단위, 관측 기간을 적고 자료가 잠정치라면 이를 밝힙니다. 다른 매체의 취재에는 해당 보도를 연결합니다.</p>
-<h2>독자에게 보이는 기준</h2>
-<p>제목·요약·대표 이미지가 본문에 없는 결론을 앞세우지 않도록 검토합니다. 외부 사진은 출처와 사용 범위를 확인한 경우에만 대표 이미지로 씁니다. 유료 협력이나 이해관계가 있는 경우 글에 표시합니다.</p>
-<h2>발행과 변경</h2>
-<p>최초 발행일을 보존합니다. 핵심 수치나 해석이 바뀌면 변경 근거와 수정일을 남깁니다. 검색 표시나 디자인을 고쳤다는 이유로 기사의 날짜를 바꾸지 않습니다.</p>
+<h1>우리가 지키려는 원칙</h1>
+<p>databrew는 새로운 형식의 저널리즘을 실험하지만, 새로운 기술이 저널리즘의 기본 원칙을 대체할 수 있다고 생각하지 않습니다.</p>
+<p>정확한 사실, 검증 가능한 근거, 독자에 대한 책임은 콘텐트의 형식이 달라져도 지켜야 할 기준입니다.</p>
+<h2>사실과 해석을 구분합니다.</h2>
+<p>공식 통계와 직접 계산한 수치, 전망과 모형의 추정값, 운영자의 해석을 구분합니다. 확인되지 않은 내용을 사실처럼 전달하지 않습니다.</p>
+<h2>숫자의 맥락을 살핍니다.</h2>
+<p>통계의 크기만큼 중요한 것은 그 숫자가 무엇을 의미하는가입니다. 비교 대상과 기간, 단위, 분모의 차이에서 발생할 수 있는 왜곡을 경계합니다.</p>
+<h2>원자료로 돌아갑니다.</h2>
+<p>가능한 한 통계를 생산한 기관의 자료와 원문을 확인합니다. 다른 언론의 취재나 외부 연구에 의존하는 경우 해당 출처를 밝힙니다.</p>
+<h2>불확실성을 숨기지 않습니다.</h2>
+<p>예측 모형과 시뮬레이션은 현실을 단순화한 결과입니다. 가정과 한계를 설명하고, 결과가 실제와 다를 가능성을 인정합니다.</p>
+<h2>독립성을 지향합니다.</h2>
+<p>분석의 결론을 미리 정해놓고 데이터를 끼워 맞추지 않습니다. 콘텐트에 영향을 미칠 수 있는 이해관계나 상업적 협력이 있는 경우 이를 공개합니다.</p>
+<h2>오류를 바로잡습니다.</h2>
+<p>잘못된 수치나 사실관계가 확인되면 수정합니다. 중요한 변경은 그 내용과 이유를 독자가 확인할 수 있도록 남기는 것을 원칙으로 합니다.</p>
+<p>이 원칙은 기사뿐 아니라 데이터 서비스, 인포그래픽, 영상 콘텐트에도 동일하게 적용합니다.</p>
+<nav class="related" aria-label="관련 링크"><a href="/data-methodology/">데이터 방법론</a><a href="/ai-policy/">AI 활용 원칙</a><a href="/corrections/">정정 및 오류 제보</a></nav>
 </main>
-<footer class="foot"><a href="/">databrew</a><a href="/privacy/">개인정보처리방침</a><nav data-databrew-policies aria-label="운영 정보" style="width:100%;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px"><a href="/about/">소개</a><a href="/author/">저자</a><a href="/editorial-policy/">편집 원칙</a><a href="/data-methodology/">데이터 방법론</a><a href="/ai-policy/">AI 활용</a><a href="/corrections/">정정</a><a href="/contact/">문의</a></nav></footer>
+<footer class="foot"><nav data-databrew-policies aria-label="운영 정보" style="display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;font-size:13px;line-height:1.7"><a style="color:var(--ink,inherit);white-space:nowrap" href="/about/">ABOUT</a><span aria-hidden="true">·</span><a style="color:var(--ink,inherit);white-space:nowrap" href="/editorial-policy/">편집 원칙</a><span aria-hidden="true">·</span><a style="color:var(--ink,inherit);white-space:nowrap" href="/contact/">문의</a><span aria-hidden="true">·</span><a style="color:var(--ink,inherit);white-space:nowrap" href="/privacy/">개인정보처리방침</a></nav></footer>
 <script src="/analytics.js" defer></script>
 </body>
 </html>

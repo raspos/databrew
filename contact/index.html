@@ -4,32 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>문의 — databrew</title>
-<meta name="description" content="기사 정정, 데이터 오류, 출처 문의와 프로젝트 제안을 받습니다.">
+<meta name="description" content="databrew는 개인의 실험에서 출발했지만 혼자만의 공간에 머무르려는 것은 아닙니다.">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://databrew.co.kr/contact/">
 <link rel="stylesheet" href="/detail.css">
 <style>
 :root{--board:#faf9f6;--cell:#fff;--ink:#17242b;--rule:#dadfe0;--accent:#8a4b1c;--muted:#53626a}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--board:#12191e;--cell:#19242a;--ink:#f1f3f3;--muted:#aab7be;--rule:#36464d;--accent:#f2c4a0}}
 body{background:var(--board);color:var(--ink);font-family:var(--font-body);word-break:keep-all;overflow-wrap:anywhere}
-main{max-width:720px;margin:32px auto;padding:0 20px}
-h1{font-size:32px;margin:0 0 16px}
-h2{font-size:18px;border-top:1px solid var(--rule);padding-top:20px;margin:24px 0 8px}
-p{font-size:16px;line-height:1.8;margin:0}main a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+main,.foot{width:min(100% - 40px,680px);margin-inline:auto}
+main{padding:clamp(32px,6vw,64px) 0 48px}
+h1,h2,h3{line-height:1.4;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,36px);margin:0 0 24px}
+h2{font-size:clamp(21px,3vw,25px);margin:40px 0 12px;padding-top:20px;border-top:1px solid var(--rule)}
+h3{font-size:19px;margin:28px 0 8px}
+p,li{font-size:16px;line-height:1.85}
+p{margin:0 0 16px}
+ul{padding-left:20px}
+.statement{font-size:clamp(21px,3vw,28px);line-height:1.5;letter-spacing:-.035em;margin:0 0 8px;text-wrap:balance}
+.subtitle{color:var(--muted);font-family:var(--font-mono);font-size:13px}
+.related{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:32px}
+.technical{margin:24px 0 0;color:var(--muted);font-size:14px}
+body .foot{margin:0 auto;padding:20px 0 32px}
 </style>
 </head>
 <body>
 <nav class="topnav" aria-label="서비스 이동"><a class="brand" href="/">← databrew</a><a href="/stories/">STORIES</a></nav>
 <main>
-<h1>문의</h1>
-<p>기사 정정, 데이터 오류, 출처 문의와 프로젝트 제안을 받습니다.</p>
-<h2>공개 문의</h2>
-<p><a href="https://github.com/raspos/databrew/issues" rel="noreferrer">databrew GitHub Issues 열기</a>에서 기존 문의를 둘러보거나 로그인 후 New issue를 선택하세요. 운영자 공개 프로필은 <a href="/author/">저자 소개</a>에 있습니다.</p>
-<h2>문의에 필요한 정보</h2>
-<p>기사나 서비스 주소, 확인한 날짜와 시각, 문제가 발생한 조건을 적어 주세요. 정정 요청에는 원문이나 공식 통계를 함께 보내 주시면 수치를 대조할 수 있습니다.</p>
-<h2>개인정보 보호</h2>
-<p>GitHub 문의는 공개됩니다. 연락처, 개인정보, 비밀번호, 비공개 취재 자료는 올리지 마세요. <a href="/privacy/">개인정보처리방침</a>에서 방문 데이터의 이용 범위를 확인할 수 있습니다.</p>
+<h1>함께 만드는 databrew</h1>
+<p>databrew는 개인의 실험에서 출발했지만 혼자만의 공간에 머무르려는 것은 아닙니다.</p>
+<p>데이터로 풀어보고 싶은 질문, 새로운 콘텐트에 대한 아이디어, 분석 방법에 대한 의견, 기술적 협업 제안 등을 환영합니다.</p>
+<ul><li>데이터 및 기사 오류 제보</li><li>신규 프로젝트 및 콘텐트 제안</li><li>데이터 저널리즘·AI 활용 관련 의견 교류</li><li>연구 및 기술 협업</li><li>콘텐트 활용 및 제작 문의</li></ul>
+<nav class="related" aria-label="관련 링크"><a href="https://www.facebook.com/rough1020" rel="noreferrer">프로딴짓러 공개 프로필</a><a href="/author/">운영자 소개</a></nav>
+<p class="technical">기술 오류는 <a href="https://github.com/raspos/databrew/issues" rel="noreferrer">GitHub Issues</a>에서도 신고할 수 있습니다. 공개 이슈에 개인정보나 비공개 취재 자료를 올리지 마세요.</p>
 </main>
-<footer class="foot"><a href="/">databrew</a><a href="/privacy/">개인정보처리방침</a><nav data-databrew-policies aria-label="운영 정보" style="width:100%;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px"><a href="/about/">소개</a><a href="/author/">저자</a><a href="/editorial-policy/">편집 원칙</a><a href="/data-methodology/">데이터 방법론</a><a href="/ai-policy/">AI 활용</a><a href="/corrections/">정정</a><a href="/contact/">문의</a></nav></footer>
+<footer class="foot"><nav data-databrew-policies aria-label="운영 정보" style="display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;font-size:13px;line-height:1.7"><a style="color:var(--ink,inherit);white-space:nowrap" href="/about/">ABOUT</a><span aria-hidden="true">·</span><a style="color:var(--ink,inherit);white-space:nowrap" href="/editorial-policy/">편집 원칙</a><span aria-hidden="true">·</span><a style="color:var(--ink,inherit);white-space:nowrap" href="/contact/">문의</a><span aria-hidden="true">·</span><a style="color:var(--ink,inherit);white-space:nowrap" href="/privacy/">개인정보처리방침</a></nav></footer>
 <script src="/analytics.js" defer></script>
 </body>
 </html>
