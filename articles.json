@@ -14,7 +14,17 @@
       "outlet": "databrew",
       "summary": "An interactive examination of Korea's growth trajectory, the path to $50,000 in GNI per capita, and the gap between national income and household prosperity."
     },
-    "project": "road-to-50k"
+    "project": "road-to-50k",
+    "representative": {
+      "path": "articles/20261211-road-to-50k/preview.png",
+      "width": 1600,
+      "height": 900,
+      "credit": "databrew",
+      "rights": "original",
+      "source": "기사 본문과 표",
+      "alt": "한국 1인당 국민총소득 돌파 시점 · 1994년 1만 달러, 2005년 2만 달러, 2014년 3만 달러, 2026년 전망 4.5만 달러"
+    },
+    "sourceNote": "대표 도표 기준 · 연도별 돌파 기준  ·  2026년은 한국은행 전망  ·  만 달러. 연결 서비스는 이후 갱신될 수 있습니다."
   },
   {
     "id": "20261208-parcel-nation",
@@ -31,7 +41,17 @@
       "outlet": "databrew",
       "summary": "How housing, online consumption and logistics infrastructure shape Korea’s exceptionally dense parcel delivery network."
     },
-    "project": "parcel-nation"
+    "project": "parcel-nation",
+    "representative": {
+      "path": "articles/20261208-parcel-nation/preview.png",
+      "width": 1600,
+      "height": 900,
+      "credit": "databrew",
+      "rights": "original",
+      "source": "기사 본문과 표",
+      "alt": "육지 1㎢당 하루 택배 물량 · 한국 180.2개, 중국 58.1개, 일본 38.8개, 미국 6.9개"
+    },
+    "sourceNote": "대표 도표 기준 · 2025년 전후  ·  국가별 집계 범위 상이  ·  개. 연결 서비스는 이후 갱신될 수 있습니다."
   },
   {
     "id": "20261207-australia-tightening",
@@ -48,7 +68,17 @@
       "title": "Five Rate Hikes, Australia's Worst Housing Downturn in Four Decades: A Warning for Debt-Laden Korea",
       "outlet": "databrew",
       "summary": "Australia’s housing downturn, global monetary tightening and BOK워치’s January rate outlook."
-    }
+    },
+    "representative": {
+      "path": "articles/20261207-australia-tightening/preview.png",
+      "width": 1600,
+      "height": 900,
+      "credit": "databrew",
+      "rights": "original",
+      "source": "기사 본문과 표",
+      "alt": "호주와 한국의 기준금리 · 호주 4.85%, 한국 3.25%"
+    },
+    "sourceNote": "대표 도표 기준 · 2026년 12월 7일  ·  호주중앙은행, 한국은행  ·  연 %. 연결 서비스는 이후 갱신될 수 있습니다."
   },
   {
     "id": "20261204-lee-watch",
@@ -65,7 +95,17 @@
       "title": "A Game-Winning Three: Hyunjung Lee’s NBA Two-Way Odds Reach 31.53%",
       "outlet": "databrew",
       "summary": "The independent model raises his estimated chance of a two-way contract this season from 26.45% to 31.53% after a 17-point overtime performance."
-    }
+    },
+    "representative": {
+      "path": "articles/20261204-lee-watch/preview.png",
+      "width": 1600,
+      "height": 900,
+      "credit": "databrew",
+      "rights": "original",
+      "source": "기사 본문과 표",
+      "alt": "이현중 NBA 투웨이 계약 가능성 · 경기 전 26.45%, 경기 후 31.53%"
+    },
+    "sourceNote": "대표 도표 기준 · 이현중 WATCH  ·  2026년 12월 4일 기사  ·  모형 추정치. 연결 서비스는 이후 갱신될 수 있습니다."
   },
   {
     "id": "20261204-seoul-apartment",
@@ -82,7 +122,17 @@
       "title": "Seoul Apartment Prices: A Turning Point?",
       "outlet": "databrew",
       "summary": "Record-high transactions, asking-price adjustments and interest-rate expectations point to changing market conditions in Seoul."
-    }
+    },
+    "representative": {
+      "path": "articles/20261204-seoul-apartment/preview.png",
+      "width": 1600,
+      "height": 900,
+      "credit": "databrew",
+      "rights": "original",
+      "source": "기사 본문과 표",
+      "alt": "서울 아파트 매매가격 하락폭 · 송파 -0.57%, 강남 -0.35%, 서초 -0.28%, 서울 전체 -0.01%"
+    },
+    "sourceNote": "대표 도표 기준 · 2026년 12월 4일 기사  ·  매매가격 변동률  ·  %. 연결 서비스는 이후 갱신될 수 있습니다."
   },
   {
     "id": "20261203-e-war",
@@ -99,7 +149,17 @@
       "title": "Is Koo Ja-wook’s 30.8 Billion Won Contract a Bubble?",
       "outlet": "databrew",
       "summary": "A look at KBO industry growth, player compensation, free-agent spending and Koo’s on-field productivity using E-WAR."
-    }
+    },
+    "representative": {
+      "path": "articles/20261203-e-war/preview.png",
+      "width": 1600,
+      "height": 900,
+      "credit": "databrew",
+      "rights": "original",
+      "source": "기사 본문과 표",
+      "alt": "프로야구 정규시즌 관중 · 2022년 608만 명, 2023년 810만 명, 2024년 1089만 명, 2025년 1231만 명, 2026년 1277만 명"
+    },
+    "sourceNote": "대표 도표 기준 · KBO  ·  2022~2026년  ·  만 명. 연결 서비스는 이후 갱신될 수 있습니다."
   },
   {
     "id": "20261202-self-employed",
@@ -116,7 +176,17 @@
       "title": "Boom and Bust in the Same Economy: Surviving as a Small Business Owner in Korea",
       "outlet": "databrew",
       "summary": "A semiconductor boom contrasts with struggling local businesses. A 36-month simulation explores the realities of running a small business amid K-shaped growth and monetary tightening."
-    }
+    },
+    "representative": {
+      "path": "articles/20261202-self-employed/preview.png",
+      "width": 1600,
+      "height": 900,
+      "credit": "databrew",
+      "rights": "original",
+      "source": "기사 본문과 표",
+      "alt": "소비자물가와 근원물가 상승률 · 소비자물가 2.7%, 근원물가 2.9%"
+    },
+    "sourceNote": "대표 도표 기준 · 2026년 11월  ·  기사 기준  ·  %. 연결 서비스는 이후 갱신될 수 있습니다."
   },
   {
     "id": "20261201-bokwatch",
@@ -133,7 +203,17 @@
       "title": "The BOK Signals More Hikes, but a Rate-Cut Scenario Appears",
       "outlet": "databrew",
       "summary": "BOK Watch's experimental model estimates a 4.8% chance of a January rate cut despite hawkish guidance."
-    }
+    },
+    "representative": {
+      "path": "articles/20261201-bokwatch/preview.png",
+      "width": 1600,
+      "height": 900,
+      "credit": "databrew",
+      "rights": "original",
+      "source": "기사 본문과 표",
+      "alt": "1월 금통위 기준금리 결정 전망 · 인상 30.7%, 동결 64.6%, 인하 4.8%"
+    },
+    "sourceNote": "대표 도표 기준 · BOK워치  ·  2026년 11월 30일 시장금리 기준  ·  모형 추정치. 연결 서비스는 이후 갱신될 수 있습니다."
   },
   {
     "id": "20261201-fx-watch",
@@ -150,7 +230,17 @@
       "title": "Record Exports, Range-Bound Won: Where Have the Dollars Gone?",
       "outlet": "databrew",
       "summary": "FX Watch's seven- and 30-day prediction intervals, portfolio flows and corporate foreign-currency deposits shed light on the won's recent trading range."
-    }
+    },
+    "representative": {
+      "path": "articles/20261201-fx-watch/preview.png",
+      "width": 1600,
+      "height": 900,
+      "credit": "databrew",
+      "rights": "original",
+      "source": "기사 본문과 표",
+      "alt": "월별 원·달러 환율 변동 폭 · 9월 47.2원, 10월 35.3원, 11월 31.8원"
+    },
+    "sourceNote": "대표 도표 기준 · FX워치  ·  2026년 오후 3시 30분 종가의 월별 최고·최저 차이. 연결 서비스는 이후 갱신될 수 있습니다."
   },
   {
     "id": "20261129-lee-watch",
@@ -167,7 +257,17 @@
       "title": "From 26.6% to 100%: Tracking Hyunjung Lee's Road to the NBA",
       "outlet": "databrew",
       "summary": "An independent bilingual tracker estimates Hyunjung Lee's chances of an NBA two-way deal using nine seasons of G League records and follows his journey game by game."
-    }
+    },
+    "representative": {
+      "path": "articles/20261129-lee-watch/preview.png",
+      "width": 1600,
+      "height": 900,
+      "credit": "databrew",
+      "rights": "original",
+      "source": "기사 본문과 표",
+      "alt": "이현중의 3점슛 기록 · 시도 41개, 성공 20개"
+    },
+    "sourceNote": "대표 도표 기준 · 2026년 11월 29일 기준  ·  G리그 시즌 첫 6경기  ·  개. 연결 서비스는 이후 갱신될 수 있습니다."
   },
   {
     "id": "20261126-bokwatch",
@@ -184,7 +284,17 @@
       "title": "From 95% to 52.3%: A Fading Rate-Hike Conviction and BOK Watch 3.0",
       "outlet": "databrew",
       "summary": "BOK Watch's final archived hike estimate fell to 52.3% before the November decision. This story reviews the forecast, its limitations, and the ongoing validation of competing models for BOK Watch 3.0."
-    }
+    },
+    "representative": {
+      "path": "articles/20261126-bokwatch/preview.png",
+      "width": 1600,
+      "height": 900,
+      "credit": "databrew",
+      "rights": "original",
+      "source": "기사 본문과 표",
+      "alt": "11월 금통위 인상 확률의 변화 · 11월 5일 95%, 11월 12일 83.5%, 11월 19일 80.9%, 11월 25일 52.3%"
+    },
+    "sourceNote": "대표 도표 기준 · BOK워치  ·  2026년 11월 기록일 기준  ·  모형 추정치. 연결 서비스는 이후 갱신될 수 있습니다."
   },
   {
     "id": "20261125-mokdong",
@@ -201,7 +311,17 @@
       "title": "Hyundai vs Samsung: The Battle for Mokdong's 30 Trillion Won Redevelopment Market",
       "outlet": "databrew",
       "summary": "A look at the interconnected competition for 14 redevelopment contracts and an interactive strategy game inspired by the real bidding landscape."
-    }
+    },
+    "representative": {
+      "path": "articles/20261125-mokdong/preview.png",
+      "width": 1600,
+      "height": 900,
+      "credit": "databrew",
+      "rights": "original",
+      "source": "기사 본문과 표",
+      "alt": "목동 재건축 시공권 확보 단지 · 6단지 DL이앤씨, 10단지 현대건설, 12단지 GS건설, 13단지 삼성물산"
+    },
+    "sourceNote": "대표 도표 기준 · 2026년 11월 25일 기준  ·  시공사를 정한 4개 단지. 연결 서비스는 이후 갱신될 수 있습니다."
   },
   {
     "id": "20261123-bokt",
@@ -217,7 +337,18 @@
       "title": "Stock Market Crash May Tighten Conditions as Much as Two or Three Rate Hikes",
       "outlet": "JoongAng Ilbo",
       "summary": "A double-tightening analysis with BOK Watch's separate experimental model: a 71.8% estimate of a Nov 26 rate hike using equal weights of KOFR OIS and 91-day Monetary Stabilization Bond rates; this figure was not cited in the JoongAng Ilbo article."
-    }
+    },
+    "author": "김원 기자",
+    "representative": {
+      "path": "articles/20261123-bokt/preview.png",
+      "width": 1600,
+      "height": 900,
+      "credit": "databrew",
+      "rights": "original",
+      "source": "기사 본문과 표",
+      "alt": "주가 하락에 따른 성장률 하락폭 추정 · GDP -0.2%p, 민간소비 -0.5%p"
+    },
+    "sourceNote": "대표 도표 기준 · 씨티은행 추정  ·  2027년까지 성장률에 미치는 영향  ·  %포인트. 연결 서비스는 이후 갱신될 수 있습니다."
   },
   {
     "id": "20261121-atls",
@@ -233,7 +364,17 @@
       "title": "What Does Austria Make a Living From? Reimagining a Childhood World Atlas With AI",
       "outlet": "databrew",
       "summary": "A question about Austria’s economy revived a childhood fascination with school atlases. With ChatGPT for planning and Claude Code for implementation, I built an interactive atlas of 195 countries, combining maps, comparable statistics, climate, production, and trade data. The project also reflects how AI has shifted my focus from whether an idea can be built to how it should be designed, verified, and made worthwhile for readers."
-    }
+    },
+    "representative": {
+      "path": "articles/20261121-atls/preview.png",
+      "width": 1600,
+      "height": 900,
+      "credit": "databrew",
+      "rights": "original",
+      "source": "기사 본문과 표",
+      "alt": "사회과부도에서 만나는 195개국 · 유엔 회원국 193, 비회원 옵서버 2"
+    },
+    "sourceNote": "대표 도표 기준 · 서비스 수록 범위  ·  유엔 회원국과 비회원 옵서버. 연결 서비스는 이후 갱신될 수 있습니다."
   },
   {
     "id": "20261119-t0xh",
@@ -248,7 +389,18 @@
       "title": "Did KBO’s Highest-Paid Players Live Up to Their Salaries? A Data-Driven Analysis Using E-WAR",
       "outlet": "databrew",
       "summary": "This analysis examines the relationship between player salaries and on-field performance during the 2026 Korea Baseball Organization (KBO) season using E-WAR, an independent baseball analytics platform I developed.  E-WAR measures how much a player exceeds or falls short of preseason expectations by comparing actual Wins Above Replacement (WAR) with projected WAR.  Among 49 high-paid players across the league's 10 teams, average performance closely matched expectations. However, several lower-paid players significantly outperformed their projections.  To explore the implications for salary negotiations, I developed an interactive \"Negotiation Assistant\" that compares players with similar performance levels, projects their 2027 WAR, and presents evidence-based arguments from both players' and teams' perspectives.  An analysis of 240 domestic players also found that salaries were more strongly correlated with preseason expected WAR (0.57) than with actual 2026 WAR (0.38).  The project demonstrates how predictive analytics and interactive data journalism can offer new perspectives on player valuation, contract negotiations, and performance assessment in professional baseball."
-    }
+    },
+    "summary": "2026년 KBO 선수들의 연봉과 실제 승리 기여도를 비교하고, 연봉에서 기대한 활약을 웃도는 선수를 E-WAR로 살펴봅니다.",
+    "representative": {
+      "path": "articles/20261119-t0xh/preview.png",
+      "width": 1600,
+      "height": 900,
+      "credit": "databrew",
+      "rights": "original",
+      "source": "기사 본문과 표",
+      "alt": "고액 연봉 선수의 기대와 실제 성적 · 기대 WAR 2.05승, 실제 WAR 2.11승"
+    },
+    "sourceNote": "대표 도표 기준 · 2026년 KBO  ·  구단별 연봉 상위 국내 선수 49명 평균  ·  WAR. 연결 서비스는 이후 갱신될 수 있습니다."
   },
   {
     "id": "20261119-v4aj",
@@ -263,7 +415,18 @@
       "title": "The Family Tree of Korean Ramen: Visualizing 60 Years of Noodle History",
       "outlet": "databrew",
       "summary": "This interactive data journalism project explores six decades of South Korean instant noodle history, tracing the evolution of ramen from its introduction in 1963 to today's globally popular products.  Inspired by the factional politics of Korea's Joseon Dynasty, I created \"The Ramen Genealogy,\" an interactive family tree that visualizes how different ramen styles emerged, competed, and influenced one another. From traditional beef-based broths and seafood noodles to black bean noodles and the global phenomenon of Buldak, the project reveals how changing tastes have shaped Korea's ramen industry.  Beyond the historical visualization, the platform offers three interactive features: a Ramen Combination Lab that suggests recipes by analyzing flavor compatibility, a data-driven ranking system comparing spiciness, sodium, calories, and other nutritional characteristics, and a searchable encyclopedia covering major manufacturers, discontinued products, and historical releases.  Drawing on manufacturer disclosures, consumer testing data, and historical records, the project transforms an everyday Korean comfort food into an accessible, interactive exploration of culinary history, consumer preferences, and product innovation."
-    }
+    },
+    "summary": "1963년 삼양라면부터 국물과 면발이 달라진 주요 제품을 따라가며 한국 라면의 계보를 그렸습니다.",
+    "representative": {
+      "path": "articles/20261119-v4aj/preview.png",
+      "width": 1600,
+      "height": 900,
+      "credit": "databrew",
+      "rights": "original",
+      "source": "기사 본문과 표",
+      "alt": "한국 라면의 변곡점 · 1963년 삼양라면, 1982년 너구리, 1983년 안성탕면, 1984년 짜파게티 · 팔도비빔면, 1986년 신라면"
+    },
+    "sourceNote": "대표 도표 기준 · 라면의 계보  ·  1963~1986년 주요 제품 출시 연도. 연결 서비스는 이후 갱신될 수 있습니다."
   },
   {
     "id": "20261119-8xxm",
@@ -279,6 +442,17 @@
       "title": "Korea’s $1 Trillion Export Boom Bolsters Won Despite Strong Dollar, Easing Costs for Households",
       "outlet": "databrew",
       "summary": "South Korea’s record-breaking $1 trillion exports, driven by a semiconductor boom, have helped strengthen the Korean won despite a strong U.S. dollar and heavy foreign stock selling. According to the Bank of Korea, a 10% appreciation of the won could reduce annual household living expenses by an average of 165,000 won, while improving profitability and investment among domestic-oriented businesses. FX WATCH, an independent data journalism platform, shows that both news-based and market-based indicators currently point toward further won strength, with the exchange rate potentially falling below 1,300 won per dollar."
-    }
+    },
+    "summary": "11월 원·달러 환율과 수출 호조, 원화 강세가 이어진 배경을 살펴보고 FX워치의 7일 환율 예측 구간을 소개합니다.",
+    "representative": {
+      "path": "articles/20261119-8xxm/preview.png",
+      "width": 1600,
+      "height": 900,
+      "credit": "databrew",
+      "rights": "original",
+      "source": "기사 본문과 표",
+      "alt": "원·달러 환율의 변화 · 11월 9일 1357.9원, 11월 19일 1331.1원"
+    },
+    "sourceNote": "대표 도표 기준 · 2026년 11월  ·  19일은 오후 1시 34분 기준  ·  달러당 원. 연결 서비스는 이후 갱신될 수 있습니다."
   }
 ]

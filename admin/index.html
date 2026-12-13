@@ -101,7 +101,7 @@ td.act button{padding:5px 10px;font-size:13px}
     </div>
     <div class="row">
       <div><label for="fProject">파생된 서비스 (선택)</label><select id="fProject"><option value="">선택 안 함</option></select></div>
-      <div><label for="fSummary">한 줄 설명 (선택)</label><input id="fSummary" type="text" maxlength="160"></div>
+      <div><label for="fSummary">한 줄 설명 (직접 작성 필수)</label><input id="fSummary" type="text" maxlength="160"></div>
     </div>
     <label for="fTagSel">말머리 (선택)</label>
     <div class="row" style="grid-template-columns:1fr 1fr;align-items:center">
@@ -116,6 +116,19 @@ td.act button{padding:5px 10px;font-size:13px}
     </div>
     <div id="boxExt" hidden><label for="fUrl">기사 주소</label><input id="fUrl" type="text" placeholder="https://"></div>
     <div id="boxLocal">
+      <label for="fSourceNote">자료 출처와 기준일</label><input id="fSourceNote" type="text" maxlength="400">
+      <label for="fAiNote">AI 사용 여부와 검증 방법</label><input id="fAiNote" type="text" maxlength="400">
+      <fieldset>
+        <legend>대표 이미지 · 1600×900 권장</legend>
+        <label for="fCover">본문에 올린 파일명(예: 1.jpg) 또는 shots/ 아래의 공개 이미지</label>
+        <input id="fCover" type="text" placeholder="너비 1200px 이상, 16:9. 자동으로 자르지 않습니다.">
+        <label for="fCoverAlt">내용 설명</label><input id="fCoverAlt" type="text" maxlength="300">
+        <label for="fCredit">제작자</label><input id="fCredit" type="text">
+        <label for="fSource">자료 출처 또는 허가 근거</label><input id="fSource" type="text">
+        <label for="fRights">사용 권리</label>
+        <select id="fRights"><option value="">미확인</option><option value="original">직접 제작</option><option value="licensed">사용 허가</option></select>
+        <label><input type="checkbox" id="fReviewed"> 원자료, 대표 이미지의 내용 관련성, 사용 권리와 발행 정보를 검토했습니다.</label>
+      </fieldset>
       <label for="fBody">본문</label>
       <div class="tools">
         <button type="button" data-t="h">제목</button><button type="button" data-t="b">굵게</button><button type="button" data-t="i">기울임</button>
@@ -184,21 +197,15 @@ td.act button{padding:5px 10px;font-size:13px}
 
   /* ---------- 기사 페이지 생성 ---------- */
   function fdate(d) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); return m ? m[1] + '.' + m[2] + '.' + m[3] : ''; }
-  function firstImg(body) { var m = /!\[[^\]]*\]\(([^)\s]+)\)/.exec(body || ''); return m ? imgSrc(m[1], '') : null; }
-  function byline(a) { return a.outlet || '프로딴짓러'; }
+  function byline(a) { return a.author ? a.outlet + ' · ' + a.author : a.outlet || '프로딴짓러'; }
   function headHtml(a, proj) {
     var tg = a.tag ? '<span class="tag">[' + esc(a.tag) + ']</span> ' : '';
     return '<div class="art-head">\n<h1>' + tg + esc(a.title) + '</h1>\n' + (byline(a) === '프로딴짓러' ? '<a class="byline" href="https://www.facebook.com/rough1020" target="_blank" rel="noopener">프로딴짓러</a>' : '<span class="byline">' + esc(byline(a)) + '</span>') + '\n</div>\n<p class="meta">' +
       [esc(fdate(a.date)), proj ? '<a href="../../projects/' + esc(proj[0]) + '/">' + esc(proj[1]) + '</a>' : ''].filter(Boolean).join(' · ') + '<span class="pv" hidden> · 조회 <b data-pv></b></span></p>';
   }
   function renderPage(a, body) {
-    var url = SITE + 'articles/' + a.id + '/', tg = a.tag ? '[' + a.tag + '] ' : '', img = firstImg(body), desc = a.summary || String(body || '').replace(/[#>*`!\[\]()\-]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 140);
-    var og = img ? (/^https:/i.test(img) ? img : url + img) : SITE + 'shots/bokwatch.png';
     var proj = a.project ? projects.filter(function (p) { return p[0] === a.project; })[0] : null;
     return DataBrewSEO.enrich(a, '<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
-      '<title>' + esc(tg + a.title) + ' — databrew</title>\n<meta name="description" content="' + esc(desc) + '">\n<link rel="canonical" href="' + url + '">\n' +
-      '<meta property="og:type" content="article">\n<meta property="og:site_name" content="databrew">\n<meta property="og:locale" content="ko_KR">\n<meta property="og:title" content="' + esc(tg + a.title) + '">\n<meta property="og:description" content="' + esc(desc) + '">\n<meta property="og:url" content="' + url + '">\n<meta property="og:image" content="' + esc(og) + '">\n' +
-      '<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="' + esc(tg + a.title) + '">\n<meta name="twitter:description" content="' + esc(desc) + '">\n<meta name="twitter:image" content="' + esc(og) + '">\n' +
       '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">\n<link rel="stylesheet" href="../../detail.css">\n<link rel="stylesheet" href="../article.css">\n</head>\n<body>\n' +
       '<nav class="topnav">\n  <a class="brand" href="../../">←&nbsp; <strong>data</strong>brew</a>\n  <span class="breadcrumb"><a href="../../stories/">STORIES</a></span>\n</nav>\n<main class="art">\n' + headHtml(a, proj) + '\n<div class="art-body">\n' + md(body, '') + '\n</div>\n' + (a.project ? svcBox(a.project, '../../') + '\n' : '') + '</main>\n' +
       '<footer class="foot">\n  <a href="../../">databrew</a>\n  <span>독립 데이터저널리즘 프로젝트</span>\n  <span>누적 방문 <b data-hub-views>–</b></span>\n</footer>\n<script src="../../detail.js" defer><\/script>\n</body>\n</html>\n');
@@ -277,17 +284,31 @@ td.act button{padding:5px 10px;font-size:13px}
     var pv = $('pv'); pv.innerHTML = '<div class="art pvwrap">' + headHtml(d, proj).replace(/(href=")\.\.\/\.\.\//g, '$1../').replace(/<span class="pv" hidden>.*?<\/span>/, '') + '<div class="art-body">' + md($('fBody').value, '') + '</div>' + (d.project ? svcBox(d.project, '../') : '') + '</div>';
     pv.querySelectorAll('.art-body img').forEach(function (im) { var n = im.getAttribute('src'); if (pending[n]) im.src = pending[n].url; else if (base && /^[\w.-]+\.(jpe?g|png|webp|gif)$/i.test(n)) im.src = base + n; });
   }
+  var originalSource = null;
+  function kstDay() {return new Date(Date.now()+9*3600000).toISOString().slice(0,10);}
   function edit(a) {
     cur = a ? JSON.parse(JSON.stringify(a)) : { id: '' }; pending = {}; nextImg = 1; say('editMsg', '', '');
     $('editTitle').textContent = a ? '기사 수정' : '새 기사';
-    $('fTitle').value = cur.title || ''; $('fDate').value = cur.date || new Date().toISOString().slice(0, 10); $('fOutlet').value = a ? (cur.outlet || '') : '프로딴짓러'; $('fProject').value = cur.project || ''; $('fSummary').value = cur.summary || ''; buildTagSel(); $('fTag').value = '';
+    $('fTitle').value = cur.title || ''; $('fDate').value = cur.date || kstDay(); $('fOutlet').value = a ? (cur.outlet || '') : '프로딴짓러'; $('fProject').value = cur.project || ''; $('fSummary').value = cur.summary || ''; buildTagSel(); $('fTag').value = '';
+    $('fDate').readOnly = Boolean(cur.id);
+    $('fDate').max = kstDay();
+    var cover = cur.representative || {};
+    $('fSourceNote').value = cur.sourceNote || '';
+    $('fAiNote').value = cur.aiNote || (cur.id ? '글 작성 과정의 AI 사용 여부는 기록이 없습니다.' : '');
+    $('fCover').value = (cover.path || '').replace(/^articles\/[^/]+\//,'');
+    $('fCoverAlt').value = cover.alt || '';
+    $('fSource').value = cover.source || '';
+    $('fCredit').value = cover.credit || '';
+    $('fRights').value = cover.rights || '';
+    $('fReviewed').checked = false;
+    originalSource = null;
     $('fTagSel').value = !cur.tag ? '' : (cur.tagAuto && cur.project ? 's:' + cur.project : (GENERAL.indexOf(cur.tag) >= 0 ? 'g:' + cur.tag : 'c:'));
     if ($('fTagSel').value === 'c:') $('fTag').value = cur.tag || ''; if (!$('fTagSel').value) $('fTagSel').value = '';
     syncTag();
     var en = cur.en || {}; $('fTitleEn').value = en.title || ''; $('fOutletEn').value = en.outlet || ''; $('fSummaryEn').value = en.summary || '';
     var local = a && /^articles\//.test(a.url || ''); $('fUrl').value = a && !local ? a.url : ''; $('fBody').value = ''; setMode(a && !local ? 'external' : 'local');
     show('vEdit'); preview();
-    if (local) getFile('articles/' + cur.id + '/source.md').then(function (f) { $('fBody').value = f.text; var mx = 0; f.text.replace(/\((\d+)\.jpg\)/g, function (m, n) { mx = Math.max(mx, +n); }); nextImg = mx + 1; preview(); }, function () { say('editMsg', 'bad', '본문 원본을 불러오지 못했습니다.'); });
+    if (local) getFile('articles/' + cur.id + '/source.md').then(function (f) { if (cur.id !== a.id) return; originalSource = f.text; $('fBody').value = f.text; var mx = 0; f.text.replace(/\((\d+)\.jpg\)/g, function (m, n) { mx = Math.max(mx, +n); }); nextImg = mx + 1; preview(); }, function () { say('editMsg', 'bad', '본문 원본을 불러오지 못했습니다.'); });
   }
   function resize(file) {
     return new Promise(function (res, rej) {
@@ -300,6 +321,27 @@ td.act button{padding:5px 10px;font-size:13px}
   function wrapSel(a, b, ph) { var t = $('fBody'), s = t.selectionStart, e = t.selectionEnd, sel = t.value.slice(s, e) || ph; t.value = t.value.slice(0, s) + a + sel + b + t.value.slice(e); t.selectionStart = s + a.length; t.selectionEnd = s + a.length + sel.length; t.focus(); preview(); }
   function lineStart(prefix) { var t = $('fBody'), s = t.selectionStart, ls = t.value.lastIndexOf('\n', s - 1) + 1; t.value = t.value.slice(0, ls) + prefix + t.value.slice(ls); t.selectionStart = t.selectionEnd = s + prefix.length; t.focus(); preview(); }
   function newId(date) { return (date || new Date().toISOString().slice(0, 10)).replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 6); }
+  async function prepareStory(a, body, files, wasLocal) {
+    if (wasLocal && originalSource===null) throw Error('원본을 불러오지 못해 기존 기사 덮어쓰기를 중단했습니다.');
+    a.sourceNote = $('fSourceNote').value.trim();
+    a.aiNote = $('fAiNote').value.trim();
+    if (!a.sourceNote || !a.aiNote || !$('fReviewed').checked) throw Error('발행 전 출처·기준일·AI 사용 여부·이미지 검토가 필요합니다.');
+    if (cur.author && cur.outlet===a.outlet) a.author=cur.author;
+    if (cur.image) a.image=cur.image;
+    var name = $('fCover').value.trim();
+    if (!/^(?:shots\/)?[\w-]+\.(?:jpe?g|png|webp)$/i.test(name)) throw Error('대표 이미지 파일명을 확인하세요.');
+    var path = name.startsWith('shots/') ? name : a.url+name;
+    var upload = files.includes(name) ? pending[name] : null;
+    var img = new Image();
+    img.referrerPolicy = 'no-referrer';
+    img.src = upload ? upload.url : SITE+path;
+    try {await img.decode();} catch {throw Error('대표 이미지 파일이 열리지 않습니다.');}
+    a.representative = {path:path,width:img.naturalWidth,height:img.naturalHeight,alt:$('fCoverAlt').value.trim(),
+      credit:$('fCredit').value.trim(),source:$('fSource').value.trim(),rights:$('fRights').value};
+    if (wasLocal && (cur.title!==a.title || body.trim()!==originalSource.trim())) a.updated=kstDay();
+    DataBrewSEO.validate(a);
+    return renderPage(a,body);
+  }
   function save() {
     var title = $('fTitle').value.trim(), date = $('fDate').value, m = mode(), url = $('fUrl').value.trim(), body = $('fBody').value;
     if (!title) return say('editMsg', 'bad', '제목을 입력하세요.');
@@ -308,7 +350,8 @@ td.act button{padding:5px 10px;font-size:13px}
     if (m === 'local' && !body.trim()) return say('editMsg', 'bad', '본문을 입력하세요.');
     var a = { id: cur.id || newId(date), title: title, url: '', outlet: $('fOutlet').value.trim(), date: date, project: $('fProject').value, summary: $('fSummary').value.trim(), tag: tagText() };
     if (a.tag && tagIsService() && a.project) a.tagAuto = true;
-    if (cur.id) a.updated = new Date().toISOString().slice(0, 10);
+    if (cur.updated) a.updated=cur.updated;
+    if (date>kstDay() || (cur.id && cur.date!==date)) return say('editMsg','bad','최초 발행일을 확인하세요.');
     var en = { title: $('fTitleEn').value.trim(), outlet: $('fOutletEn').value.trim(), summary: $('fSummaryEn').value.trim() };
     if (en.title || en.outlet || en.summary) { a.en = {}; Object.keys(en).forEach(function (k) { if (en[k]) a.en[k] = en[k]; }); }
     Object.keys(a).forEach(function (k) { if (a[k] === '' && k !== 'url') delete a[k]; });
@@ -317,15 +360,17 @@ td.act button{padding:5px 10px;font-size:13px}
     $('btnSave').disabled = true; say('editMsg', 'info', '올리는 중… 창을 닫지 마세요.');
     var dir = 'articles/' + a.id + '/', p = Promise.resolve(), names = Object.keys(pending).filter(function (n) { return body.indexOf('(' + n + ')') >= 0; });
     if (m === 'local') {
+      var page;
+      p = prepareStory(a,body,names,wasLocal).then(function(html){page=html;});
       names.forEach(function (n) { p = p.then(function () { return pending[n].blob.arrayBuffer(); }).then(function (buf) { return put(dir + n, b64buf(buf), 'CMS: 사진 ' + n + ' (' + a.id + ')'); }); });
-      p = p.then(function () { return put(dir + 'index.html', b64s(renderPage(a, body)), 'CMS: 기사 페이지 ' + a.id); })
+      p = p.then(function () { return put(dir + 'index.html', b64s(page), 'CMS: 기사 페이지 ' + a.id); })
            .then(function () { return put(dir + 'source.md', b64s(body), 'CMS: 기사 원본 ' + a.id); });
     }
     p = p.then(function () { return saveIndex(function (list) { var i = list.findIndex(function (x) { return x.id === a.id; }); if (i >= 0) list[i] = a; else list.push(a); return list; }, 'CMS: 기사 ' + (cur.id ? '수정' : '추가') + ' - ' + title); });
     if (m === 'external' && wasLocal) p = p.then(function () { return removeDir('articles/' + cur.id); });
     p = p.then(syncDiscovery);
     p.then(function () { $('btnSave').disabled = false; renderList(); show('vList'); say('listMsg', 'ok', '게시했습니다. 허브에는 1~2분 뒤 반영됩니다.'); })
-     .catch(function (e) { $('btnSave').disabled = false; say('editMsg', 'bad', '실패: ' + e.message + ' (토큰 권한·만료를 확인하세요. 이미 올라간 일부 파일은 다시 게시하면 덮어씁니다.)'); });
+     .catch(function (e) { $('btnSave').disabled = false; say('editMsg', 'bad', '실패: ' + e.message + ' (업로드 도중 중단되면 이전 파일을 확인하세요.)'); });
   }
   async function syncDiscovery() {
     var list = JSON.parse((await getFile('articles.json')).text), htmls = {};
