@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-14T12:50:57+09:00",
+  "checked_at": "2026-12-14T17:11:31+09:00",
   "services": [
     {
       "id": "bok",
@@ -9,9 +9,9 @@
       "mode": "daily",
       "state": "ok",
       "observed_day": "2026-12-11",
-      "source_at": "2026-12-13T11:55+09:00",
+      "source_at": "2026-12-14T13:35+09:00",
       "lag_days": 3,
-      "last_success_at": "2026-12-14T12:50:57+09:00"
+      "last_success_at": "2026-12-14T17:11:31+09:00"
     },
     {
       "id": "fx",
@@ -19,10 +19,10 @@
       "url": "https://fx.databrew.co.kr/",
       "mode": "daily",
       "state": "ok",
-      "observed_day": "2026-12-11",
-      "source_at": "2026-12-11",
-      "lag_days": 3,
-      "last_success_at": "2026-12-14T12:50:57+09:00"
+      "observed_day": "2026-12-14",
+      "source_at": "2026-12-14",
+      "lag_days": 0,
+      "last_success_at": "2026-12-14T17:11:31+09:00"
     },
     {
       "id": "debt",
@@ -33,7 +33,7 @@
       "observed_day": "2026-12-11",
       "source_at": "2026-12-14T09:22+09:00",
       "lag_days": 3,
-      "last_success_at": "2026-12-14T12:50:57+09:00"
+      "last_success_at": "2026-12-14T17:11:31+09:00"
     },
     {
       "id": "pay",
@@ -55,7 +55,7 @@
       "observed_day": "2026-12-07",
       "source_at": "2026-12-07",
       "lag_days": 7,
-      "last_success_at": "2026-12-14T12:50:57+09:00"
+      "last_success_at": "2026-12-14T17:11:31+09:00"
     },
     {
       "id": "records",
@@ -66,7 +66,7 @@
       "observed_day": "2026-12-14",
       "source_at": "2026-12-14T16:53:04+09:00",
       "lag_days": 0,
-      "last_success_at": "2026-12-14T16:55:46+09:00"
+      "last_success_at": "2026-12-14T17:11:31+09:00"
     },
     {
       "id": "lee",
@@ -75,10 +75,9 @@
       "mode": "daily",
       "state": "ok",
       "observed_day": "2026-12-14",
-      "source_at": "2026-12-14T02:41:21.452731+00:00",
+      "source_at": "2026-12-14T04:16:52.605754+00:00",
       "lag_days": 0,
-      "last_success_at": "2026-12-14T12:50:57+09:00"
+      "last_success_at": "2026-12-14T17:11:31+09:00"
     }
-  ],
-  "records_checked_at": "2026-12-14T16:55:46+09:00"
+  ]
 }
