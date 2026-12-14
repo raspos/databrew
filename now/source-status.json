@@ -64,9 +64,9 @@
       "mode": "daily",
       "state": "ok",
       "observed_day": "2026-12-14",
-      "source_at": "2026-12-14T07:06:35+09:00",
+      "source_at": "2026-12-14T16:53:04+09:00",
       "lag_days": 0,
-      "last_success_at": "2026-12-14T12:50:57+09:00"
+      "last_success_at": "2026-12-14T16:55:46+09:00"
     },
     {
       "id": "lee",
@@ -79,5 +79,6 @@
       "lag_days": 0,
       "last_success_at": "2026-12-14T12:50:57+09:00"
     }
-  ]
+  ],
+  "records_checked_at": "2026-12-14T16:55:46+09:00"
 }
