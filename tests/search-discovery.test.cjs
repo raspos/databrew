@@ -138,3 +138,54 @@ test('reader navigation is distinct from all seven indexed pages',()=>{
   assert.match(read('author/index.html'),/프로딴짓러/);
   assert.doesNotMatch(read('author/index.html'),/중앙일보|mailto:/);
 });
+
+test('sitemap carries one reviewed image per article and includes the public NOW feed',()=>{
+  const source=read('sitemap.xml');
+  const local=seo.rows(list);
+  assert.equal(seo.sitemap(list,source),source);
+  assert.equal(source.match(/xmlns:image=/g).length,1);
+  assert.equal(source.match(/<image:loc>/g).length,local.length);
+  for(const a of local){
+    const entry=source.split('<url>').filter(x=>x.includes('<loc>'+site+a.url+'</loc>'));
+    assert.equal(entry.length,1);
+    assert.ok(entry[0].includes('<lastmod>'+(a.updated||a.date)+'</lastmod>'));
+    assert.ok(entry[0].includes('<image:loc>'+site+a.representative.path+'</image:loc>'));
+  }
+  for(const section of ['stories','now'])assert.equal(source.split('<loc>'+site+section+'/</loc>').length,2);
+  assert.doesNotMatch(source,/<loc>https:\/\/databrew\.co\.kr\/(?:admin|control)\//);
+  const other='  <url><loc>'+site+'custom/</loc><lastmod>2026-01-01</lastmod></url>';
+  const updated=seo.sitemap(local.slice(1),source.replace('</urlset>',other+'\n</urlset>'));
+  assert.ok(updated.includes(other));
+  assert.ok(!updated.includes(site+local[0].url));
+  assert.throws(()=>seo.sitemap([...local,local[0]],source),/duplicate/);
+});
+
+test('archive carries a single collection with the same links and order as the visible table',()=>{
+  const source=read('stories/index.html');
+  function inspect(h){
+    const matches=[...h.matchAll(/<script type="application\/ld\+json" id="databrew-stories-schema">([\s\S]*?)<\/script>/g)];
+    assert.equal(matches.length,1);
+    const schema=JSON.parse(matches[0][1]);
+    const links=[...h.match(/<tbody id="bdBody">([\s\S]*?)<\/tbody>/)[1].matchAll(/<a href="([^"]+)"/g)]
+      .map(m=>new URL(m[1],schema.url).href);
+    assert.equal(schema['@type'],'CollectionPage');
+    assert.equal(schema.url,site+'stories/');
+    assert.equal(schema.mainEntity.numberOfItems,links.length);
+    assert.deepEqual(schema.mainEntity.itemListElement.map(i=>i.url),links);
+    assert.equal(h.match(/property="og:description"/g).length,1);
+    assert.ok(h.includes('property="og:description" content="'+schema.description+'"'));
+  }
+  inspect(source);
+  const item={...seo.rows(list)[0],title:'</script><script>alert(1)</script> $&'};
+  const html=seo.archive([item],source);
+  inspect(html);
+  assert.ok(!html.includes('<script>alert(1)</script>'));
+  assert.equal(seo.archive([item],html),html);
+});
+
+test('preview does not opt excluded pages in when robots directives are space separated',()=>{
+  const tag='<meta name="robots" content="noindex nofollow">';
+  assert.equal(seo.largePreview(tag),tag);
+  assert.equal(seo.largePreview('<meta name="robots" content="index, max-image-preview :none">'),
+    '<meta name="robots" content="index, max-image-preview:large">');
+});

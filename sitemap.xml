@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://databrew.co.kr/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://databrew.co.kr/projects/all-time-xi/</loc><lastmod>2026-11-01</lastmod></url>
   <url><loc>https://databrew.co.kr/projects/balchik-imagination/</loc><lastmod>2026-11-01</lastmod></url>
@@ -79,21 +79,22 @@
   <url><loc>https://databrew.co.kr/ai-policy/</loc></url>
   <url><loc>https://databrew.co.kr/corrections/</loc></url>
   <url><loc>https://databrew.co.kr/contact/</loc></url>
-  <url><loc>https://databrew.co.kr/articles/20261211-road-to-50k/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://databrew.co.kr/articles/20261208-parcel-nation/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://databrew.co.kr/articles/20261207-australia-tightening/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://databrew.co.kr/articles/20261204-lee-watch/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://databrew.co.kr/articles/20261204-seoul-apartment/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://databrew.co.kr/articles/20261203-e-war/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://databrew.co.kr/articles/20261202-self-employed/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://databrew.co.kr/articles/20261201-bokwatch/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://databrew.co.kr/articles/20261201-fx-watch/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://databrew.co.kr/articles/20261129-lee-watch/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://databrew.co.kr/articles/20261126-bokwatch/</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://databrew.co.kr/articles/20261125-mokdong/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://databrew.co.kr/articles/20261123-bokt/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://databrew.co.kr/articles/20261121-atls/</loc><lastmod>2026-11-21</lastmod></url>
-  <url><loc>https://databrew.co.kr/articles/20261119-8xxm/</loc><lastmod>2026-11-19</lastmod></url>
-  <url><loc>https://databrew.co.kr/articles/20261119-t0xh/</loc><lastmod>2026-11-19</lastmod></url>
-  <url><loc>https://databrew.co.kr/articles/20261119-v4aj/</loc><lastmod>2026-11-19</lastmod></url>
+  <url><loc>https://databrew.co.kr/now/</loc></url>
+  <url><loc>https://databrew.co.kr/articles/20261211-road-to-50k/</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://databrew.co.kr/articles/20261211-road-to-50k/preview.png</image:loc></image:image></url>
+  <url><loc>https://databrew.co.kr/articles/20261208-parcel-nation/</loc><lastmod>2026-12-08</lastmod><image:image><image:loc>https://databrew.co.kr/articles/20261208-parcel-nation/preview.png</image:loc></image:image></url>
+  <url><loc>https://databrew.co.kr/articles/20261207-australia-tightening/</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://databrew.co.kr/articles/20261207-australia-tightening/preview.png</image:loc></image:image></url>
+  <url><loc>https://databrew.co.kr/articles/20261204-lee-watch/</loc><lastmod>2026-12-04</lastmod><image:image><image:loc>https://databrew.co.kr/articles/20261204-lee-watch/preview.png</image:loc></image:image></url>
+  <url><loc>https://databrew.co.kr/articles/20261204-seoul-apartment/</loc><lastmod>2026-12-04</lastmod><image:image><image:loc>https://databrew.co.kr/articles/20261204-seoul-apartment/preview.png</image:loc></image:image></url>
+  <url><loc>https://databrew.co.kr/articles/20261203-e-war/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://databrew.co.kr/articles/20261203-e-war/preview.png</image:loc></image:image></url>
+  <url><loc>https://databrew.co.kr/articles/20261202-self-employed/</loc><lastmod>2026-12-02</lastmod><image:image><image:loc>https://databrew.co.kr/articles/20261202-self-employed/preview.png</image:loc></image:image></url>
+  <url><loc>https://databrew.co.kr/articles/20261201-bokwatch/</loc><lastmod>2026-12-01</lastmod><image:image><image:loc>https://databrew.co.kr/articles/20261201-bokwatch/preview.png</image:loc></image:image></url>
+  <url><loc>https://databrew.co.kr/articles/20261201-fx-watch/</loc><lastmod>2026-12-01</lastmod><image:image><image:loc>https://databrew.co.kr/articles/20261201-fx-watch/preview.png</image:loc></image:image></url>
+  <url><loc>https://databrew.co.kr/articles/20261129-lee-watch/</loc><lastmod>2026-11-29</lastmod><image:image><image:loc>https://databrew.co.kr/articles/20261129-lee-watch/preview.png</image:loc></image:image></url>
+  <url><loc>https://databrew.co.kr/articles/20261126-bokwatch/</loc><lastmod>2026-11-26</lastmod><image:image><image:loc>https://databrew.co.kr/articles/20261126-bokwatch/preview.png</image:loc></image:image></url>
+  <url><loc>https://databrew.co.kr/articles/20261125-mokdong/</loc><lastmod>2026-11-25</lastmod><image:image><image:loc>https://databrew.co.kr/articles/20261125-mokdong/preview.png</image:loc></image:image></url>
+  <url><loc>https://databrew.co.kr/articles/20261123-bokt/</loc><lastmod>2026-11-23</lastmod><image:image><image:loc>https://databrew.co.kr/articles/20261123-bokt/preview.png</image:loc></image:image></url>
+  <url><loc>https://databrew.co.kr/articles/20261121-atls/</loc><lastmod>2026-11-21</lastmod><image:image><image:loc>https://databrew.co.kr/articles/20261121-atls/preview.png</image:loc></image:image></url>
+  <url><loc>https://databrew.co.kr/articles/20261119-8xxm/</loc><lastmod>2026-11-19</lastmod><image:image><image:loc>https://databrew.co.kr/articles/20261119-8xxm/preview.png</image:loc></image:image></url>
+  <url><loc>https://databrew.co.kr/articles/20261119-t0xh/</loc><lastmod>2026-11-19</lastmod><image:image><image:loc>https://databrew.co.kr/articles/20261119-t0xh/preview.png</image:loc></image:image></url>
+  <url><loc>https://databrew.co.kr/articles/20261119-v4aj/</loc><lastmod>2026-11-19</lastmod><image:image><image:loc>https://databrew.co.kr/articles/20261119-v4aj/preview.png</image:loc></image:image></url>
 </urlset>

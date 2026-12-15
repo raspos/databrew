@@ -66,7 +66,7 @@ function validate(a){
  function largePreview(h){
  const tags=[...h.matchAll(/<meta\b[^>]*>/gi)].filter(m=>/\bname\s*=\s*["']robots["']/i.test(m[0]));
  if(tags.length>1)throw Error("multiple robots tags");
- if(tags.length===1){let t=tags[0][0];const m=t.match(/\bcontent\s*=\s*(["'])(.*?)\1/i);if(!m)throw Error("robots content missing");let dirs=m[2].split(",").map(x=>x.trim()).filter(Boolean);if(dirs.some(x=>/^noindex$|^none$/i.test(x)))return h;dirs=dirs.filter(x=>!/^max-image-preview:/i.test(x));dirs.push("max-image-preview:large");return h.replace(t,t.replace(m[0],`content="${dirs.join(", ")}"`));}
+ if(tags.length===1){let t=tags[0][0];const m=t.match(/\bcontent\s*=\s*(["'])(.*?)\1/i);if(!m)throw Error("robots content missing");let dirs=m[2].split(",").map(x=>x.trim()).filter(Boolean);if(dirs.some(x=>/(?:^|\s)(?:noindex|none)(?:$|\s)/i.test(x)))return h;dirs=dirs.filter(x=>!/^max-image-preview\s*:/i.test(x));dirs.push("max-image-preview:large");return h.replace(t,t.replace(m[0],`content="${dirs.join(", ")}"`));}
  return h.replace(/<meta property="article:published_time"|<\/head>/i,m=>'<meta name="robots" content="max-image-preview:large">\n'+m);
 }
  function enrich(a,html){
@@ -81,9 +81,50 @@ function validate(a){
   return footer(h.replace(/<details data-databrew-source\b[^>]*>[\s\S]*?<\/details>/g,'').replace(/<\/main>/i,()=>notes(a)+'</main>'));
  }
  function feed(list,htmls){const items=rows(list).filter(a=>a.outlet!=='중앙일보').slice(0,50).map(a=>{let content=plain(body(htmls[a.url]||'')).replace(/[ \t]+$/gm,'');if(!content)throw Error('empty article '+a.url);const u=SITE+a.url;return '    <item><title>'+esc(a.title)+'</title><link>'+u+'</link><guid isPermaLink="true">'+u+'</guid><pubDate>'+new Date(a.date+'T00:00:00+09:00').toUTCString()+'</pubDate><description>'+esc(content)+'</description></item>';});return '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel><title>databrew STORIES</title><link>'+SITE+'stories/</link><description>독립 데이터저널리즘 분석과 이야기</description><language>ko</language><atom:link href="'+SITE+'rss.xml" rel="self" type="application/rss+xml"/>\n'+items.join('\n')+'\n  </channel>\n</rss>\n';}
- function sitemap(list,old){let clean=old.replace(/^\s*<url>\s*<loc>https:\/\/databrew\.co\.kr\/articles\/[^<]+<\/loc>[\s\S]*?<\/url>\s*\n/gm,'');if(!clean.includes('</urlset>'))throw Error('invalid sitemap');const info=Object.keys(policies).map(s=>SITE+s+'/').filter(url=>!clean.includes('<loc>'+url+'</loc>')).map(url=>'  <url><loc>'+url+'</loc></url>\n').join('');return clean.replace('</urlset>',info+rows(list).map(a=>'  <url><loc>'+SITE+a.url+'</loc><lastmod>'+(date(a.updated)||a.date)+'</lastmod></url>\n').join('')+'</urlset>');}
+ function sitemap(list,old){
+  const namespace='http://www.google.com/schemas/sitemap-image/1.1';
+  // Replace only local story entries. Keep unrelated service and policy URLs intact.
+  let clean=old.replace(/[ \t]*<url>(?:(?!<\/url>)[\s\S])*?<\/url>[ \t]*(?:\r?\n)?/g,entry=>
+    /<loc>\s*https:\/\/databrew\.co\.kr\/articles\/[^<]*<\/loc>/.test(entry)?'':entry);
+  clean=clean.replace(/[ \t]+(?=<\/urlset>)/g,'');
+  if(!/<urlset\b[^>]*>/.test(clean)||!clean.includes('</urlset>'))throw Error('invalid sitemap');
+  clean=clean.replace(/<urlset\b[^>]*>/,tag=>{
+    if(/\bxmlns:image\s*=/.test(tag)){
+      if(!tag.includes(namespace))throw Error('unexpected image sitemap namespace');
+      return tag;
+    }
+    return tag.slice(0,-1)+' xmlns:image="'+namespace+'">';
+  });
+  const sections=['stories','now',...Object.keys(policies)].map(s=>SITE+s+'/')
+    .filter(url=>!clean.includes('<loc>'+url+'</loc>')).map(url=>'  <url><loc>'+url+'</loc></url>\n').join('');
+  const seen=new Set();
+  const entries=rows(list).map(a=>{
+    validate(a);
+    if(seen.has(a.url))throw Error('duplicate article URL '+a.url);
+    seen.add(a.url);
+    return '  <url><loc>'+SITE+a.url+'</loc><lastmod>'+(date(a.updated)||a.date)+'</lastmod>'+
+      '<image:image><image:loc>'+SITE+a.representative.path+'</image:loc></image:image></url>\n';
+  }).join('');
+  return clean.replace('</urlset>',()=>sections+entries+'</urlset>');
+ }
+ function storyCollection(html,items){
+  const description='databrew가 경제·사회·스포츠 데이터를 직접 분석한 기사와 원자료를 모았습니다.';
+  const schema={'@context':'https://schema.org','@type':'CollectionPage',url:SITE+'stories/',
+    name:'STORIES — databrew',description,inLanguage:'ko-KR',
+    publisher:{'@type':'Organization',name:'databrew',url:SITE},
+    mainEntity:{'@type':'ItemList',numberOfItems:items.length,
+      itemListElement:items.map((a,i)=>({'@type':'ListItem',position:i+1,name:a.title,
+        url:a.url.startsWith('articles/')?SITE+a.url:a.url}))}};
+  const meta='<meta name="description" content="'+esc(description)+'">\n'+
+    '<meta property="og:description" content="'+esc(description)+'">\n'+
+    '<script type="application/ld+json" id="databrew-stories-schema">'+JSON.stringify(schema).replace(/</g,'\\u003c')+'</script>\n';
+  return html.replace(/<head\b[^>]*>[\s\S]*?<\/head>/i,head=>head
+    .replace(/<meta\b[^>]*\b(?:name|property)=["'](?:description|og:description)["'][^>]*>\s*/gi,'')
+    .replace(/<script type="application\/ld\+json" id="databrew-stories-schema">[\s\S]*?<\/script>\s*/g,'')
+    .replace(/<\/head>/i,()=>meta+'</head>'));
+ }
  const rssLink='<link rel="alternate" type="application/rss+xml" title="databrew STORIES" href="'+SITE+'rss.xml">';
- function archive(list,html){const items=list.filter(a=>a&&a.title&&(/^articles\/[\w-]+\/$/.test(a.url||'')||/^https?:\/\/\S+$/.test(a.url||''))).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));const markup=items.map((a,i)=>'<tr><td class="bd-n">'+(items.length-i)+'</td><td class="bd-t"><a href="'+esc(/^articles\//.test(a.url)?'../'+a.url:a.url)+'">'+esc(a.title)+'</a><p class="bd-m">'+esc(a.date||'')+'</p></td><td class="bd-svc">'+esc(a.project||'')+'</td><td class="bd-d">'+esc(a.date||'')+'</td><td class="bd-v"></td></tr>').join('\n');if(!/<tbody id="bdBody">[\s\S]*?<\/tbody>/.test(html))throw Error('archive template missing');html=html.replace(/<tbody id="bdBody">[\s\S]*?<\/tbody>/,()=>'<tbody id="bdBody">\n'+markup+'\n</tbody>').replace(/(<b id="arCount">)\d+(<\/b>)/,(_,a,b)=>a+items.length+b).replace(".catch(function () { msg(EN ? 'Could not load the stories.' : '기사를 불러오지 못했습니다.'); });",".catch(function () { if (!body.querySelector('a')) msg(EN ? 'Could not load the stories.' : '기사를 불러오지 못했습니다.'); });");html=footer(largePreview(html.replace(/databrew STORIES/gi,'databrew STORIES')));return html.includes(rssLink)?html:html.replace('</head>',rssLink+'\n</head>');}
+ function archive(list,html){const items=list.filter(a=>a&&a.title&&(/^articles\/[\w-]+\/$/.test(a.url||'')||/^https?:\/\/\S+$/.test(a.url||''))).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));const markup=items.map((a,i)=>'<tr><td class="bd-n">'+(items.length-i)+'</td><td class="bd-t"><a href="'+esc(/^articles\//.test(a.url)?'../'+a.url:a.url)+'">'+esc(a.title)+'</a><p class="bd-m">'+esc(a.date||'')+'</p></td><td class="bd-svc">'+esc(a.project||'')+'</td><td class="bd-d">'+esc(a.date||'')+'</td><td class="bd-v"></td></tr>').join('\n');if(!/<tbody id="bdBody">[\s\S]*?<\/tbody>/.test(html))throw Error('archive template missing');html=html.replace(/<tbody id="bdBody">[\s\S]*?<\/tbody>/,()=>'<tbody id="bdBody">\n'+markup+'\n</tbody>').replace(/(<b id="arCount">)\d+(<\/b>)/,(_,a,b)=>a+items.length+b).replace(".catch(function () { msg(EN ? 'Could not load the stories.' : '기사를 불러오지 못했습니다.'); });",".catch(function () { if (!body.querySelector('a')) msg(EN ? 'Could not load the stories.' : '기사를 불러오지 못했습니다.'); });");html=footer(largePreview(html.replace(/databrew STORIES/gi,'databrew STORIES')));return storyCollection(html.includes(rssLink)?html:html.replace('</head>',rssLink+'\n</head>'),items);}
  return {body,plain,validate,policies,footerLinks,footer,largePreview,rows,feed,sitemap,archive,enrich,articleMeta,rssLink};
 })();
 if (typeof module !== 'undefined') module.exports = DataBrewSEO;
