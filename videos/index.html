@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VIDEOS | databrew</title>
+<meta name="description" content="databrew의 짧은 데이터 이야기. 영상을 보며 대본을 읽고 더 많은 통계를 탐색하세요.">
+<meta name="theme-color" content="#D6D5D0">
+<link rel="stylesheet" href="reader.css">
+<link rel="alternate" type="application/json" href="feed.json">
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+<a class="back" href="https://databrew.co.kr/#videos">← 허브</a>
+<h1><a href="./index.html">VIDEOS</a></h1>
+<a class="logo" aria-label="databrew 홈" href="https://databrew.co.kr/"><span>data</span>brew</a>
+</header>
+<main>
+<nav id="shows" aria-label="영상 시리즈"><div id="series"></div><a href="#all">전체 영상 ↓</a></nav>
+<p id="state" role="status">영상 목록을 불러옵니다.</p>
+<article id="watch" aria-labelledby="title" hidden>
+<div class="media">
+<video id="movie" controls playsinline preload="none" aria-label="영상"></video>
+<button type="button" id="play" aria-label="영상 재생"><span></span></button>
+</div>
+<section class="copy">
+<div class="issue"><b id="show"></b><span id="num"></span><span id="country"></span><time id="date"></time></div>
+<h2 id="title" tabindex="-1"></h2>
+<div class="tools"><h3>스크립트</h3><span id="hint">문장을 누르면 해당 장면으로 이동합니다.</span></div>
+<div id="script" role="group" aria-label="시간별 스크립트"></div>
+<footer><a id="visit" target="_blank" rel="noopener"></a><a id="save" download hidden>MP4 저장 ↓</a></footer>
+</section>
+</article>
+<div id="controls" hidden><button id="previous">← 이전 편</button><span id="position"></span><button id="next">다음 편 →</button></div>
+<section id="all" hidden aria-labelledby="list-title">
+<div class="find"><h2 id="list-title">전체 영상 <small id="count" aria-live="polite"></small></h2>
+<label class="query">검색<input id="q" type="search" placeholder="제목, 나라, 대본" autocomplete="off"></label>
+<select id="sort" aria-label="영상 순서"><option value="default">기본순</option><option value="asc">첫 회부터</option><option value="desc">끝 회부터</option></select></div>
+<div id="filters" aria-label="시리즈별 목록" role="group"></div>
+<ol id="tiles"></ol><p id="empty" hidden>검색 결과가 없습니다.</p>
+<button id="more" hidden>더 보기 ↓</button>
+</section>
+</main>
+<footer class="end"><a href="https://databrew.co.kr/">databrew</a><span>AI 합성 음성</span><a href="#top">맨 위로 ↑</a></footer>
+</div>
+<!-- catalog -->
+<script src="reader.js" defer></script>
+</body></html>

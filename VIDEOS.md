@@ -1,6 +1,8 @@
 # 허브 VIDEOS 운영
 
-한국어와 영어 허브는 같은 `videos/feed.json`을 읽는다. 첫 화면에는 발행일이 가장 최근인 한 편만 표시한다. 첫 요청의 메타데이터는 최대 8건이다. 전체 영상 보기에서 이전 영상 더 보기를 누르면 다음 JSON 한 장을 불러온다. MP4는 재생을 누를 때만 연결한다.
+한국어와 영어 허브는 같은 `videos/feed.json`을 읽는다. 첫 화면은 휴대폰에서도 두 편을 나란히 보여 준다. 첫 칸은 가장 최근 발행 영상, 두 번째 칸은 다른 연재 중 가장 최근 영상이다. 한 연재만 있으면 발행일 순으로 두 편을 보여 준다. 한 편만 등록하면 한 칸으로 표시한다.
+
+첫 요청의 메타데이터는 최대 8건이다. 다른 연재가 나올 때까지 `older`에 지정된 페이지를 순서대로 읽는다. 이미 읽은 페이지나 오류가 있는 페이지를 만나면 그때까지 읽은 영상으로 구성한다. MP4와 선택 자막은 재생 버튼을 누를 때만 연결한다. **전체 영상 보기**는 한국어와 영어 허브 모두 [VIDEOS](https://videos.databrew.co.kr/)로 이동한다. 별도 사이트와 허브는 같은 공개 피드를 사용하므로 신규 회차를 등록할 때 별도 사이트의 파일을 수정할 필요가 없다.
 
 ## 등록
 
@@ -22,7 +24,7 @@ node --test tests/register-video.test.cjs
 | `episode`, `title`, `subtitle` | 회차, 제목, 부제. 부제가 없으면 빈 문자열 |
 | `countryCode`, `country` | ISO 두 자리 또는 세 자리 국가코드와 표시명. 국가와 무관하면 코드를 `null`로 두고 표시명 생략 |
 | `publishedAt`, `duration`, `status` | 발행일 YYYY-MM-DD, 정수 초, `published` |
-| `videoUrl`, `thumbnailUrl`, `captionsUrl` | MP4, 썸네일, 한국어 선택 자막(생략 가능) |
+| `videoUrl`, `thumbnailUrl`, `captionsUrl` | MP4, 썸네일, 한국어 WebVTT 자막. 자막은 선택 사항이며 스크립트 표시에 사용한다. 브라우저에서 읽을 수 있도록 같은 출처의 VTT를 권장한다. |
 | `allowDownload` | 같은 출처에 있는 영상에 `true`를 지정하면 재생창 하단에 MP4 다운로드 링크가 표시된다. 기본값은 `false`다. |
 | `relatedUrl`, `relatedLabel`, `relatedProjectId` | 원문·인터랙티브 주소, 선택 표시 문구와 분석용 프로젝트 ID. ID는 기존 분석 레지스트리와 일치시킨다 |
 | `en` | 선택 번역 객체. 연재명, 제목, 부제, 국가명, 링크 문구 중 제공한 것만 영문에서 교체 |
@@ -31,4 +33,10 @@ node --test tests/register-video.test.cjs
 
 기존 동의 기반 SDK를 사용한다. 재생창마다 최초 `playing`에서 `feature_use`의 `feature_id=video_play`를 보낸다. 관련 프로젝트 링크는 `internal_project_click`에 `feature_id=video_related`와 `target_project_id`를 함께 보낸다. 프로젝트 ID가 없는 원문은 `feature_use`로 기록한다. 두 이벤트 모두 `content_id`로 회차를 구분한다.
 
-검수할 때는 HTTP로 허브를 열어 첫 화면과 전체 목록에서 MP4 요청이 없는지 확인한다. 썸네일과 제목으로 재생하고, 일시 정지·탐색·전체 화면·자막·닫기를 확인한다. 다운로드를 허용한 회차는 저장한 MP4도 확인한다. 스위스 001편은 한국어 AI 합성 음성 F5와 화면 자막을 포함한다.
+한국어 스크립트는 넓은 화면에서 영상 오른쪽, 작은 화면에서 영상 아래에 배치한다. 현재 구간을 강조하며 문장을 누르면 해당 시점부터 재생한다. 자막을 읽지 못해도 영상은 재생할 수 있다. 관련 프로젝트 링크와 허용한 다운로드는 재생창 하단에 있다.
+
+## 로컬 검수
+
+로컬 복사본을 `file://`로 열 때만 `hub.js` 앞에서 주입한 `window.__videosPreview` 배열을 사용할 수 있다. 영상 경로는 `hub.js`가 있는 폴더를 기준으로 한다. 배열 순서를 유지하고 `status`가 `preview`인 항목은 발행일을 생략할 수 있다. `cues` 배열에 `{start: 0, end: 3.5, text: "첫 문장"}`처럼 초 단위 구간을 넣으면 로컬에서도 스크립트와 자막이 작동한다. 검수용 배열은 공개 피드에 등록하지 않는다. HTTP와 HTTPS에서는 배열을 무시한다.
+
+Playwright와 Chromium이 있는 환경에서 `node --test tests/videos-hub.test.cjs`로 브라우저 검사를 실행한다. 별도 Chromium 실행 파일은 `CHROMIUM_PATH`로 지정한다. HTTP로 허브를 열어 첫 화면에서 MP4 요청이 없는지, 휴대폰 너비에서도 두 편이 같은 줄에 있는지 확인한다. 썸네일과 제목으로 재생하고 일시 정지, 문장 탐색, 전체 화면, 자막, 관련 링크, 닫기와 키보드 초점 복귀를 확인한다. 다운로드를 허용한 회차는 저장한 MP4도 확인한다.
