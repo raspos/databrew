@@ -33,6 +33,4 @@ IFR이 꼽은 한국의 가장 큰 산업용 로봇 수요처는 전기·전자 
 
 databrew의 실험은 계속됩니다.
 
-자료 · [국제로봇연맹 · 로봇 밀도](https://ifr.org/ifr-press-releases/news/robot-density-highest-in-south-korea-singapore-and-germany) · [국제로봇연맹 · 신규 설치](https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally) · [국제로봇연맹 · 산업별 수요](https://ifr.org/img/worldrobotics/Executive_Summary_WR_2026_-_Industrial_Robots.pdf) · [현대차 · 울산 전기차 공장](https://www.hyundaimotorgroup.co.kr/ko/news/hyundai-motor-company-ulsan-ev-plant-completion-ceremony) · [오토트리뷴 · 차체 라인 로봇](https://www.autotribune.co.kr/news/articleView.html?idxno=48033) · [연합뉴스 · 울산 공장 조립 공정](https://www.yna.co.kr/view/AKR20261203158200003) · [삼성전자 · 평택 생산라인](https://semiconductor.samsung.com/kr/sustainability/people/community-communication/yongin-story/20250808/) · [한국거래소 공시 · 웨이퍼 이송 장비](https://kind.krx.co.kr/external/2025/05/15/000550/20250515001237/11013.htm)
-
 [국뽕의 과학](https://ranked.databrew.co.kr/) · [첫 편 영상 보기](https://databrew.co.kr/videos/#ranked-001) · [어른들의 사회과부도](https://atlas.databrew.co.kr/)
