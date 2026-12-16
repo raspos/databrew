@@ -1,0 +1,52 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const ix = require('../scripts/indexnow.cjs');
+const seo = require('../scripts/search-discovery.js');
+const articles = seo.rows(require('../articles.json'));
+const a = articles[0];
+const root = 'https://databrew.co.kr/';
+const read = path => fs.readFileSync(path,'utf8').replace(/\r\n/g,'\n');
+
+test('only published new or changed local editorial pages, never templates, external links or drafts', () => {
+  const entry = { ...a, id:'test', url:'articles/test/', representative:{...a.representative,path:'articles/test/preview.png'} };
+  const external = {...a,url:'https://example.org/'};
+  assert.deepEqual(ix.changed([...articles,entry,external], articles, ['articles.json'], read), [entry]);
+  assert.deepEqual(ix.changed([...articles,{...entry,draft:true}], articles, ['articles.json'], read), []);
+  assert.deepEqual(ix.changed(articles, articles, ['articles.json', 'index.html'], read), []);
+  assert.deepEqual(ix.changed([a], [a], [a.url+'index.html'], p=>read(p)+'<footer>old</footer>'), []);
+  assert.deepEqual(ix.changed([a], [a], [a.url+'index.html'], p=>read(p).replace(seo.body(read(p)), 'before')), [a]);
+  assert.deepEqual(ix.changed([a], [a], [a.representative.path], read), [a]);
+  assert.throws(()=>ix.fromPush('0'.repeat(40)));
+});
+
+test('production proof, unchanged crawl policy, release HTML, sitemap and canonical must agree', async () => {
+  const get = async path => path === 'proof.txt' ? 'proof' : read(path.endsWith('/') ? path+'index.html' : path);
+  assert.deepEqual(await ix.verify(articles, 'proof', get), articles.map(article=>root+article.url));
+  for (const [blocked,replacement] of [['proof.txt','wrong'],['robots.txt','User-agent: Yeti\nDisallow: /'],
+      ['sitemap.xml',''], [a.url,'outdated']]) {
+    await assert.rejects(ix.verify([a],'proof',p=>p===blocked ? replacement : get(p)));
+  }
+  const html = await get(a.url);
+  const sitemap = await get('sitemap.xml');
+  assert.throws(()=>ix.validatePage(a,html.replace('rel="canonical"','rel="other"'),sitemap));
+  assert.throws(()=>ix.validatePage(a,'<meta name="Yeti" content="noindex">'+html,sitemap));
+});
+
+test('no empty or third-party POST, no resubmission on 429, 202 remains pending', async () => {
+  let calls = 0;
+  const fake = async (url, options) => {
+    calls++;
+    assert.equal(url, 'https://searchadvisor.naver.com/indexnow');
+    assert.equal(options.redirect, 'error');
+    assert.deepEqual(JSON.parse(options.body), {host:'databrew.co.kr',key:'proof',urlList:[root+a.url]});
+    return {status: calls===1 ? 202 : 429};
+  };
+  await ix.submit([], 'proof', fake);
+  await assert.rejects(ix.submit(['https://example.org/'], 'proof', fake));
+  assert.equal(calls,0);
+  assert.match(await ix.submit([root+a.url],'proof',fake),/pending/);
+  await assert.rejects(ix.submit([root+a.url],'proof',fake),/429/);
+  assert.equal(calls,2);
+});

@@ -1,0 +1,33 @@
+name: Verify Stories release and notify Naver
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - articles.json
+      - articles/**
+      - shots/**
+      - scripts/indexnow.cjs
+      - tests/indexnow.test.cjs
+      - .github/workflows/indexnow.yml
+
+permissions:
+  contents: read
+  deployments: read
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: node --test tests/indexnow.test.cjs
+      - name: Wait for Pages and check public URLs before one submission
+        env:
+          BEFORE: ${{ github.event.before }}
+          NAVER_INDEXNOW_KEY: ${{ secrets.NAVER_INDEXNOW_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/indexnow.cjs
