@@ -1,5 +1,33 @@
 [
   {
+    "id": "20261216-korea-robot-density",
+    "title": "한국 공장에는 로봇이 얼마나 많을까?",
+    "url": "articles/20261216-korea-robot-density/",
+    "outlet": "프로딴짓러",
+    "date": "2026-12-16",
+    "tag": "국뽕의 과학",
+    "tagAuto": true,
+    "image": "articles/20261216-korea-robot-density/preview.png",
+    "summary": "제조업 종사자 1만 명당 1,066대, 세계 평균의 약 7배. 현대차 울산 전기차 공장과 삼성전자 평택 반도체 공장에서 한국 산업용 로봇이 맡은 일을 살펴봅니다.",
+    "en": {
+      "title": "How Many Robots Work in South Korean Factories?",
+      "outlet": "databrew",
+      "summary": "South Korea led the 2025 industrial robot density ranking. This story compares the leaders and explains how robots are used in car and semiconductor plants."
+    },
+    "project": "korea-ranked",
+    "representative": {
+      "path": "articles/20261216-korea-robot-density/preview.png",
+      "width": 1600,
+      "height": 900,
+      "credit": "databrew",
+      "rights": "original",
+      "source": "국제로봇연맹(IFR) · World Robotics 2026",
+      "alt": "2025년 산업용 로봇 밀도 · 한국 1066대, 싱가포르 873대, 독일 469대, 일본 452대, 스웨덴 392대, 세계 평균 152대"
+    },
+    "sourceNote": "2025년 제조업 종사자 1만 명당 가동 중인 산업용 로봇 수. 신규 설치량은 같은 해 설치분이며, 울산은 2026년 12월 준공 공장 사례입니다.",
+    "aiNote": "AI로 원고 초안과 도표를 제작하고 국제로봇연맹 자료, 기업 공개 자료 및 현장 보도와 대조했습니다."
+  },
+  {
     "id": "20261211-road-to-50k",
     "title": "국민소득 4만5000달러…다음 성장 공식은?",
     "url": "articles/20261211-road-to-50k/",
