@@ -34,9 +34,27 @@ function changed(entries, old, files, prior, current=read) {
   return [...selected.values()];
 }
 
+// The editor uploads images, HTML and Markdown as individual commits, then
+// saves articles.json. Compare that final push against the pre-save revision,
+// not merely against the preceding Markdown upload. Ignore automatic NOW commits.
+function publicationBase(subject, before, history) {
+  if (!subject.startsWith('CMS:')) return before;
+  if (!/^CMS: 기사 (추가|수정) - /.test(subject)) return null;
+  let base = before;
+  for (const [sha, message] of history()) {
+    if (!/^CMS: (사진 |기사 페이지 |기사 원본 )/.test(message)) return base;
+    base = sha + '^';
+  }
+  throw Error('Cannot establish a safe pre-publication revision');
+}
+
 function fromPush(before) {
   assert.match(before, /^(?!0{40}$)[a-f0-9]{40}$/);
   git('merge-base', '--is-ancestor', before, 'HEAD');
+  before = publicationBase(git('log', '-1', '--format=%s').trim(), before, () =>
+    git('log', '--first-parent', '-100', '--format=%H%x09%s', before, '--', 'articles', 'articles.json')
+      .trim().split('\n').map(line => line.split('\t')));
+  if (!before) return [];
   const files = git('diff', '--name-only', '--no-renames', '--diff-filter=AM', before, 'HEAD',
     '--', 'articles.json', 'articles', 'shots').trim().split('\n');
   const prior = path => git('show', before + ':' + path);
@@ -53,7 +71,7 @@ async function get(path) {
 
 function validatePage(a, html, sitemap) {
   const url = base + a.url;
-  assert.ok(sitemap.includes('<loc>' + url + '</loc>'), 'Missing canonical in deployed sitemap');
+  assert.ok(sitemap.includes('<loc>' + url + '</loc><lastmod>' + (a.updated || a.date) + '</lastmod>'), 'Missing canonical in deployed sitemap');
   const canonical = [...html.matchAll(/<link\b[^>]*\brel=["']canonical["'][^>]*>/gi)];
   assert.ok(canonical.length === 1 && /\bhref=["']([^"']+)["']/i.exec(canonical[0][0])?.[1] === url,
     'Missing or unexpected canonical');
@@ -144,7 +162,7 @@ async function main() {
   console.log(await submit(urls, key));
 }
 
-module.exports = {changed, fromPush, validatePage, verify, submit};
+module.exports = {publicationBase, changed, fromPush, validatePage, verify, submit};
 if (require.main === module) main().catch(err => {
   console.error('IndexNow ·', err.message.replace(/[a-f0-9]{48}/ig, '[redacted]'));
   process.exitCode = 1;

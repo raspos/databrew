@@ -50,3 +50,16 @@ test('no empty or third-party POST, no resubmission on 429, 202 remains pending'
   await assert.rejects(ix.submit([root+a.url],'proof',fake),/429/);
   assert.equal(calls,2);
 });
+
+test('the multi-commit CMS save produces a single diff including images and HTML', () => {
+  const history = () => [['c','CMS: 기사 원본 item'], ['b','CMS: 기사 페이지 item'],
+    ['a','CMS: 사진 cover.jpg (item)'], ['9','CMS: 기사 추가 - old']];
+  for (const [, subject] of history().slice(0,3)) {
+    assert.equal(ix.publicationBase(subject, 'c', null), null);
+  }
+  assert.equal(ix.publicationBase('CMS: 기사 수정 - A', 'c', history), 'a^');
+  assert.equal(ix.publicationBase('CMS: 기사 추가 - A', 'c', history), 'a^');
+  assert.equal(ix.publicationBase('CMS: search discovery rss.xml', 'c', null), null);
+  assert.equal(ix.publicationBase('Publish the whole story', 'c', null), 'c');
+  assert.throws(() => ix.publicationBase('CMS: 기사 추가 - A', 'c', () => []));
+});
