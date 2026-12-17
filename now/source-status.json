@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T20:57:03+09:00",
+  "checked_at": "2026-12-18T00:10:50+09:00",
   "services": [
     {
       "id": "bok",
@@ -10,8 +10,8 @@
       "state": "ok",
       "observed_day": "2026-12-16",
       "source_at": "2026-12-17T13:54+09:00",
-      "lag_days": 1,
-      "last_success_at": "2026-12-17T20:57:03+09:00"
+      "lag_days": 2,
+      "last_success_at": "2026-12-18T00:10:50+09:00"
     },
     {
       "id": "fx",
@@ -21,8 +21,8 @@
       "state": "ok",
       "observed_day": "2026-12-17",
       "source_at": "2026-12-17",
-      "lag_days": 0,
-      "last_success_at": "2026-12-17T20:57:03+09:00"
+      "lag_days": 1,
+      "last_success_at": "2026-12-18T00:10:50+09:00"
     },
     {
       "id": "debt",
@@ -32,8 +32,8 @@
       "state": "ok",
       "observed_day": "2026-12-16",
       "source_at": "2026-12-17T13:50+09:00",
-      "lag_days": 1,
-      "last_success_at": "2026-12-17T20:57:03+09:00"
+      "lag_days": 2,
+      "last_success_at": "2026-12-18T00:10:50+09:00"
     },
     {
       "id": "pay",
@@ -54,8 +54,8 @@
       "state": "ok",
       "observed_day": "2026-12-07",
       "source_at": "2026-12-07",
-      "lag_days": 10,
-      "last_success_at": "2026-12-17T20:57:03+09:00"
+      "lag_days": 11,
+      "last_success_at": "2026-12-18T00:10:50+09:00"
     },
     {
       "id": "records",
@@ -65,8 +65,8 @@
       "state": "ok",
       "observed_day": "2026-12-15",
       "source_at": "2026-12-15T14:44:24+09:00",
-      "lag_days": 2,
-      "last_success_at": "2026-12-17T20:57:03+09:00"
+      "lag_days": 3,
+      "last_success_at": "2026-12-18T00:10:50+09:00"
     },
     {
       "id": "lee",
@@ -76,8 +76,8 @@
       "state": "ok",
       "observed_day": "2026-12-17",
       "source_at": "2026-12-17T04:52:40.343546+00:00",
-      "lag_days": 0,
-      "last_success_at": "2026-12-17T20:57:03+09:00"
+      "lag_days": 1,
+      "last_success_at": "2026-12-18T00:10:50+09:00"
     }
   ]
 }
