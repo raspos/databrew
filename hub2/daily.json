@@ -1,30 +1,38 @@
 {
-  "pick": 0,
-  "id": "mlb",
-  "score": 55,
+  "pick": 5,
+  "id": "politube",
+  "score": 30,
   "scores": {
-    "launch": 20,
-    "timeliness": 30,
-    "update": 0,
+    "launch": 0,
+    "timeliness": 0,
+    "update": 25,
     "rotation": 5,
     "event": 0,
     "interest": 0
   },
-  "source_url": "https://mlb.databrew.co.kr/",
-  "date": "2026-12-18",
-  "headline": "미국으로 간 95명,\n누가 빅리그에 섰나?",
-  "deck": "1968년 이원국의 마이너리그 진출부터 2026년까지, 미국 프로야구에 도전한 한국 선수들의 발자취를 따라갔습니다.",
-  "history": [],
+  "source_url": "https://politube.databrew.co.kr/",
+  "date": "2026-12-19",
+  "headline": "정치 유튜브 발언,\n언론은 얼마나 인용할까?",
+  "deck": "2026년 12월 18일까지 30일간 47개 매체의 기사 표본을 살펴봤습니다. 채널을 언급한 기사 257건 중 28건이 발언을 직접 인용했습니다.",
+  "history": [
+    {
+      "date": "2026-12-18",
+      "id": "mlb",
+      "headline": "미국으로 간 95명,\n누가 빅리그에 섰나?",
+      "score": 55,
+      "source_url": "https://mlb.databrew.co.kr/"
+    }
+  ],
   "candidates": [
     {
       "pick": 0,
       "id": "mlb",
-      "score": 55,
+      "score": 50,
       "scores": {
         "launch": 20,
         "timeliness": 30,
         "update": 0,
-        "rotation": 5,
+        "rotation": 0,
         "event": 0,
         "interest": 0
       },
