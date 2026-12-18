@@ -1,0 +1,50 @@
+"""Verify the automatic lead and both layouts without touching the published files."""
+import datetime as dt
+import importlib.util
+import json
+from pathlib import Path
+import re
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location('hub_daily', ROOT / 'scripts/hub_daily.py')
+daily = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(daily)
+
+
+class HubDailyTests(unittest.TestCase):
+    def test_automatic_lead_is_stable_and_rotates(self):
+        current = daily.read(daily.HUB / 'daily.json')
+        day = dt.date.fromisoformat(current['date'])
+        self.assertEqual(daily.make(day), current)
+        next_day = day + dt.timedelta(days=1)
+        result = daily.make(next_day)
+        self.assertEqual(result, daily.make(next_day))
+        self.assertEqual(result['history'][-1]['id'], current['id'])
+        if len(result['candidates']) > 1:
+            self.assertNotEqual(current['id'], result['id'])
+        self.assertEqual(sum(result['scores'].values()), result['score'])
+
+    def test_no_boost_for_future_or_stale_observations(self):
+        day = dt.date(2026, 12, 18)
+        project = dict(id='example', first_seen='2026-12-19')
+        for stamp, status in [('2026-12-19', 'ok'), ('2026-12-11', 'ok'), ('2026-12-18', 'stale')]:
+            reasons = daily.score(day, project, dict(as_of=stamp, status=status), [], True)
+            self.assertEqual(sum(reasons.values()), 0)
+
+    def test_curated_art_exists(self):
+        library = daily.read(daily.HUB / 'library.json')
+        for project in library['reg'].values():
+            self.assertTrue((ROOT / 'thumbs/magazine' / (project['img'] + '.webp')).is_file(), project)
+        for key, *_ in library['features']:
+            if key not in {'mlb', 'parcel', 'politube'}:
+                self.assertTrue((ROOT / 'thumbs' / (library['reg'][key]['img'] + '.webp')).is_file(), key)
+        html = (ROOT / 'index.html').read_text(encoding='utf-8').split('id="projects-panel"')[0]
+        self.assertEqual(html.count('class="hero-art"'), 2)
+        for path in re.findall(r'<img\b[^>]*\bsrc="([^"]+)"', html):
+            if not path.startswith(('https:', 'data:')):
+                self.assertTrue((ROOT / path).is_file(), path)
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -1,0 +1,362 @@
+{
+  "reg": {
+    "bok": {
+      "series": "WATCH",
+      "title": "BOK워치",
+      "id": "bok",
+      "url": "https://bok.databrew.co.kr/",
+      "img": "bokwatch"
+    },
+    "fx": {
+      "series": "WATCH",
+      "title": "FX워치",
+      "id": "fx",
+      "url": "https://fx.databrew.co.kr/",
+      "img": "fx-odds"
+    },
+    "debt": {
+      "series": "WATCH",
+      "title": "DEBT워치",
+      "id": "debt",
+      "url": "https://debt.databrew.co.kr/",
+      "img": "debt-watch"
+    },
+    "pay": {
+      "series": "WATCH",
+      "title": "PAY워치",
+      "id": "pay",
+      "url": "https://pay.databrew.co.kr/",
+      "img": "pay-watch"
+    },
+    "gaemi": {
+      "series": "WATCH",
+      "title": "개미 지수",
+      "id": "gaemi",
+      "url": "https://gaemi.databrew.co.kr/",
+      "img": "gaemi-signal"
+    },
+    "hacking": {
+      "series": "WATCH",
+      "title": "Hacking워치",
+      "id": "hacking",
+      "url": "https://hacking.databrew.co.kr/",
+      "img": "hacking-watch"
+    },
+    "politube": {
+      "series": "WATCHDOG",
+      "title": "폴리튜브100 WATCH",
+      "id": "politube",
+      "url": "https://politube.databrew.co.kr/",
+      "img": "politube"
+    },
+    "leegpt": {
+      "series": "WATCHDOG",
+      "title": "이재명GPT",
+      "id": "leegpt",
+      "url": "https://leegpt.databrew.co.kr/",
+      "img": "lee-gpt"
+    },
+    "leex": {
+      "series": "WATCHDOG",
+      "title": "이재명 X 트래커",
+      "id": "leex",
+      "url": "https://leex.databrew.co.kr/",
+      "img": "lee-x-tracker"
+    },
+    "personnel": {
+      "series": "CRAFT",
+      "title": "인사 크래프트",
+      "id": "personnel",
+      "url": "https://personnel.databrew.co.kr/",
+      "img": "personnel-craft"
+    },
+    "hongdam": {
+      "series": "CRAFT",
+      "title": "홍담 크래프트",
+      "id": "hongdam",
+      "url": "https://hongdam.databrew.co.kr/",
+      "img": "hongdam-craft"
+    },
+    "reconstruction": {
+      "series": "CRAFT",
+      "title": "재건축 크래프트",
+      "id": "reconstruction",
+      "url": "https://reconstruction.databrew.co.kr/",
+      "img": "reconstruction-craft"
+    },
+    "governor": {
+      "series": "CRAFT",
+      "title": "한은 총재",
+      "id": "governor",
+      "url": "https://governor.databrew.co.kr/",
+      "img": "bok-governor"
+    },
+    "mlb": {
+      "series": "SPORTS",
+      "title": "빅리그 아카이브",
+      "id": "mlb",
+      "url": "https://mlb.databrew.co.kr/",
+      "img": "big-league-archive"
+    },
+    "lee": {
+      "series": "SPORTS",
+      "title": "이현중 WATCH",
+      "id": "lee",
+      "url": "https://lee.databrew.co.kr/",
+      "img": "lee-watch"
+    },
+    "son7": {
+      "series": "SPORTS",
+      "title": "손흥민 골 기념관",
+      "id": "son7",
+      "url": "https://son7.databrew.co.kr/",
+      "img": "son-goal-museum"
+    },
+    "ewar": {
+      "series": "SPORTS",
+      "title": "E-WAR",
+      "id": "ewar",
+      "url": "https://ewar.databrew.co.kr/",
+      "img": "e-war"
+    },
+    "seyoung": {
+      "series": "SPORTS",
+      "title": "안세영 아카이브",
+      "id": "seyoung",
+      "url": "https://seyoung.databrew.co.kr/",
+      "img": "se-young-archive"
+    },
+    "xi": {
+      "series": "SPORTS",
+      "title": "올타임 베스트 11",
+      "id": "xi",
+      "url": "https://xi.databrew.co.kr/",
+      "img": "all-time-xi"
+    },
+    "baseball": {
+      "series": "SPORTS",
+      "title": "추강대엽+김",
+      "id": "baseball",
+      "url": "https://baseball.databrew.co.kr/",
+      "img": "baseball-legends"
+    },
+    "major": {
+      "series": "SPORTS",
+      "title": "메이저의 공식",
+      "id": "major",
+      "url": "https://major.databrew.co.kr/",
+      "img": "major-formula"
+    },
+    "ranked": {
+      "series": "ATLAS",
+      "title": "국뽕의 과학",
+      "id": "ranked",
+      "url": "https://ranked.databrew.co.kr/",
+      "img": "korea-ranked"
+    },
+    "atlas": {
+      "series": "ATLAS",
+      "title": "어른들의 사회과부도",
+      "id": "atlas",
+      "url": "https://atlas.databrew.co.kr/",
+      "img": "sahoegwabudo"
+    },
+    "ramen": {
+      "series": "ATLAS",
+      "title": "라면의 계보",
+      "id": "ramen",
+      "url": "https://ramen.databrew.co.kr/#/",
+      "img": "ramen-genealogy"
+    },
+    "parcel": {
+      "series": "ATLAS",
+      "title": "택배의 민족",
+      "id": "parcel",
+      "url": "https://parcel.databrew.co.kr/",
+      "img": "parcel-nation"
+    },
+    "50k": {
+      "series": "ATLAS",
+      "title": "ROAD TO $50K",
+      "id": "50k",
+      "url": "https://50k.databrew.co.kr/",
+      "img": "road-to-50k"
+    },
+    "univ-atlas": {
+      "series": "ATLAS",
+      "title": "대학의 좌표",
+      "id": "univ-atlas",
+      "url": "https://univ-atlas.databrew.co.kr/",
+      "img": "university-atlas"
+    },
+    "nobel": {
+      "series": "ATLAS",
+      "title": "경제학자의 도구상자",
+      "id": "nobel",
+      "url": "https://nobel.databrew.co.kr/",
+      "img": "economist-toolkit"
+    },
+    "honmaek": {
+      "series": "ATLAS",
+      "title": "혼맥의 지도",
+      "id": "honmaek",
+      "url": "https://honmaek.databrew.co.kr/",
+      "img": "honmaek-map"
+    },
+    "balchik": {
+      "series": "ATLAS",
+      "title": "발칙한 상상",
+      "id": "balchik",
+      "url": "https://balchik.databrew.co.kr/",
+      "img": "balchik-imagination"
+    },
+    "chip": {
+      "series": "LAB",
+      "title": "CHIP CYCLE",
+      "id": "chip",
+      "url": "https://chip.databrew.co.kr/",
+      "img": "chip-cycle"
+    },
+    "bibigo": {
+      "series": "LAB",
+      "title": "비비고지수",
+      "id": "bibigo",
+      "url": "https://bibigo.databrew.co.kr/",
+      "img": "bibigo-index"
+    },
+    "records": {
+      "series": "LAB",
+      "title": "서울 아파트 신고가 트래커",
+      "id": "records",
+      "url": "https://records.databrew.co.kr/",
+      "img": "seoul-apartment-tracker"
+    },
+    "scorecard": {
+      "series": "LAB",
+      "title": "기업 모멘텀 랭킹",
+      "id": "scorecard",
+      "url": "https://scorecard.databrew.co.kr/",
+      "img": "corporate-scorecard"
+    },
+    "survival": {
+      "series": "LAB",
+      "title": "대한민국 자영업자로 살아남기",
+      "id": "survival",
+      "url": "https://survival.databrew.co.kr/",
+      "img": "self-employed"
+    },
+    "newsroom": {
+      "series": "LAB",
+      "title": "KOREAN NEWSROOM HUB",
+      "id": "newsroom",
+      "url": "https://newsroom.databrew.co.kr/",
+      "img": "korean-newsroom-hub"
+    }
+  },
+  "topics": [
+    [
+      "경제·금융",
+      "경제",
+      "chart-no-axes-combined",
+      "bok fx debt gaemi hacking governor 50k nobel"
+    ],
+    [
+      "기업·산업",
+      "기업",
+      "building-2",
+      "scorecard pay chip parcel survival honmaek"
+    ],
+    [
+      "정치·미디어",
+      "정치",
+      "newspaper",
+      "leegpt politube leex personnel hongdam newsroom"
+    ],
+    [
+      "스포츠",
+      "스포츠",
+      "trophy",
+      "mlb son7 seyoung ewar lee xi baseball major"
+    ],
+    [
+      "생활·부동산",
+      "생활",
+      "house",
+      "records reconstruction univ-atlas ramen"
+    ],
+    [
+      "세계",
+      "세계",
+      "globe",
+      "atlas ranked bibigo balchik"
+    ]
+  ],
+  "features": [
+    [
+      "mlb",
+      "미국으로 간 95명,\n누가 빅리그에 섰나?",
+      "1968년 이원국의 마이너리그 진출부터 2026년까지, 미국 프로야구에 도전한 한국 선수들의 발자취를 따라갔습니다.",
+      "선수 95명 기록 보기",
+      "30",
+      "메이저리그 출전",
+      "65",
+      "마이너리그만 출전",
+      "명"
+    ],
+    [
+      "son7",
+      "손흥민의 304골,\n어디에서 넣었을까?",
+      "프로 데뷔 이후 2026년 11월 29일까지 손흥민이 클럽과 국가대표팀에서 넣은 골을 연도별로 살펴봤습니다.",
+      "손흥민 득점 기록 보기",
+      "245",
+      "클럽",
+      "59",
+      "국가대표",
+      "골"
+    ],
+    [
+      "seyoung",
+      "안세영의 69경기,\n패배는 단 한 번",
+      "2026년 11월 8일까지 아카이브에 수록된 올해 경기에서 안세영은 98.6%의 승률을 기록했습니다. 대회별 결과와 상대 전적을 살펴보세요.",
+      "안세영 경기 기록 보기",
+      "68",
+      "승리",
+      "1",
+      "패배",
+      "경기"
+    ],
+    [
+      "records",
+      "서울 아파트, 몇 곳이나\n다시 고점에 닿았나?",
+      "2026년 12월 15일 기준 최근 90일간 거래된 서울 아파트를 단지와 전용면적별로 묶었습니다. 4,473개 그룹 중 38.0%가 고점에 도달했습니다.",
+      "서울 아파트 기록 보기",
+      "1698",
+      "고점 도달",
+      "2775",
+      "고점 미달",
+      ""
+    ],
+    [
+      "parcel",
+      "한국의 택배 밀도,\n일본과 왜 다를까?",
+      "2025년 전후 한국과 일본의 택배 밀도 격차를 분석했습니다. 격차의 약 71%는 1인당 물동량 차이로 설명됩니다.",
+      "택배 밀도 비교하기",
+      "71",
+      "1인당 물동량",
+      "29",
+      "인구밀도",
+      "%"
+    ],
+    [
+      "politube",
+      "정치 유튜브 발언,\n언론은 얼마나 인용할까?",
+      "2026년 12월 18일까지 30일간 47개 매체의 기사 표본을 살펴봤습니다. 채널을 언급한 기사 257건 중 28건이 발언을 직접 인용했습니다.",
+      "인용 현황 살펴보기",
+      "28",
+      "직접 인용",
+      "229",
+      "그 외",
+      "건"
+    ]
+  ]
+}

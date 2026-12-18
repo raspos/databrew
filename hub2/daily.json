@@ -1,0 +1,104 @@
+{
+  "pick": 0,
+  "id": "mlb",
+  "score": 55,
+  "scores": {
+    "launch": 20,
+    "timeliness": 30,
+    "update": 0,
+    "rotation": 5,
+    "event": 0,
+    "interest": 0
+  },
+  "source_url": "https://mlb.databrew.co.kr/",
+  "date": "2026-12-18",
+  "headline": "미국으로 간 95명,\n누가 빅리그에 섰나?",
+  "deck": "1968년 이원국의 마이너리그 진출부터 2026년까지, 미국 프로야구에 도전한 한국 선수들의 발자취를 따라갔습니다.",
+  "history": [],
+  "candidates": [
+    {
+      "pick": 0,
+      "id": "mlb",
+      "score": 55,
+      "scores": {
+        "launch": 20,
+        "timeliness": 30,
+        "update": 0,
+        "rotation": 5,
+        "event": 0,
+        "interest": 0
+      },
+      "source_url": "https://mlb.databrew.co.kr/"
+    },
+    {
+      "pick": 1,
+      "id": "son7",
+      "score": 5,
+      "scores": {
+        "launch": 0,
+        "timeliness": 0,
+        "update": 0,
+        "rotation": 5,
+        "event": 0,
+        "interest": 0
+      },
+      "source_url": "https://son7.databrew.co.kr/"
+    },
+    {
+      "pick": 2,
+      "id": "seyoung",
+      "score": 5,
+      "scores": {
+        "launch": 0,
+        "timeliness": 0,
+        "update": 0,
+        "rotation": 5,
+        "event": 0,
+        "interest": 0
+      },
+      "source_url": "https://seyoung.databrew.co.kr/"
+    },
+    {
+      "pick": 3,
+      "id": "records",
+      "score": 5,
+      "scores": {
+        "launch": 0,
+        "timeliness": 0,
+        "update": 0,
+        "rotation": 5,
+        "event": 0,
+        "interest": 0
+      },
+      "source_url": "https://records.databrew.co.kr/"
+    },
+    {
+      "pick": 4,
+      "id": "parcel",
+      "score": 5,
+      "scores": {
+        "launch": 0,
+        "timeliness": 0,
+        "update": 0,
+        "rotation": 5,
+        "event": 0,
+        "interest": 0
+      },
+      "source_url": "https://parcel.databrew.co.kr/"
+    },
+    {
+      "pick": 5,
+      "id": "politube",
+      "score": 30,
+      "scores": {
+        "launch": 0,
+        "timeliness": 0,
+        "update": 25,
+        "rotation": 5,
+        "event": 0,
+        "interest": 0
+      },
+      "source_url": "https://politube.databrew.co.kr/"
+    }
+  ]
+}

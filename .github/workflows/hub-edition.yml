@@ -1,0 +1,44 @@
+name: Update databrew home
+on:
+  schedule:
+    # 06:00 KST edition, then refresh indicators through the day.
+    - cron: '0 21 * * *'
+    - cron: '12 1,5,9,13,17 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: hub-edition
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Refresh checked observations
+        run: |
+          python scripts/hub_metrics.py
+          python scripts/hub_daily.py
+          python -m unittest discover -s tests -p 'test_hub*.py'
+      - name: Publish only the generated files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- hub2/metrics.json hub2/daily.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh verified home indicators and daily lead"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

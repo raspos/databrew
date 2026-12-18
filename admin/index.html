@@ -459,6 +459,34 @@ td.act button{padding:5px 10px;font-size:13px}
   window.__cms = { md: md, renderPage: renderPage, setProjects: function (p) { projects = p; } };
   try { token = localStorage.getItem('databrew_gh_token') || ''; } catch (e) {}
   if (token) start(); else show('vLogin');
+
+  // Keep GitHub credentials and the repository path inside this closure.
+  var deskButton = document.createElement('button');
+  deskButton.id = 'btnDesk';
+  deskButton.textContent = '지면 편집';
+  deskButton.setAttribute('aria-haspopup', 'dialog');
+  $('btnStats').before(deskButton);
+  $('vList').querySelector('.hint').textContent = '허브에는 최신 기사 4개가 표시됩니다. 지면 편집에서 순서를 조정할 수 있습니다.';
+  deskButton.onclick = async function () {
+    if (!token || $('vList').hidden) return;
+    deskButton.disabled = true;
+    say('listMsg', 'info', '지면을 불러오는 중…');
+    try {
+      var desk = await import('../hub2/desk.js');
+      var file = await getFile('hub2/edition.json');
+      if (!token || $('vList').hidden) return;
+      await desk.openDesk(JSON.parse(file.text), function (draft) {
+        if (!token || $('vList').hidden || !file.sha) throw Error('로그인이 필요합니다.');
+        return gh('/contents/hub2/edition.json', {method:'PUT', body:{
+          message:'CMS: 허브 지면 편집', branch:BRANCH, sha:file.sha,
+          content:b64s(JSON.stringify(draft, null, 2) + '\n')
+        }});
+      }, function () { return !!token && !$('vList').hidden; });
+      say('listMsg', '', '');
+    } catch (error) {
+      say('listMsg', 'bad', '지면을 열지 못했습니다. 연결 상태와 저장소 접근 권한을 확인하세요.');
+    } finally { deskButton.disabled = false; }
+  };
 })();
 </script>
 </body>
