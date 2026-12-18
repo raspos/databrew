@@ -71,31 +71,30 @@ def headline(points, **fields):
 
 def bok():
     base = RAW + "bokwatch/main/site/data/"
-    url = base + "awm_series.json"
-    meta, series = fetch(base + "meta.json"), fetch(url)
-    date = meta["latest"]
-    meeting = min(d for d in meta["upcoming"] if day(d) > day(date))
+    url = base + "awm.json"
+    meta, live_doc, series = fetch(base + "meta.json"), fetch(url), fetch(base + "awm_series.json")
+    basis = meta["probability_basis"]["representative"]
+    require("KOFR OIS 50%" in basis and "통안증권 91일 50%" in basis, "not representative M5")
+    live = live_doc["live"]
+    date, meeting = live["obs_date"], live["meeting"]
+    require(date == meta["latest"] and meeting == min(d for d in meta["upcoming"] if day(d) > day(date)))
+    model = live["models"]["M5 OIS+통안채 50:50"]
+    require(model["ok"] and model["w_ois"] == .5)
+    p = model["p"]
+    require(abs(sum(prob(p[k]) for k in ("hold", "cut", "hike")) - 100) < .025)
     require(series["representative"] == "m5" and series["w_ois"] == .5)
-    rows = series["meetings"][meeting]
     points = {}
-    for d in sorted(rows)[-13:]:
-        row = rows[d]
-        if row["kind"] != "stored":
+    for d, row in sorted(series["meetings"][meeting].items())[-13:]:
+        if row["kind"] != "stored" or day(d) > day(date):
             continue
-        require(row["ois_source"] in ("ois_1m", "ois_3m"))
-        # Stored M5 forecasts are authoritative. Historical component data
-        # may be revised after the forecast was published.
-        if d == date:
-            for k in ("hold", "cut", "hike"):
-                prob(row["ois"][k])
-                prob(row["msb91"][k])
         require(abs(sum(prob(row["m5"][k]) for k in ("hold", "cut", "hike")) - 100) < .025)
         points[d] = prob(row["m5"]["hold"])
-    require(date in points, "M5 has no contemporaneous data for this date")
+    require(points.get(date) == prob(p["hold"]), "live and stored M5 differ")
     return headline(points, as_of=date, source_url=url, updated_at=meta["built"],
                     model="M5", meeting=meeting, label=f"{day(meeting).month}.{day(meeting).day} 금통위 동결 확률",
-                    value=f"{points[date]:.2f}", unit="%", meta=f"종합 예측 M5 · {md(date)} 기준",
-                    note=f"{meeting.replace('-', '.')} 금통위 · 종합 예측 M5")
+                    value=f"{prob(p['hold']):.2f}", unit="%", meta=f"종합 예측 M5 · {md(date)} 기준",
+                    note=f"{meeting.replace('-', '.')} 금통위 · 종합 예측 M5",
+                    comparison_change=round(points[date]-points[sorted(points)[-2]],2) if len(points)>1 else 0)
 
 
 def lee():
@@ -115,14 +114,17 @@ def lee():
               and 0 <= (day(date) - day(r["date"])).days < 8}
     require(points.get(date) == current and points.get(previous, before) == before)
     return headline(points, as_of=date, source_url=url, updated_at=release["updated_at"],
-                    model=model, label="이번 시즌 NBA 투웨이 계약 확률",
+                    model=model, label="시즌 투웨이 계약 확률",
                     value=f"{current:.2f}", unit="%", comparison_change=round(current - before, 2),
-                    meta=f"{change} · {md(date)} 기준", note=f"시즌 내 계약 · {change}")
+                    meta=f"{change} · {md(date)} 기준", note=f"모형 추정 · {change}",
+                    next_games=[{k:g[k] for k in ("date","home_name","away_name") if k in g}
+                                for g in release.get("next_games",[])[:3] if g.get("date")])
 
 
 def fx():
     url = RAW + "fx-odds/main/data/live_forecasts.csv"
-    rows = sorted((r for r in fetch(url) if r["horizon"] == "30"), key=lambda r: r["origin"])[-7:]
+    rows = sorted((r for r in fetch(url) if r["horizon"] == "30" and r.get("model") == "P"), key=lambda r: r["origin"])[-7:]
+    require(rows, "no 30-day model P records")
     high, low = {}, {}
     for row in rows:
         d = row["origin"]
@@ -134,8 +136,8 @@ def fx():
     date, target = latest["origin"], latest["target_date"]
     return headline(high, as_of=date, source_url=url, updated_at=latest["recorded_at"],
                     model="P", target_date=target, label="30일 후 원·달러 80% 예측구간",
-                    lower=list(low.values()), value=f"{low[date]:,.0f}–{high[date]:,.0f}", unit="원",
-                    meta=f"파킨슨 모형 · {md(date)} 기준", note=f"{target.replace('-', '.')} 전망 · 파킨슨 모형")
+                    lower=list(low.values()), value=f"{low[date]:,.2f}–{high[date]:,.2f}", unit="원",
+                    meta=f"{md(target)} 예측일 · 모델 P · {md(date)} 기준", note=f"{target.replace('-', '.')} 전망 · 모델 P")
 
 
 def gaemi():

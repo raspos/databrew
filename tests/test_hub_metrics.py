@@ -14,14 +14,15 @@ spec.loader.exec_module(metrics)
 class HubMetricsTests(unittest.TestCase):
     def test_bok_uses_stored_blend_not_ois(self):
         date, meeting = "2026-12-17", "2027-01-14"
-        meta = dict(upcoming=[meeting], latest=date, built=date)
+        meta = dict(upcoming=[meeting], latest=date, built=date, probability_basis={"representative":"합성 KOFR OIS 50% + 통안증권 91일 50%"})
         row = dict(kind="stored", ois_source="ois_3m", m5=dict(hold=.8, hike=.2, cut=0),
                    msb91=dict(hold=.6, hike=.4, cut=0), ois=dict(hold=1, hike=0, cut=0))
         data = dict(w_ois=.5, representative="m5", meetings={meeting: {date: row}})
-        with patch.object(metrics, "fetch", side_effect=[meta, data]):
+        live = dict(live=dict(obs_date=date, meeting=meeting, models={"M5 OIS+통안채 50:50":dict(ok=True,w_ois=.5,p=row["m5"])}))
+        with patch.object(metrics, "fetch", side_effect=[meta, live, data]):
             self.assertEqual(metrics.bok()["value"], "80.00")
         row["kind"] = "retro"
-        with patch.object(metrics, "fetch", side_effect=[meta, data]), self.assertRaises(ValueError):
+        with patch.object(metrics, "fetch", side_effect=[meta, live, data]), self.assertRaises(ValueError):
             metrics.bok()
 
     def test_lee_contract_delta_is_percentage_points(self):
@@ -39,7 +40,7 @@ class HubMetricsTests(unittest.TestCase):
         row = dict(origin="2026-12-18", target_date="2027-01-17", horizon="30", model="P",
                    median=1349.9, pi80_lo=1306.61, pi80_hi=1394.62, recorded_at="2026-12-18")
         with patch.object(metrics, "fetch", return_value=[{"horizon": "7"}, row]):
-            self.assertEqual(metrics.fx()["value"], "1,307–1,395")
+            self.assertEqual(metrics.fx()["value"], "1,306.61–1,394.62")
         for change in [dict(pi80_lo=None), dict(pi80_hi=1250), dict(model="C")]:
             with patch.object(metrics, "fetch", return_value=[row | change]), self.assertRaises(ValueError):
                 metrics.fx()

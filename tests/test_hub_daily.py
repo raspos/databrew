@@ -20,9 +20,11 @@ class HubDailyTests(unittest.TestCase):
         next_day = day + dt.timedelta(days=1)
         result = daily.make(next_day)
         self.assertEqual(result, daily.make(next_day))
-        self.assertEqual(result['history'][-1]['id'], current['id'])
-        if len(result['candidates']) > 1:
-            self.assertNotEqual(current['id'], result['id'])
+        # Retain the last normal edition if fresh evidence is insufficient.
+        if result['date'] != current['date']:
+            self.assertEqual(result['history'][-1]['id'], current['id'])
+            self.assertGreaterEqual(len(result['candidates']), 3)
+            self.assertGreaterEqual(result['score'], 15)
         self.assertEqual(sum(result['scores'].values()), result['score'])
 
     def test_no_boost_for_future_or_stale_observations(self):

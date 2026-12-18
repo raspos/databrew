@@ -129,7 +129,7 @@
     const id = /^\/(?:databrew\/)?articles\/([\w-]+)\/?$/.exec(card.pathname)?.[1];
     if (!counter || !id || (card.origin !== base.origin && card.hostname !== 'databrew.co.kr')) return;
     const key = id.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
-    once(api + 'get/databrew_pv_articles_' + key, 'no-store').then(data => reveal(counter, data?.value));
+    once(api + 'get/databrew_pv_articles_' + key, 'no-store').then(data => { if (validCount(data?.value) && data.value >= 100) reveal(counter, data.value); });
   }
 
   function articles(feed) {
@@ -181,7 +181,25 @@
     cards.filter(c => !c.hidden).forEach(storyViews);
   }
 
-  function fillVideos(root, feed, order) {
+  // Ordered editorial choices, then a distinct series, then the most recent remaining video.
+  function pickVideos(entries, order, explicit) {
+    const orderedItems = ordered(entries, order, Math.max(4, entries.length));
+    const preferred = list(explicit).map(id => entries.find(v => v.contentId === id)).filter(Boolean);
+    const pool = Array.from(new Map([...preferred, ...orderedItems].map(v => [v.contentId, v])).values());
+    if (!pool.length) return [];
+    const first = pool[0], other = pool.find(v => v.seriesId !== first.seriesId);
+    return [first, ...(other ? [other] : []), ...pool.filter(v => v !== first && v !== other)].slice(0,3);
+  }
+  function coverHook(v) {
+    // Use only words or numbers from the verified feed. The title is shown separately.
+    if (clean(v.hubCoverText)) return clean(v.hubCoverText).slice(0,36);
+    const n = clean(v.title).match(/[\d,.]+\s*(?:억\s*달러|조\s*원|억\s*원|만\s*명|대|㎞|%|위)/);
+    if(n) return n[0];
+    if(v.seriesId==='ranked' && clean(v.subtitle)) return clean(v.subtitle).slice(0,28);
+    const hooks={'atlas-006-nor':'석유 수익','atlas-005-nld':'농산물 수출','atlas-003-isl':'알루미늄'};
+    return hooks[v.contentId] || clean(v.country) || clean(v.subtitle).slice(0,24) || clean(v.seriesName);
+  }
+  function fillVideos(root, feed, order, explicit) {
     const cards = all(root, '.tiles .video');
     const folder = new URL('videos/', base);
     const entries = list(feed?.items).filter(v => v?.status === 'published' &&
@@ -189,25 +207,26 @@
       clean(v.seriesName) && clean(v.title) && Number.isInteger(v.duration) && v.duration > 0 &&
       safeURL(v.videoUrl, folder) && imageURL(v.thumbnailUrl, folder))
       .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
-    const items = ordered(entries, order, cards.length);
+    const items = pickVideos(entries, order, explicit);
     if (!items.length) return;
-    const art = new Map(cards.map(c => [c.hash.slice(1), c.querySelector('.poster img').src]));
     const pad = n => String(n).padStart(2, '0');
     cards.forEach((card, i) => {
       const v = items[i];
       card.hidden = !v;
       if (!v) return;
-      // The reader deep-link resolves this contentId and includes the accessible transcript.
       card.href = 'https://videos.databrew.co.kr/#' + encodeURIComponent(v.contentId);
       card.setAttribute('aria-label', v.title);
       card.querySelector('h3').textContent = v.title;
       card.querySelector('.cliptext strong').textContent = v.seriesName;
       card.querySelector('.duration').textContent = pad(Math.floor(v.duration / 60)) + ':' + pad(v.duration % 60);
-      const poster = card.querySelector('.poster img');
-      poster.alt = v.seriesName;
-      poster.loading = 'lazy';
-      if (!art.has(v.contentId)) poster.style.objectPosition = v.seriesId === 'ranked' ? '50% 56%' : '50% 53%';
-      poster.src = art.get(v.contentId) || imageURL(v.thumbnailUrl, folder);
+      const poster = card.querySelector('.poster'), image = poster.querySelector('img');
+      poster.dataset.series = clean(v.seriesId);
+      poster.querySelector('.poster-copy span').textContent = v.seriesId === 'atlas' ? '사회과부도' : v.seriesName;
+      poster.querySelector('.poster-copy b').textContent = coverHook(v);
+      image.alt = ''; image.loading = 'lazy'; image.hidden = false;
+      image.onerror = () => { image.hidden = true; };
+      image.style.objectPosition = '';
+      image.src = imageURL(v.thumbnailUrl, folder);
     });
   }
 
@@ -354,7 +373,7 @@
     sharing(root);
     const stories = once('articles.json');
     stories.then(feed => fillStories(root, feed, edition.stories));
-    once('videos/feed.json').then(feed => fillVideos(root, feed, edition.videos));
+    once('videos/feed.json').then(feed => fillVideos(root, feed, edition.videos, edition.video_ids));
     Promise.all([once('now/activity.json'), stories, once('now/threads.json')])
       .then(results => ticker(root, newsItems(...results)));
   };

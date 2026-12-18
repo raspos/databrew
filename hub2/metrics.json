@@ -23,6 +23,7 @@
   },
   "bok": {
     "as_of": "2026-12-17",
+    "comparison_change": -4.29,
     "data": [
       64.53,
       59.55,
@@ -58,7 +59,7 @@
       "2026-12-16",
       "2026-12-17"
     ],
-    "source_url": "https://raw.githubusercontent.com/raspos/bokwatch/main/site/data/awm_series.json",
+    "source_url": "https://raw.githubusercontent.com/raspos/bokwatch/main/site/data/awm.json",
     "status": "ok",
     "unit": "%",
     "updated_at": "2026-12-18T13:32+09:00",
@@ -138,9 +139,9 @@
       1308.83,
       1306.61
     ],
-    "meta": "파킨슨 모형 · 12.18 기준",
+    "meta": "01.17 예측일 · 모델 P · 12.18 기준",
     "model": "P",
-    "note": "2027.01.17 전망 · 파킨슨 모형",
+    "note": "2027.01.17 전망 · 모델 P",
     "observation_dates": [
       "2026-12-10",
       "2026-12-11",
@@ -155,7 +156,7 @@
     "target_date": "2027-01-17",
     "unit": "원",
     "updated_at": "2026-12-18T10:51:54+09:00",
-    "value": "1,307–1,395"
+    "value": "1,306.61–1,394.62"
   },
   "gaemi": {
     "as_of": "2026-12-15",
@@ -234,10 +235,27 @@
       "12.11",
       "12.18"
     ],
-    "label": "이번 시즌 NBA 투웨이 계약 확률",
+    "label": "시즌 투웨이 계약 확률",
     "meta": "전일 대비 −0.58%p · 12.18 기준",
     "model": "M2",
-    "note": "시즌 내 계약 · 전일 대비 −0.58%p",
+    "next_games": [
+      {
+        "away_name": "Rip City Remix",
+        "date": "2026-12-20T01:00:00Z",
+        "home_name": "Capital City Go-Go"
+      },
+      {
+        "away_name": "Long Island Nets",
+        "date": "2026-12-21T22:00:00Z",
+        "home_name": "Rip City Remix"
+      },
+      {
+        "away_name": "Sioux Falls Skyforce",
+        "date": "2026-12-29T23:00:00Z",
+        "home_name": "Rip City Remix"
+      }
+    ],
+    "note": "모형 추정 · 전일 대비 −0.58%p",
     "observation_dates": [
       "2026-12-11",
       "2026-12-12",
@@ -251,7 +269,7 @@
     "source_url": "https://raw.githubusercontent.com/raspos/lee_watch/main/web/public/data/latest.json",
     "status": "ok",
     "unit": "%",
-    "updated_at": "2026-12-18T16:57:41.949131+00:00",
+    "updated_at": "2026-12-18T22:25:14.494432+00:00",
     "value": "24.38"
   },
   "leegpt": {
