@@ -1,5 +1,27 @@
 [
   {
+    "id": "20261218-tightening-two-endings",
+    "title": "긴축의 끝은 두 번 온다",
+    "url": "articles/20261218-tightening-two-endings/",
+    "outlet": "프로딴짓러",
+    "date": "2026-12-18",
+    "image": "articles/20261218-tightening-two-endings/cover.jpg",
+    "summary": "금리 인상이 멈춰도 가계 이자는 오를 수 있다. 고정·변동금리 역전과 대출금리 재산정의 시차를 통해 긴축의 시간표를 살펴봅니다.",
+    "tag": "경제 해설",
+    "tagAuto": false,
+    "representative": {
+      "path": "articles/20261218-tightening-two-endings/cover.jpg",
+      "width": 1600,
+      "height": 900,
+      "credit": "databrew",
+      "rights": "original",
+      "source": "은행연합회 코픽스 및 본문 대출 예시",
+      "alt": "4억원 대출, 6개월 코픽스 연동과 잔액 및 기타 조건 동일 가정: 2026년 6월 4.30%에서 12월 5.14%, 월 이자 28만원 증가"
+    },
+    "sourceNote": "2026년 12월 18일 취재 원고와 이전 ECOS 분석을 바탕으로 작성했습니다. 주담대 비중과 과거 역전은 예금은행 신규취급액 기준이며, 12월 16일 금리 범위는 5대 은행 제시 금리로 집계 기준이 다릅니다. 이자 예시는 잔액 및 기타 조건이 동일하다고 가정한 계산이며, 역전은 긴축 종료의 확정 신호가 아닙니다.",
+    "aiNote": "AI와 함께 번호형 분석 에세이 구조를 다듬고 대표 이미지를 제작했습니다. 통계는 필자의 제공 원고 및 이전 분석 기록을 사용했습니다."
+  },
+  {
     "id": "20261218-big-league-archive",
     "url": "articles/20261218-big-league-archive/",
     "title": "제게는 박찬호가 두 명 있습니다",
@@ -16,13 +38,13 @@
       "outlet": "databrew"
     },
     "representative": {
-      "path": "https://mlb.databrew.co.kr/assets/share-park61-v1.jpg",
-      "width": 1200,
-      "height": 630,
+      "path": "articles/20261218-big-league-archive/cover.jpg",
+      "width": 1456,
+      "height": 819,
       "credit": "databrew",
       "rights": "original",
-      "source": "빅리그 아카이브",
-      "alt": "다저스 모자를 쓴 박찬호의 헌정 삽화"
+      "source": "빅리그 아카이브 프로젝트 공개 화면(기존 shots 이미지, 여백만 추가)",
+      "alt": "빅리그 아카이브 프로젝트 화면"
     },
     "sourceNote": "필자의 기억과 2014년 일간스포츠 기사, 빅리그 아카이브를 바탕으로 썼습니다. 공항 대화는 전해지는 일화이며 1000억원은 대략적인 규모입니다.",
     "aiNote": "AI로 원고 정리와 웹페이지 제작을 도왔습니다."
