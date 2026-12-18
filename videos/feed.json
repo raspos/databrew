@@ -1,6 +1,33 @@
 {
   "items": [
     {
+      "seriesId": "ranked",
+      "seriesName": "국뽕의 과학",
+      "contentId": "ranked-003",
+      "episode": "003",
+      "title": "한국 경제는 어느 나라와 크기가 비슷할까?",
+      "subtitle": "명목 GDP",
+      "countryCode": "KOR",
+      "country": "대한민국",
+      "publishedAt": "2026-12-18",
+      "duration": 65,
+      "videoUrl": "media/ranked_003_gdp.mp4",
+      "thumbnailUrl": "media/ranked_003_gdp.jpg",
+      "captionsUrl": "media/ranked_003_gdp.vtt",
+      "allowDownload": true,
+      "relatedUrl": "https://ranked.databrew.co.kr/",
+      "relatedLabel": "국뽕의 과학 바로가기",
+      "relatedProjectId": "korea-ranked",
+      "status": "published",
+      "en": {
+        "seriesName": "Korea, Ranked. (Korean)",
+        "title": "Which economies are closest in size to South Korea’s?",
+        "subtitle": "Nominal GDP",
+        "country": "South Korea",
+        "relatedLabel": "Explore Korea, Ranked."
+      }
+    },
+    {
       "seriesId": "atlas",
       "seriesName": "어른들의 사회과부도",
       "contentId": "atlas-006-nor",
@@ -188,34 +215,7 @@
       "allowDownload": true,
       "status": "published",
       "publishedAt": "2026-12-14"
-    },
-    {
-      "seriesId": "atlas",
-      "seriesName": "어른들의 사회과부도",
-      "contentId": "atlas-001-che",
-      "episode": "001",
-      "title": "시계의 나라, 정말 시계로 먹고살까?",
-      "subtitle": "이 나라는 뭘로 돈 벌까?",
-      "countryCode": "CHE",
-      "country": "스위스",
-      "publishedAt": "2026-12-13",
-      "relatedUrl": "https://atlas.databrew.co.kr/",
-      "relatedLabel": "사회과부도 바로가기",
-      "relatedProjectId": "sahoegwabudo",
-      "status": "published",
-      "en": {
-        "seriesName": "The World Atlas for Adults (Korean)",
-        "title": "Does the land of watches really live off watches?",
-        "subtitle": "How does this country make money?",
-        "country": "Switzerland",
-        "relatedLabel": "Explore the atlas"
-      },
-      "duration": 69,
-      "videoUrl": "media/atlas_001_switzerland.mp4",
-      "thumbnailUrl": "media/atlas_001_switzerland.webp",
-      "captionsUrl": "media/atlas_001_switzerland.vtt",
-      "allowDownload": true
     }
   ],
-  "older": null
+  "older": "feed-2.json"
 }
