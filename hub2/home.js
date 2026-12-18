@@ -91,7 +91,7 @@ function apply(root,library){
  el('.edition-date').dateTime=edition.date||'';
  const art=el('.hero-art');
  art.src=id==='mlb'?'hub2/park.webp':('thumbs/magazine/'+project.img+'.webp');
- art.alt=project.title;art.style.objectFit='cover';art.style.background='#062433';
+ art.alt=project.title;art.style.objectFit=id==='mlb'?'cover':'contain';art.style.background='#062433';
  el('.hero-link').href=el('.cta').href=project.url;
  el('.cta').firstChild.textContent=dynamic?'프로젝트 열기':f[3];
  const box=el('.lead-metric'), split=el('.split');

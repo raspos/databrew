@@ -803,3 +803,18 @@ h1{font-size:clamp(36px,3.65vw,47px)}
  .mobile .two .stories,.mobile .two .numbers{width:100%;min-width:0}
 }
 @media(max-width:374px){.mobile .brand-descriptor{font-size:8px}.mobile .navtop .tools{gap:5px}.mobile .navtop .tools .project-index{font-size:10px}.mobile .navtop .tools button{min-width:24px}.mobile .two .textlink svg{display:none}}
+
+/* Keep editorial artwork intact and consent choices in a compact bottom bar. */
+.mobile .feature .hero-art{aspect-ratio:16/9;max-height:210px}
+body #databrew-analytics-preferences{left:0;right:0;bottom:0;max-width:none;margin:0;padding:9px clamp(14px,3vw,44px);border-radius:0;display:flex;align-items:center;gap:12px;justify-content:center}
+body #databrew-analytics-preferences p{margin:0;max-width:650px;font-size:12px;line-height:1.4}
+body #databrew-analytics-preferences>a{flex-shrink:0;font-size:11px}
+body #databrew-analytics-preferences .db-analytics-actions{margin:0;flex-wrap:nowrap;gap:5px;flex-shrink:0}
+body #databrew-analytics-preferences .db-analytics-actions button{min-height:40px;padding:5px 8px;white-space:nowrap;font-size:11.5px}
+@media(max-width:760px){
+ body #databrew-analytics-preferences{display:grid;grid-template-columns:1fr auto;gap:5px 7px;padding:7px 10px max(7px,env(safe-area-inset-bottom));}
+ body #databrew-analytics-preferences p{font-size:10.5px;line-height:1.45}
+ body #databrew-analytics-preferences>a{font-size:10px;max-width:72px;white-space:normal;text-align:right}
+ body #databrew-analytics-preferences .db-analytics-actions{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ body #databrew-analytics-preferences .db-analytics-actions button{min-height:44px;font-size:10.5px;padding:4px 2px;white-space:normal}
+}
