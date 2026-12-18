@@ -148,7 +148,7 @@ class NowBuildTests(unittest.TestCase):
         for item in payload["stories"]:
             self.assertTrue(4 <= len(item["summary_lines"]) <= 5)
         self.assertEqual({w["service"] for w in payload["watch"]} - {"lee"},
-                         {"bok", "fx", "debt", "apt", "records"})
+                         {"bok", "fx", "debt", "records"})
         for post in payload["watch"]:
             self.assertGreaterEqual(post["sentence_count"], 5)
             self.assertGreaterEqual(len(post["text"].split(". ")), 5)
@@ -161,7 +161,7 @@ class NowBuildTests(unittest.TestCase):
     def test_now_frontend_shows_all_watch_services_and_source_checks(self):
         page = (ROOT / "now" / "index.html").read_text(encoding="utf-8")
         self.assertIn('id="watch-quick"', page)
-        self.assertIn('WATCH 06', page)
+        self.assertIn('WATCH 05', page)
         self.assertIn("load('source-status.json')", page)
         self.assertIn('id="watch-service-list"', page)
         self.assertIn("원본 조회 오류 · 기존 기록 유지", page)
@@ -169,7 +169,7 @@ class NowBuildTests(unittest.TestCase):
 
     def test_watch_catalog_includes_debt_pay_without_inventing_prices(self):
         names = [x[0] for x in mod.WATCH_CATALOG]
-        self.assertEqual(names, ["bok", "fx", "debt", "pay", "apt", "records", "lee"])
+        self.assertEqual(names, ["bok", "fx", "debt", "pay", "records", "lee"])
         result = mod.source_report(
             "2026-11-24T10:00:00+09:00",
             {"fx": {"service": "fx", "day": "2026-11-23", "source_at": "2026-11-23"}},
@@ -179,7 +179,7 @@ class NowBuildTests(unittest.TestCase):
             }},
         )
         services = {p["id"]: p for p in result["services"]}
-        self.assertEqual(len(services), 7)
+        self.assertEqual(len(services), 6)
         self.assertEqual(services["bok"]["state"], "error")
         self.assertEqual(services["bok"]["observed_day"], "2026-11-20")
         self.assertEqual(services["bok"]["lag_days"], 4)

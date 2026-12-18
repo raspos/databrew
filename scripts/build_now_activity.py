@@ -556,7 +556,6 @@ SOURCES = [
     ("bok", bok_update),
     ("fx", fx_update),
     ("debt", debt_update),
-    ("apt", apt_update),
     ("records", records_update),
     ("lee", lee_update),
 ]
@@ -569,7 +568,6 @@ WATCH_CATALOG = [
     ("fx", "FX워치", BASE["fx"], "daily"),
     ("debt", "DEBT워치", "https://debt.databrew.co.kr/", "daily"),
     ("pay", "PAY워치", "https://pay.databrew.co.kr/", "project"),
-    ("apt", "APT워치", BASE["apt"], "daily"),
     ("records", "서울 아파트 신고가", BASE["records"], "daily"),
     ("lee", "이현중 WATCH", BASE["lee"], "daily"),
 ]

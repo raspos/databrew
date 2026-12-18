@@ -47,17 +47,6 @@
       "last_success_at": null
     },
     {
-      "id": "apt",
-      "name": "APT워치",
-      "url": "https://apt.databrew.co.kr/",
-      "mode": "daily",
-      "state": "ok",
-      "observed_day": "2026-12-07",
-      "source_at": "2026-12-07",
-      "lag_days": 11,
-      "last_success_at": "2026-12-18T17:41:11+09:00"
-    },
-    {
       "id": "records",
       "name": "서울 아파트 신고가",
       "url": "https://records.databrew.co.kr/",
