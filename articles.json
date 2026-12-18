@@ -1,5 +1,33 @@
 [
   {
+    "id": "20261218-big-league-archive",
+    "url": "articles/20261218-big-league-archive/",
+    "title": "제게는 박찬호가 두 명 있습니다",
+    "date": "2026-12-18",
+    "image": "https://mlb.databrew.co.kr/assets/share-park61-v1.jpg",
+    "summary": "박찬호 선생님께 박찬호 경기를 틀어달라고 조르던 중학생이 야구기자를 거쳐 경제기자가 됐습니다. 두 해 묵은 숙제, 빅리그 아카이브를 소개합니다.",
+    "project": "big-league-archive",
+    "tag": "빅리그 아카이브",
+    "tagAuto": true,
+    "outlet": "프로딴짓러",
+    "en": {
+      "title": "The Two Chan Ho Parks in My Life",
+      "summary": "From a middle school classroom to covering a Yankees signing and a long-overdue baseball archive.",
+      "outlet": "databrew"
+    },
+    "representative": {
+      "path": "https://mlb.databrew.co.kr/assets/share-park61-v1.jpg",
+      "width": 1200,
+      "height": 630,
+      "credit": "databrew",
+      "rights": "original",
+      "source": "빅리그 아카이브",
+      "alt": "다저스 모자를 쓴 박찬호의 헌정 삽화"
+    },
+    "sourceNote": "필자의 기억과 2014년 일간스포츠 기사, 빅리그 아카이브를 바탕으로 썼습니다. 공항 대화는 전해지는 일화이며 1000억원은 대략적인 규모입니다.",
+    "aiNote": "AI로 원고 정리와 웹페이지 제작을 도왔습니다."
+  },
+  {
     "id": "20261216-korea-robot-density",
     "title": "한국 공장에는 로봇이 얼마나 많을까?",
     "url": "articles/20261216-korea-robot-density/",
