@@ -31,6 +31,7 @@
 .bd-m{display:none;margin:2px 0 0;font-size:12px;color:var(--muted)}
 .bd-chip{font:inherit;font-size:12px;font-weight:600;color:var(--accent);background:none;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:999px;padding:2px 10px;cursor:pointer;white-space:nowrap}
 .bd-chip:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.bd-chip.bd-label{display:inline-block;cursor:default;margin-inline-start:8px;vertical-align:baseline}.bd-chip.bd-label:hover{background:none}
 .bd-n{width:56px;font-variant-numeric:tabular-nums}.bd-svc{width:140px}.bd-d{width:104px;white-space:nowrap;font-variant-numeric:tabular-nums}.bd-v{width:64px;font-variant-numeric:tabular-nums}
 .bd-empty{padding:36px 8px!important;color:var(--muted)}
 .bd-pager{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin:22px 0 0}
@@ -65,7 +66,7 @@
     <caption>STORIES</caption>
     <thead><tr><th class="bd-n" scope="col">번호</th><th class="bd-t" scope="col">제목</th><th class="bd-svc" scope="col">관련 서비스</th><th class="bd-d" scope="col">작성일</th><th class="bd-v" scope="col">조회수</th></tr></thead>
     <tbody id="bdBody">
-<tr><td class="bd-n">20</td><td class="bd-t"><a href="../articles/20261218-tightening-two-endings/">긴축의 끝은 두 번 온다</a><p class="bd-m">2026-12-18</p></td><td class="bd-svc"></td><td class="bd-d">2026-12-18</td><td class="bd-v"></td></tr>
+<tr><td class="bd-n">20</td><td class="bd-t"><a href="../articles/20261218-tightening-two-endings/">긴축의 끝은 두 번 온다</a><span class="bd-chip bd-label">경제 해설</span><p class="bd-m">2026-12-18</p></td><td class="bd-svc"></td><td class="bd-d">2026-12-18</td><td class="bd-v"></td></tr>
 <tr><td class="bd-n">19</td><td class="bd-t"><a href="../articles/20261218-big-league-archive/">제게는 박찬호가 두 명 있습니다</a><p class="bd-m">2026-12-18</p></td><td class="bd-svc">big-league-archive</td><td class="bd-d">2026-12-18</td><td class="bd-v"></td></tr>
 <tr><td class="bd-n">18</td><td class="bd-t"><a href="../articles/20261216-korea-robot-density/">한국 공장에는 로봇이 얼마나 많을까?</a><p class="bd-m">2026-12-16</p></td><td class="bd-svc">korea-ranked</td><td class="bd-d">2026-12-16</td><td class="bd-v"></td></tr>
 <tr><td class="bd-n">17</td><td class="bd-t"><a href="../articles/20261211-road-to-50k/">국민소득 4만5000달러…다음 성장 공식은?</a><p class="bd-m">2026-12-11</p></td><td class="bd-svc">road-to-50k</td><td class="bd-d">2026-12-11</td><td class="bd-v"></td></tr>
@@ -119,8 +120,9 @@
       var tr = document.createElement('tr'), n = document.createElement('td'), t = document.createElement('td'), sv = document.createElement('td'), d = document.createElement('td'), v = document.createElement('td');
       var ext = /^https?:/i.test(a.url), link = document.createElement('a'), tg = a.tagAuto ? '' : pick(a, 'tag');
       n.className = 'bd-n'; n.textContent = a._n; t.className = 'bd-t';
-      if (tg) { var s = document.createElement('span'); s.className = 'bd-tag'; s.textContent = '[' + tg + '] '; t.appendChild(s); }
+      if (tg && a.project) { var s = document.createElement('span'); s.className = 'bd-tag'; s.textContent = '[' + tg + '] '; t.appendChild(s); }
       link.href = ext ? a.url : ROOT + a.url; link.textContent = pick(a, 'title') + (ext ? ' ↗' : ''); if (ext) { link.target = '_blank'; link.rel = 'noopener'; } t.appendChild(link);
+      if (tg && !a.project) { var label = document.createElement('span'); label.className = 'bd-chip bd-label'; label.textContent = tg; t.appendChild(label); }
       var nm = names[a.project] || '', m = document.createElement('p'); m.className = 'bd-m'; m.textContent = [nm, fdate(a.date)].filter(Boolean).join(' · '); t.appendChild(m);
       sv.className = 'bd-svc'; if (nm) { var b = document.createElement('button'); b.type = 'button'; b.className = 'bd-chip'; b.textContent = nm; b.title = EN ? 'Show only this service' : '이 서비스의 기사만 보기'; b.onclick = function () { svc = a.project; page = 1; writeHash(); render(); }; sv.appendChild(b); }
       d.className = 'bd-d'; d.textContent = fdate(a.date); v.className = 'bd-v'; v.setAttribute('data-id', ext ? '' : a.id);
