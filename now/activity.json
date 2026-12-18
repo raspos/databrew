@@ -54,19 +54,6 @@
       "is_new": false
     },
     {
-      "id": "apt-watch",
-      "name": "APT워치",
-      "description": "집주인의 호가는 실거래가보다 얼마나 높을까?",
-      "series": "watch",
-      "project_url": "https://databrew.co.kr/projects/apt-watch/",
-      "url": "https://apt.databrew.co.kr/",
-      "thumbnail": "../thumbs/magazine/apt-watch.webp",
-      "paused": false,
-      "story": "서울 아파트 집주인이 부르는 값은 실제 거래가격보다 얼마나 높을까. APT워치는 표본 단지의 호가와 최근 실거래가를 비교해 네고 압력지수를 만듭니다. 매물 수와 같은 매물의 호가 조정도 매일 추적합니다.",
-      "first_seen": null,
-      "is_new": false
-    },
-    {
       "id": "gaemi-signal",
       "name": "개미 지수",
       "description": "개미가 사면 정말 하락 신호일까?",
@@ -182,6 +169,19 @@
       "story": "기준금리를 결정하는 자리에 앉으면 무엇을 선택할까. ‘한은 총재’는 2027년 여덟 차례 금통위에서 물가·성장·환율·부채 사이의 균형을 잡는 게임입니다. 위원 표결과 기자회견, 이후 경제의 반응까지 이어집니다.",
       "first_seen": null,
       "is_new": false
+    },
+    {
+      "id": "big-league-archive",
+      "name": "빅리그 아카이브",
+      "description": "한국 야구에서 미국 무대로, 95명의 발자취.",
+      "series": "sports",
+      "project_url": "https://databrew.co.kr/projects/big-league-archive/",
+      "url": "https://mlb.databrew.co.kr/",
+      "thumbnail": "../thumbs/magazine/big-league-archive.webp",
+      "paused": false,
+      "story": "",
+      "first_seen": "2026-12-18T14:34:36+09:00",
+      "is_new": true
     },
     {
       "id": "lee-watch",
@@ -368,7 +368,7 @@
     {
       "id": "self-employed",
       "name": "대한민국 자영업자로 살아남기",
-      "description": "한국 자영업자의 창업과 경영을 체험하는 36개월 시뮬레이션.",
+      "description": "한국 자영업자의 창업과 경영을 체험하는 35개월 시뮬레이션.",
       "series": "archive",
       "project_url": "https://databrew.co.kr/projects/self-employed/",
       "url": "https://survival.databrew.co.kr/",
@@ -472,6 +472,18 @@
   ],
   "watch": [
     {
+      "id": "watch:fx:2026-12-18",
+      "service": "fx",
+      "day": "2026-12-18",
+      "source_at": "2026-12-18",
+      "title": "FX워치 | 달러당 원화값 1,349.90원 · 30일 예상범위 1,307~1,395원",
+      "text": "2026-12-18 기준 달러당 원화값 1,349.90원, 한국은행 ECOS 매매기준율. 직전 관측 대비 -0.90원, 원화 강세. 7일 뒤 80% 예상 구간 1,328.5~1,371.7원. 30일 뒤 80% 예상 구간 1,306.6~1,394.6원. 30일 예상 범위 폭 88.0원, 7일 범위 43.2원보다 2.0배 넓은 모습. 예상 구간의 하단과 상단은 변동성 모형이 계산한 범위이며 실제 방향을 예언하는 수치가 아닌 특성.",
+      "sentence_count": 6,
+      "source": "FX워치 · 한국은행 ECOS 매매기준율",
+      "url": "https://fx.databrew.co.kr/",
+      "note": "매매기준율을 사용하며 서울외환시장 15:30 종가와 다를 수 있음. 구간은 예측치."
+    },
+    {
       "id": "watch:lee:2026-12-17",
       "service": "lee",
       "day": "2026-12-17",
@@ -494,6 +506,28 @@
       "source": "FX워치 · 한국은행 ECOS 매매기준율",
       "url": "https://fx.databrew.co.kr/",
       "note": "매매기준율을 사용하며 서울외환시장 15:30 종가와 다를 수 있음. 구간은 예측치."
+    },
+    {
+      "id": "watch:bok:2026-12-17",
+      "service": "bok",
+      "day": "2026-12-17",
+      "source_at": "2026-12-18T13:32+09:00",
+      "title": "BOK워치 | 1월 14일 인상확률 19.09% · KOFR OIS·통안채 91일 50:50",
+      "text": "2026-12-17 시장금리 기준 다음 금통위 인상확률 19.09%. 종합 예측의 동결확률 80.08%, 인하확률 0.82%. 합성 3개월 KOFR OIS 모형의 단독 인상확률 0.00%. 통안증권 91일물 모형의 단독 인상확률 38.19%. 두 구성 모형의 확률을 50:50으로 평균한 BOK워치 종합 예측. 같은 날 국고채 3년물 금리 3.510%, 전일 대비 +3.5bp.",
+      "sentence_count": 6,
+      "source": "BOK워치 · KOFR OIS(50%) + 통안증권 91일(50%)",
+      "url": "https://bok.databrew.co.kr/",
+      "note": "BOK워치가 해당 회의·금리 기준일에 저장한 종합 예측. 실제 정책 결정과 다를 수 있음.",
+      "release_channel": "pages",
+      "components": {
+        "kofr_ois": 0.0,
+        "msb91": 0.381857,
+        "ois_source": "ois_3m",
+        "weights": [
+          0.5,
+          0.5
+        ]
+      }
     },
     {
       "id": "watch:lee:2026-12-16",
@@ -1662,5 +1696,5 @@
       "summary_source": "editorial"
     }
   ],
-  "updated_at": "2026-12-18T10:01:43+09:00"
+  "updated_at": "2026-12-18T14:34:36+09:00"
 }
