@@ -5,14 +5,28 @@
       "title": "BOK워치",
       "id": "bok",
       "url": "https://bok.databrew.co.kr/",
-      "img": "bokwatch"
+      "img": "bokwatch",
+      "lead_art": {
+        "src": "hub2/lead/bok.webp",
+        "alt": "통화정책 논의를 상징하는 비어 있는 회의실 일러스트",
+        "ai_generated": true,
+        "width": 1280,
+        "height": 720
+      }
     },
     "fx": {
       "series": "WATCH",
       "title": "FX워치",
       "id": "fx",
       "url": "https://fx.databrew.co.kr/",
-      "img": "fx-odds"
+      "img": "fx-odds",
+      "lead_art": {
+        "src": "hub2/lead/fx.webp",
+        "alt": "외환시장을 상징하는 지폐와 동전 일러스트",
+        "ai_generated": true,
+        "width": 1280,
+        "height": 720
+      }
     },
     "debt": {
       "series": "WATCH",
@@ -103,7 +117,14 @@
       "title": "이현중 WATCH",
       "id": "lee",
       "url": "https://lee.databrew.co.kr/",
-      "img": "lee-watch"
+      "img": "lee-watch",
+      "lead_art": {
+        "src": "hub2/lead/lee.webp",
+        "alt": "농구공과 실내 코트를 담은 특집 일러스트",
+        "ai_generated": true,
+        "width": 1280,
+        "height": 720
+      }
     },
     "son7": {
       "series": "SPORTS",

@@ -89,9 +89,25 @@ function apply(root,library){
  el('.feature .deck').textContent=deck;
  el('.edition-date').textContent=edition.date||date;
  el('.edition-date').dateTime=edition.date||'';
- const art=el('.hero-art');
- art.src=id==='mlb'?'hub2/park.webp':('thumbs/magazine/'+project.img+'.webp');
- art.alt=project.title;art.style.objectFit=id==='mlb'?'cover':'contain';art.style.background='#062433';
+ const art=el('.hero-art'), credit=el('.hero-credit'), asset=project.lead_art;
+ const existing=id==='mlb'?'hub2/park.webp':('thumbs/magazine/'+project.img+'.webp');
+ const hasLead=asset && typeof asset.src==='string' && /^hub2\/lead\/[a-z0-9_-]+\.webp$/.test(asset.src);
+ function useExisting(){
+   art.onerror=null;
+   art.removeAttribute('width');art.removeAttribute('height');
+   art.alt=id==='mlb'?'다저스 유니폼을 입은 박찬호와 야구장 일러스트':project.title+' 프로젝트 대표 이미지';
+   art.src=existing;
+   if(credit)credit.hidden=true;
+ }
+ if(hasLead){
+   art.alt=asset.alt||project.title+' 특집 일러스트';
+   if(Number.isInteger(asset.width)&&Number.isInteger(asset.height)&&asset.width>0&&asset.height>0){
+     art.width=asset.width;art.height=asset.height;
+   }
+   if(credit)credit.hidden=asset.ai_generated!==true;
+   art.onerror=useExisting;
+   art.src=asset.src;
+ }else useExisting();
  el('.hero-link').href=el('.cta').href=project.url;
  el('.cta').firstChild.textContent=dynamic?'프로젝트 열기':f[3];
  const box=el('.lead-metric'), split=el('.split');

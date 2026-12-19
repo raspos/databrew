@@ -34,6 +34,17 @@ class HubDailyTests(unittest.TestCase):
             reasons = daily.score(day, project, dict(as_of=stamp, status=status), [], True)
             self.assertEqual(sum(reasons.values()), 0)
 
+    def test_dedicated_lead_art(self):
+        library = daily.read(daily.HUB / 'library.json')
+        for key in ('lee', 'bok', 'fx'):
+            asset = library['reg'][key]['lead_art']
+            self.assertEqual((asset['width'],asset['height']), (1280,720))
+            self.assertTrue(asset['ai_generated'])
+            self.assertTrue(asset['alt'])
+            raw = (ROOT / asset['src']).read_bytes()
+            self.assertEqual(raw[:4], b'RIFF')
+            self.assertEqual(raw[8:12], b'WEBP')
+
     def test_curated_art_exists(self):
         library = daily.read(daily.HUB / 'library.json')
         for project in library['reg'].values():
