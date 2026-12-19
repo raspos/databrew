@@ -148,8 +148,6 @@
   function fillStories(root, feed, order) {
     const cards = all(root, '.storylist .story');
     const items = ordered(articles(feed), order, cards.length);
-    // Keep the edition’s curated thumbnails where their article has not changed.
-    const art = new Map(cards.map(card => [card.pathname, card.querySelector('.storyimg')]));
     if (items.length) cards.forEach((card, i) => {
       const item = items[i];
       card.hidden = !item;
@@ -162,21 +160,6 @@
       const date = card.querySelector('time');
       date.dateTime = item.date;
       date.textContent = item.date.slice(5).replace('-', '.');
-      const original = card.querySelector('.storyimg');
-      const saved = art.get(url.pathname);
-      if (saved) {
-        if (saved !== original) original?.replaceWith(saved.cloneNode(true));
-      } else {
-        const src = imageURL(item.representative?.path) || imageURL(item.image);
-        if (!src) { original?.remove(); return; }
-        const image = new Image();
-        image.className = 'storyimg';
-        image.loading = 'lazy';
-        image.alt = clean(item.representative?.alt);
-        image.onerror = () => image.remove();
-        image.src = src;
-        original?.replaceWith(image);
-      }
     });
     cards.filter(c => !c.hidden).forEach(storyViews);
   }
