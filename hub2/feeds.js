@@ -129,7 +129,7 @@
     const id = /^\/(?:databrew\/)?articles\/([\w-]+)\/?$/.exec(card.pathname)?.[1];
     if (!counter || !id || (card.origin !== base.origin && card.hostname !== 'databrew.co.kr')) return;
     const key = id.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
-    once(api + 'get/databrew_pv_articles_' + key, 'no-store').then(data => { if (validCount(data?.value) && data.value >= 100) reveal(counter, data.value); });
+    once(api + 'get/databrew_pv_articles_' + key, 'no-store').then(data => { if (validCount(data?.value)) reveal(counter, data.value); });
   }
 
   function articles(feed) {
