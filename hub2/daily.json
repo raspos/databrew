@@ -1,25 +1,37 @@
 {
   "pick": 0,
   "id": "lee",
-  "score": 65,
+  "score": 70,
   "scores": {
-    "timeliness": 30,
-    "update": 20,
     "launch": 0,
+    "timeliness": 30,
+    "update": 25,
     "event": 15,
     "interest": 0,
     "rotation": 0
   },
   "source_url": "https://lee.databrew.co.kr/",
-  "date": "2026-12-19",
-  "headline": "이현중, 시즌 투웨이 계약 확률은?",
-  "deck": "독자 모형의 12월 18일 기준 확률은 24.38%, 전일 대비 0.58%포인트 하락했습니다. 12월 20일 오전 10시(한국시간) Capital City Go-Go 원정 경기 예정입니다. 실제 계약 발표가 아닌 모형 추정치입니다.",
+  "headline": "이현중 WATCH · 시즌 투웨이 계약 확률",
+  "deck": "모형 추정 · 전일 대비 −0.56%p · 2026-12-20 기준. 12.20 10:00 KST · Rip City Remix vs Capital City Go-Go 예정 독자 모형 추정치입니다.",
   "featured": {
     "id": "lee",
-    "metric": "24.38%",
+    "metric": "23.25%",
     "metric_label": "시즌 투웨이 계약 확률",
-    "detail": "2026.12.18 기준 · 모델 M2"
+    "detail": "2026-12-20 기준 · M2"
   },
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/raspos/lee_watch/main/web/public/data/latest.json",
+      "observed_at": "2026-12-20",
+      "evidence": "시즌 투웨이 계약 확률: 23.25% · 2026-12-20 기준 · M2"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/raspos/lee_watch/main/web/public/data/latest.json",
+      "observed_at": "2026-12-20",
+      "evidence": "12.20 10:00 KST · Rip City Remix vs Capital City Go-Go 예정"
+    }
+  ],
+  "date": "2026-12-20",
   "history": [
     {
       "date": "2026-12-18",
@@ -27,218 +39,155 @@
       "headline": "미국으로 간 95명,\n누가 빅리그에 섰나?",
       "score": 55,
       "source_url": "https://mlb.databrew.co.kr/"
+    },
+    {
+      "date": "2026-12-19",
+      "id": "lee",
+      "headline": "이현중, 시즌 투웨이 계약 확률은?",
+      "score": 65,
+      "source_url": "https://lee.databrew.co.kr/"
     }
   ],
   "candidates": [
     {
+      "pick": 0,
       "id": "lee",
-      "score": 65,
+      "score": 70,
       "scores": {
-        "timeliness": 30,
-        "update": 20,
         "launch": 0,
+        "timeliness": 30,
+        "update": 25,
         "event": 15,
         "interest": 0,
         "rotation": 0
       },
       "source_url": "https://lee.databrew.co.kr/",
+      "headline": "이현중 WATCH · 시즌 투웨이 계약 확률",
+      "deck": "모형 추정 · 전일 대비 −0.56%p · 2026-12-20 기준. 12.20 10:00 KST · Rip City Remix vs Capital City Go-Go 예정 독자 모형 추정치입니다.",
+      "featured": {
+        "id": "lee",
+        "metric": "23.25%",
+        "metric_label": "시즌 투웨이 계약 확률",
+        "detail": "2026-12-20 기준 · M2"
+      },
       "sources": [
         {
-          "url": "https://lee.databrew.co.kr/",
-          "observed_at": "2026-12-19 06:08 KST (GitHub 원본 확인)",
-          "evidence": "raspos/lee_watch web/public/data/latest.json: 12월18일 기준 twS=0.2438, 직전 0.2496(-0.58%p), updated_at=2026-12-18T16:57:41Z(한국시간 19일 01:57). next_games 첫 경기 12월20일 10:00 KST Capital City Go-Go 원정 예정."
+          "url": "https://raw.githubusercontent.com/raspos/lee_watch/main/web/public/data/latest.json",
+          "observed_at": "2026-12-20",
+          "evidence": "시즌 투웨이 계약 확률: 23.25% · 2026-12-20 기준 · M2"
         },
         {
-          "url": "https://databrew.co.kr/now/",
-          "observed_at": "2026-12-19 06:08 KST (GitHub 원본 확인)",
-          "evidence": "raspos/databrew now/activity.json 및 now/source-status.json 19일 05:36 KST: 18일 기준 투웨이 확률 최신 기록, 최근 15일 경기 13득점·5리바운드·2어시스트 확인. 계약 확정 아님."
+          "url": "https://raw.githubusercontent.com/raspos/lee_watch/main/web/public/data/latest.json",
+          "observed_at": "2026-12-20",
+          "evidence": "12.20 10:00 KST · Rip City Remix vs Capital City Go-Go 예정"
         }
       ]
     },
     {
+      "pick": 0,
       "id": "mlb",
-      "score": 54,
+      "score": 50,
       "scores": {
-        "timeliness": 20,
-        "update": 14,
         "launch": 20,
+        "timeliness": 30,
+        "update": 0,
         "event": 0,
         "interest": 0,
         "rotation": 0
       },
       "source_url": "https://mlb.databrew.co.kr/",
+      "headline": "제게는 박찬호가 두 명 있습니다",
+      "deck": "박찬호 선생님께 박찬호 경기를 틀어달라고 조르던 중학생이 야구기자를 거쳐 경제기자가 됐습니다. 두 해 묵은 숙제, 빅리그 아카이브를 소개합니다.",
+      "featured": {
+        "id": "mlb",
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
+      },
       "sources": [
-        {
-          "url": "https://mlb.databrew.co.kr/",
-          "observed_at": "2026-12-19 06:08 KST (GitHub 원본 확인)",
-          "evidence": "raspos/databrew index.html NOW 12.18 ‘한국 야구 선수 95명의 미국 도전기, 빅리그 아카이브 공개’; now/activity.json first_seen=2026-12-18T14:34:36+09:00."
-        },
         {
           "url": "https://databrew.co.kr/articles/20261218-big-league-archive/",
-          "observed_at": "2026-12-19 06:08 KST (GitHub 원본 확인)",
-          "evidence": "articles.json에 12월18일 ‘제게는 박찬호가 두 명 있습니다’ 발행 확인."
+          "observed_at": "2026-12-18",
+          "evidence": "제게는 박찬호가 두 명 있습니다"
         }
       ]
     },
     {
+      "pick": 0,
       "id": "atlas",
-      "score": 38,
+      "score": 40,
       "scores": {
-        "timeliness": 21,
-        "update": 17,
         "launch": 0,
+        "timeliness": 20,
+        "update": 15,
         "event": 0,
         "interest": 0,
-        "rotation": 0
+        "rotation": 5
       },
       "source_url": "https://atlas.databrew.co.kr/",
+      "headline": "필리핀으로 들어온 396억 달러, 누가 보냈을까?",
+      "deck": "어른들의 사회과부도 · 2026-12-19 발행 영상",
+      "featured": {
+        "id": "atlas",
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
+      },
       "sources": [
         {
-          "url": "https://videos.databrew.co.kr/#atlas-006-nor",
-          "observed_at": "2026-12-19 06:08 KST (GitHub 원본 확인)",
-          "evidence": "raspos/databrew videos/feed.json 12월18일 published atlas-006-nor ‘노르웨이는 석유로 번 돈을 어디에 쌓아 둘까?’(65초). 17일 atlas-005-nld도 확인."
+          "url": "https://videos.databrew.co.kr/#atlas-007-phl",
+          "observed_at": "2026-12-19",
+          "evidence": "필리핀으로 들어온 396억 달러, 누가 보냈을까?"
         }
       ]
     },
     {
+      "pick": 0,
       "id": "ranked",
-      "score": 38,
+      "score": 40,
       "scores": {
-        "timeliness": 21,
-        "update": 17,
         "launch": 0,
+        "timeliness": 20,
+        "update": 15,
         "event": 0,
         "interest": 0,
-        "rotation": 0
+        "rotation": 5
       },
       "source_url": "https://ranked.databrew.co.kr/",
-      "sources": [
-        {
-          "url": "https://videos.databrew.co.kr/#ranked-003",
-          "observed_at": "2026-12-19 06:08 KST (GitHub 원본 확인)",
-          "evidence": "raspos/databrew videos/feed.json: 2026-12-18 published ranked-003 ‘한국 경제는 어느 나라와 크기가 비슷할까?’(65초). index.html 동일 링크 확인."
-        },
-        {
-          "url": "https://databrew.co.kr/articles/20261216-korea-robot-density/",
-          "observed_at": "2026-12-19 06:08 KST (GitHub 원본 확인)",
-          "evidence": "articles.json 12.16 제조업 로봇 밀도 기사 확인."
-        }
-      ]
-    },
-    {
-      "id": "bok",
-      "score": 29,
-      "scores": {
-        "timeliness": 17,
-        "update": 12,
-        "launch": 0,
-        "event": 0,
-        "interest": 0,
-        "rotation": 0
+      "headline": "한국에서 태어나면 몇 살까지 살까?",
+      "deck": "국뽕의 과학 · 2026-12-19 발행 영상",
+      "featured": {
+        "id": "ranked",
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
       },
-      "source_url": "https://bok.databrew.co.kr/",
       "sources": [
         {
-          "url": "https://bok.databrew.co.kr/",
-          "observed_at": "2026-12-19 06:08 KST (GitHub 원본 확인)",
-          "evidence": "raspos/bokwatch site/data/meta.json probability_basis 및 awm.json live.models M5 OIS+통안채 50:50, obs_date 2026-12-17, 회의 2027-01-14, hold=.8008 hike=.1909. now/activity.json 16일 비교값 확인."
-        }
-      ]
-    },
-    {
-      "id": "fx",
-      "score": 28,
-      "scores": {
-        "timeliness": 19,
-        "update": 9,
-        "launch": 0,
-        "event": 0,
-        "interest": 0,
-        "rotation": 0
-      },
-      "source_url": "https://fx.databrew.co.kr/",
-      "sources": [
-        {
-          "url": "https://fx.databrew.co.kr/",
-          "observed_at": "2026-12-19 06:08 KST (GitHub 원본 확인)",
-          "evidence": "raspos/fx-odds data/live_forecasts.csv 최신 origin=2026-12-18, horizon=30, model=P, target_date=2027-01-17, pi80_lo=1306.61, pi80_hi=1394.62."
-        }
-      ]
-    },
-    {
-      "id": "hacking",
-      "score": 24,
-      "scores": {
-        "timeliness": 14,
-        "update": 0,
-        "launch": 10,
-        "event": 0,
-        "interest": 0,
-        "rotation": 0
-      },
-      "source_url": "https://hacking.databrew.co.kr/",
-      "sources": [
-        {
-          "url": "https://databrew.co.kr/now/",
-          "observed_at": "2026-12-19 06:08 KST (GitHub 원본 확인)",
-          "evidence": "raspos/databrew now/activity.json projects hacking-watch first_seen=2026-12-17T17:21:40+09:00, is_new=true. 공개 시점은 허브 최초 포착으로 한정."
-        }
-      ]
-    },
-    {
-      "id": "debt",
-      "score": 20,
-      "scores": {
-        "timeliness": 12,
-        "update": 8,
-        "launch": 0,
-        "event": 0,
-        "interest": 0,
-        "rotation": 0
-      },
-      "source_url": "https://debt.databrew.co.kr/",
-      "sources": [
-        {
-          "url": "https://databrew.co.kr/now/",
-          "observed_at": "2026-12-19 06:08 KST (GitHub 원본 확인)",
-          "evidence": "raspos/databrew now/activity.json: DEBT워치 2026-12-16 기록, 미국 10년물 4.90%, 30일 80% 예상구간 4.57~5.23%; now/source-status.json 19일 05:36 수집 기준 관측일 16일."
-        }
-      ]
-    },
-    {
-      "id": "records",
-      "score": 18,
-      "scores": {
-        "timeliness": 10,
-        "update": 8,
-        "launch": 0,
-        "event": 0,
-        "interest": 0,
-        "rotation": 0
-      },
-      "source_url": "https://records.databrew.co.kr/",
-      "sources": [
-        {
-          "url": "https://databrew.co.kr/now/",
-          "observed_at": "2026-12-19 06:08 KST (GitHub 원본 확인)",
-          "evidence": "raspos/databrew now/activity.json, 12월15일 공개자료 최근 30일 계약 신고가 401건(잠정, 신고 지연 유의), source-status 관측일 15일."
+          "url": "https://videos.databrew.co.kr/#ranked-004",
+          "observed_at": "2026-12-19",
+          "evidence": "한국에서 태어나면 몇 살까지 살까?"
         }
       ]
     }
   ],
   "mags": [
     "atlas",
-    "bok",
-    "records"
+    "mlb",
+    "ranked"
   ],
   "video_ids": [
+    "ranked-004",
     "atlas-007-phl",
-    "ranked-003",
-    "atlas-006-nor"
+    "ranked-003"
   ],
   "not_reviewed": [
+    "bok",
+    "fx",
+    "debt",
     "pay",
     "gaemi",
+    "hacking",
     "politube",
     "leegpt",
     "leex",
@@ -261,9 +210,9 @@
     "balchik",
     "chip",
     "bibigo",
+    "records",
     "scorecard",
     "survival",
     "newsroom"
-  ],
-  "migration_from": "politube"
+  ]
 }
