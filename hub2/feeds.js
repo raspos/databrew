@@ -181,15 +181,7 @@
     cards.filter(c => !c.hidden).forEach(storyViews);
   }
 
-  // Ordered editorial choices, then a distinct series, then the most recent remaining video.
-  function pickVideos(entries, order, explicit) {
-    const orderedItems = ordered(entries, order, Math.max(4, entries.length));
-    const preferred = list(explicit).map(id => entries.find(v => v.contentId === id)).filter(Boolean);
-    const pool = Array.from(new Map([...preferred, ...orderedItems].map(v => [v.contentId, v])).values());
-    if (!pool.length) return [];
-    const first = pool[0], other = pool.find(v => v.seriesId !== first.seriesId);
-    return [first, ...(other ? [other] : []), ...pool.filter(v => v !== first && v !== other)].slice(0,3);
-  }
+  // The video strip always follows the public feed in newest-first order.
   function coverHook(v) {
     // Use only words or numbers from the verified feed. The title is shown separately.
     if (clean(v.hubCoverText)) return clean(v.hubCoverText).slice(0,36);
@@ -199,7 +191,7 @@
     const hooks={'atlas-006-nor':'석유 수익','atlas-005-nld':'농산물 수출','atlas-003-isl':'알루미늄'};
     return hooks[v.contentId] || clean(v.country) || clean(v.subtitle).slice(0,24) || clean(v.seriesName);
   }
-  function fillVideos(root, feed, order, explicit) {
+  function fillVideos(root, feed) {
     const cards = all(root, '.tiles .video');
     const folder = new URL('videos/', base);
     const entries = list(feed?.items).filter(v => v?.status === 'published' &&
@@ -207,7 +199,7 @@
       clean(v.seriesName) && clean(v.title) && Number.isInteger(v.duration) && v.duration > 0 &&
       safeURL(v.videoUrl, folder) && imageURL(v.thumbnailUrl, folder))
       .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
-    const items = pickVideos(entries, order, explicit);
+    const items = entries.slice(0, 4);
     if (!items.length) return;
     const pad = n => String(n).padStart(2, '0');
     cards.forEach((card, i) => {
@@ -373,7 +365,7 @@
     sharing(root);
     const stories = once('articles.json');
     stories.then(feed => fillStories(root, feed, edition.stories));
-    once('videos/feed.json').then(feed => fillVideos(root, feed, edition.videos, edition.video_ids));
+    once('videos/feed.json').then(feed => fillVideos(root, feed));
     Promise.all([once('now/activity.json'), stories, once('now/threads.json')])
       .then(results => ticker(root, newsItems(...results)));
   };
