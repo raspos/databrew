@@ -62,7 +62,7 @@
     "source_url": "https://raw.githubusercontent.com/raspos/bokwatch/main/site/data/awm.json",
     "status": "ok",
     "unit": "%",
-    "updated_at": "2026-12-19T13:25+09:00",
+    "updated_at": "2026-12-20T13:06+09:00",
     "value": "79.46"
   },
   "debt": {
@@ -318,25 +318,25 @@
     "value": "124.2"
   },
   "politube": {
-    "as_of": "2026-12-19",
-    "brief": "30일간 47개 매체 · 274건 중 28건",
-    "desc": "원문 확인 기사 274건 중 직접 인용 28건",
+    "as_of": "2026-12-20",
+    "brief": "30일간 47개 매체 · 283건 중 28건",
+    "desc": "원문 확인 기사 283건 중 직접 인용 28건",
     "model": "최근 30일 검색 표본",
-    "note": "최근 30일 · 47개 매체 표본 274건 중 28건",
+    "note": "최근 30일 · 47개 매체 표본 283건 중 28건",
     "series": [
       28,
-      246
+      255
     ],
     "source_url": "https://politube.databrew.co.kr/data/dashboard.json",
-    "stamp": "12.19 기준",
+    "stamp": "12.20 기준",
     "status": "ok",
     "ticks": [
       "직접 인용",
       "그 외"
     ],
     "unit": "%",
-    "updated_at": "2026-12-19T14:26:47+09:00",
-    "value": "10.2"
+    "updated_at": "2026-12-20T14:17:58+09:00",
+    "value": "9.9"
   },
   "records": {
     "as_of": "2026-12-15",
