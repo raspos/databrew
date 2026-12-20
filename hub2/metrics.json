@@ -220,7 +220,7 @@
   },
   "lee": {
     "as_of": "2026-12-20",
-    "comparison_change": -0.56,
+    "comparison_change": 0.21,
     "data": [
       29.82,
       29.17,
@@ -229,21 +229,16 @@
       24.96,
       24.38,
       23.81,
-      23.25
+      24.02
     ],
     "dates": [
       "12.13",
       "12.20"
     ],
     "label": "시즌 투웨이 계약 확률",
-    "meta": "전일 대비 −0.56%p · 12.20 기준",
+    "meta": "전일 대비 +0.21%p · 12.20 기준",
     "model": "M2",
     "next_games": [
-      {
-        "away_name": "Rip City Remix",
-        "date": "2026-12-20T01:00:00Z",
-        "home_name": "Capital City Go-Go"
-      },
       {
         "away_name": "Long Island Nets",
         "date": "2026-12-21T22:00:00Z",
@@ -253,9 +248,14 @@
         "away_name": "Sioux Falls Skyforce",
         "date": "2026-12-29T23:00:00Z",
         "home_name": "Rip City Remix"
+      },
+      {
+        "away_name": "Sioux Falls Skyforce",
+        "date": "2026-12-31T20:00:00Z",
+        "home_name": "Rip City Remix"
       }
     ],
-    "note": "모형 추정 · 전일 대비 −0.56%p",
+    "note": "모형 추정 · 전일 대비 +0.21%p",
     "observation_dates": [
       "2026-12-13",
       "2026-12-14",
@@ -269,8 +269,8 @@
     "source_url": "https://raw.githubusercontent.com/raspos/lee_watch/main/web/public/data/latest.json",
     "status": "ok",
     "unit": "%",
-    "updated_at": "2026-12-19T21:42:15.350616+00:00",
-    "value": "23.25"
+    "updated_at": "2026-12-20T08:45:10.142512+00:00",
+    "value": "24.02"
   },
   "leegpt": {
     "as_of": "2026-12-19",
