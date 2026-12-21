@@ -62,23 +62,23 @@
     "source_url": "https://raw.githubusercontent.com/raspos/bokwatch/main/site/data/awm.json",
     "status": "ok",
     "unit": "%",
-    "updated_at": "2026-12-20T13:06+09:00",
+    "updated_at": "2026-12-21T11:12+09:00",
     "value": "79.46"
   },
   "debt": {
-    "as_of": "2026-12-16",
+    "as_of": "2026-12-18",
     "brief": "1년 내 만기 · 금리 유지 가정",
     "desc": "금리별 연 이자 증가액 가정, 억 달러",
     "model": "10년물 일괄 차환",
-    "note": "1년 내 만기 국채 · 12.16 금리 유지 가정",
+    "note": "1년 내 만기 국채 · 12.18 금리 유지 가정",
     "principal_as_of": "2026-11-30",
     "series": [
-      322,
-      1385,
-      2447
+      407,
+      1470,
+      2532
     ],
     "source_url": "https://debt.databrew.co.kr/data/refi_advanced.json",
-    "stamp": "12.16 금리",
+    "stamp": "12.18 금리",
     "status": "ok",
     "ticks": [
       "−1%p",
@@ -86,9 +86,9 @@
       "+1%p"
     ],
     "unit": "억 달러",
-    "updated_at": "2026-12-18T23:57:17+09:00",
+    "updated_at": "2026-12-21T16:09:34+09:00",
     "updated_at_basis": "hub_sync",
-    "value": "+1,385"
+    "value": "+1,470"
   },
   "ewar": {
     "as_of": "2026-11-10",
@@ -115,48 +115,48 @@
     "value": "+5.44"
   },
   "fx": {
-    "as_of": "2026-12-18",
+    "as_of": "2026-12-21",
     "data": [
-      1355.89,
       1355.91,
       1369.76,
       1360.3,
       1375.22,
       1394.11,
-      1394.62
+      1394.62,
+      1386.77
     ],
     "dates": [
-      "12.10",
-      "12.18"
+      "12.11",
+      "12.21"
     ],
     "label": "30일 후 원·달러 80% 예측구간",
     "lower": [
-      1285.06,
       1284.26,
       1294.31,
       1283.81,
       1297.31,
       1308.83,
-      1306.61
+      1306.61,
+      1296.54
     ],
-    "meta": "01.17 예측일 · 모델 P · 12.18 기준",
+    "meta": "01.20 예측일 · 모델 P · 12.21 기준",
     "model": "P",
-    "note": "2027.01.17 전망 · 모델 P",
+    "note": "2027.01.20 전망 · 모델 P",
     "observation_dates": [
-      "2026-12-10",
       "2026-12-11",
       "2026-12-14",
       "2026-12-15",
       "2026-12-16",
       "2026-12-17",
-      "2026-12-18"
+      "2026-12-18",
+      "2026-12-21"
     ],
     "source_url": "https://raw.githubusercontent.com/raspos/fx-odds/main/data/live_forecasts.csv",
     "status": "ok",
-    "target_date": "2027-01-17",
+    "target_date": "2027-01-20",
     "unit": "원",
-    "updated_at": "2026-12-18T10:51:54+09:00",
-    "value": "1,306.61–1,394.62"
+    "updated_at": "2026-12-21T11:57:50+09:00",
+    "value": "1,296.54–1,386.77"
   },
   "gaemi": {
     "as_of": "2026-12-18",
@@ -269,30 +269,30 @@
     "source_url": "https://raw.githubusercontent.com/raspos/lee_watch/main/web/public/data/latest.json",
     "status": "ok",
     "unit": "%",
-    "updated_at": "2026-12-20T21:55:48.474253+00:00",
+    "updated_at": "2026-12-21T02:08:33.505777+00:00",
     "value": "23.46"
   },
   "leegpt": {
-    "as_of": "2026-12-19",
-    "brief": "294건 중 93건 · 전주 대비 +28.9%p",
-    "desc": "직전 7일 2.7%, 최근 7일 31.6%",
+    "as_of": "2026-12-20",
+    "brief": "279건 중 91건 · 전주 대비 +28.8%p",
+    "desc": "직전 7일 3.8%, 최근 7일 32.6%",
     "model": "7일 공개 발언 분절 비중",
-    "note": "주간 발언 294건 중 93건 · 전주 대비 +28.9%p",
+    "note": "주간 발언 279건 중 91건 · 전주 대비 +28.8%p",
     "series": [
-      2.7,
-      31.6
+      3.8,
+      32.6
     ],
     "source_url": "https://leegpt.databrew.co.kr/data/signal.json",
-    "stamp": "12.13–12.19",
+    "stamp": "12.14–12.20",
     "status": "ok",
     "ticks": [
       "직전 7일",
       "최근 7일"
     ],
     "unit": "%",
-    "updated_at": "2026-12-20T05:12:59+09:00",
+    "updated_at": "2026-12-21T16:09:34+09:00",
     "updated_at_basis": "hub_sync",
-    "value": "31.6"
+    "value": "32.6"
   },
   "parcel": {
     "as_of": "2025-12-31",
@@ -318,47 +318,47 @@
     "value": "124.2"
   },
   "politube": {
-    "as_of": "2026-12-20",
-    "brief": "30일간 47개 매체 · 283건 중 28건",
-    "desc": "원문 확인 기사 283건 중 직접 인용 28건",
+    "as_of": "2026-12-21",
+    "brief": "30일간 47개 매체 · 302건 중 28건",
+    "desc": "원문 확인 기사 302건 중 직접 인용 28건",
     "model": "최근 30일 검색 표본",
-    "note": "최근 30일 · 47개 매체 표본 283건 중 28건",
+    "note": "최근 30일 · 47개 매체 표본 302건 중 28건",
     "series": [
       28,
-      255
+      274
     ],
     "source_url": "https://politube.databrew.co.kr/data/dashboard.json",
-    "stamp": "12.20 기준",
+    "stamp": "12.21 기준",
     "status": "ok",
     "ticks": [
       "직접 인용",
       "그 외"
     ],
     "unit": "%",
-    "updated_at": "2026-12-20T14:17:58+09:00",
-    "value": "9.9"
+    "updated_at": "2026-12-21T14:54:08+09:00",
+    "value": "9.3"
   },
   "records": {
-    "as_of": "2026-12-15",
-    "brief": "최근 90일 · 1,698 / 4,473개 그룹",
-    "desc": "고점 도달 1,698개와 미달 2,775개 그룹",
+    "as_of": "2026-12-21",
+    "brief": "최근 90일 · 1,628 / 4,359개 그룹",
+    "desc": "고점 도달 1,628개와 미달 2,731개 그룹",
     "model": "90일 거래 그룹",
-    "note": "최근 90일 · 단지와 전용면적별 4,473개 그룹",
+    "note": "최근 90일 · 단지와 전용면적별 4,359개 그룹",
     "series": [
-      1698,
-      2775
+      1628,
+      2731
     ],
     "source_url": "https://records.databrew.co.kr/data/distance/90.json.gz",
-    "stamp": "12.15 기준",
+    "stamp": "12.21 기준",
     "status": "ok",
     "ticks": [
       "고점 도달",
       "고점 미달"
     ],
     "unit": "%",
-    "updated_at": "2026-12-18T23:57:17+09:00",
+    "updated_at": "2026-12-21T16:09:34+09:00",
     "updated_at_basis": "hub_sync",
-    "value": "38.0"
+    "value": "37.3"
   },
   "scorecard": {
     "as_of": "2025-12-31",
