@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-21T10:30:33+09:00",
+  "checked_at": "2026-12-21T12:38:04+09:00",
   "services": [
     {
       "id": "bok",
@@ -9,9 +9,9 @@
       "mode": "daily",
       "state": "ok",
       "observed_day": "2026-12-18",
-      "source_at": "2026-12-20T13:06+09:00",
+      "source_at": "2026-12-21T11:12+09:00",
       "lag_days": 3,
-      "last_success_at": "2026-12-21T10:30:33+09:00"
+      "last_success_at": "2026-12-21T12:38:04+09:00"
     },
     {
       "id": "fx",
@@ -19,10 +19,10 @@
       "url": "https://fx.databrew.co.kr/",
       "mode": "daily",
       "state": "ok",
-      "observed_day": "2026-12-18",
-      "source_at": "2026-12-18",
-      "lag_days": 3,
-      "last_success_at": "2026-12-21T10:30:33+09:00"
+      "observed_day": "2026-12-21",
+      "source_at": "2026-12-21",
+      "lag_days": 0,
+      "last_success_at": "2026-12-21T12:38:04+09:00"
     },
     {
       "id": "debt",
@@ -30,10 +30,10 @@
       "url": "https://debt.databrew.co.kr/",
       "mode": "daily",
       "state": "ok",
-      "observed_day": "2026-12-16",
-      "source_at": "2026-12-17T13:50+09:00",
-      "lag_days": 5,
-      "last_success_at": "2026-12-21T10:30:33+09:00"
+      "observed_day": "2026-12-18",
+      "source_at": "2026-12-21T12:10+09:00",
+      "lag_days": 3,
+      "last_success_at": "2026-12-21T12:38:04+09:00"
     },
     {
       "id": "pay",
@@ -55,7 +55,7 @@
       "observed_day": "2026-12-15",
       "source_at": "2026-12-15T14:44:24+09:00",
       "lag_days": 6,
-      "last_success_at": "2026-12-21T10:30:33+09:00"
+      "last_success_at": "2026-12-21T12:38:04+09:00"
     },
     {
       "id": "lee",
@@ -64,9 +64,9 @@
       "mode": "daily",
       "state": "ok",
       "observed_day": "2026-12-21",
-      "source_at": "2026-12-20T21:55:48.474253+00:00",
+      "source_at": "2026-12-21T02:08:33.505777+00:00",
       "lag_days": 0,
-      "last_success_at": "2026-12-21T10:30:33+09:00"
+      "last_success_at": "2026-12-21T12:38:04+09:00"
     }
   ]
 }
