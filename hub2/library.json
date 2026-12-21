@@ -182,6 +182,13 @@
       "url": "https://atlas.databrew.co.kr/",
       "img": "sahoegwabudo"
     },
+    "construction": {
+      "series": "ATLAS",
+      "title": "건설삼국지",
+      "id": "construction",
+      "url": "https://raspos.github.io/construction-wars/",
+      "img": "construction-wars"
+    },
     "ramen": {
       "series": "ATLAS",
       "title": "라면의 계보",
@@ -303,7 +310,7 @@
       "생활·부동산",
       "생활",
       "house",
-      "records reconstruction univ-atlas ramen"
+      "construction records reconstruction univ-atlas ramen"
     ],
     [
       "세계",
