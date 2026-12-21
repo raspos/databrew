@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@700;800&display=swap">
 <link rel="alternate" type="application/rss+xml" title="databrew STORIES" href="/rss.xml">
 <link rel="stylesheet" id="home-style" href="hub2/home.css?v=10">
-<link rel="stylesheet" id="directory-style" href="hub2/directory.css?v=4" media="not all">
+<link rel="stylesheet" id="directory-style" href="hub2/directory.css?v=5" media="not all">
 <style>[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -2346,6 +2346,7 @@
           <h3>건설삼국지</h3>
           <p class="desc">우리 동네 아파트를 가장 많이 지은 건설사는 어디일까?</p>
           <p class="desc2">수도권 아파트·주상복합 606만 가구의 시공사를 지도에서 확인하고, 두 건설사의 지역별 실적을 비교해 보세요.</p>
+          <p class="views" data-project-visits="https://construction.databrew.co.kr/api/visits" hidden title="건설삼국지 방문은 한국 시간 기준 브라우저당 하루 한 번 집계합니다"><span>오늘 <b data-today></b></span><span>누적 <b data-total></b></span></p>
         </div>
       </a>
       <div class="card-actions">
@@ -2719,6 +2720,7 @@
 <script src="hub2/watch.js?v=2" defer></script>
 <script src="hub2/home.js?v=5" defer></script>
 <script src="projects/big-league-archive/visits.js" defer></script>
+<script src="hub2/project-visits.js" defer></script>
 <script>if(new URLSearchParams(location.search).get("preview")!=="desk"){const analytics=document.createElement("script");analytics.src="analytics.js";document.head.appendChild(analytics)}</script>
 </body>
 </html>

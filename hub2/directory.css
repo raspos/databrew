@@ -558,3 +558,8 @@ html { scroll-behavior: smooth; }
  .card .card-actions{padding:0 8px 8px}.card .type-tag{font-size:9px;letter-spacing:0}
  .directory-metric{padding:4px}.directory-metric b{font-size:13px}.directory-metric span{font-size:10px}
 }
+
+/* Public day and lifetime counts stay together with their labels on narrow cards. */
+#atlas [data-project-visits]:not([hidden]){display:flex;flex-wrap:wrap;gap:3px 14px;font-size:12px;line-height:1.4;color:#5c656b;margin-top:10px;font-variant-numeric:tabular-nums}
+#atlas [data-project-visits] span{white-space:nowrap}
+#atlas [data-project-visits] b{color:#163746;margin-left:2px}
