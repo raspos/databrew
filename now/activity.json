@@ -1613,6 +1613,20 @@
   ],
   "stories": [
     {
+      "id": "20261221-construction-wars",
+      "day": "2026-12-21",
+      "title": "수도권 아파트 606만 가구로 그린 삼국지",
+      "url": "https://databrew.co.kr/articles/20261221-construction-wars/",
+      "project": null,
+      "summary_lines": [
+        "삼국지 하면 위·촉·오 세 나라가 먼저 떠오르지만, 저는 그 앞의 군웅할거 시절도 재밌습니다.",
+        "그렇게 보니 목동 신시가지 14개 단지를 둘러싼 수주전은 건설사들에 적벽대전 못지않은 큰 승부처럼 보였습니다.",
+        "국토교통부 K-apt에 등록된 서울·경기·인천 아파트와 주상복합 9634개 단지, 약 606만 가구를 모았습니다.",
+        "우리 동네 이름을 넣으면 어느 회사가 몇 가구를 지었는지 볼 수 있습니다."
+      ],
+      "summary_source": "source_extract"
+    },
+    {
       "id": "20261218-big-league-archive",
       "day": "2026-12-18",
       "title": "제게는 박찬호가 두 명 있습니다",
@@ -1733,5 +1747,5 @@
       "summary_source": "editorial"
     }
   ],
-  "updated_at": "2026-12-21T13:09:49+09:00"
+  "updated_at": "2026-12-21T18:28:46+09:00"
 }
