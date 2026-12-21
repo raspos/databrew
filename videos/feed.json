@@ -1,6 +1,33 @@
 {
   "items": [
     {
+      "seriesId": "ranked",
+      "seriesName": "국뽕의 과학",
+      "contentId": "ranked-006",
+      "episode": "006",
+      "title": "한국은 연구개발에 얼마나 쓸까?",
+      "subtitle": "연구개발비 비중",
+      "countryCode": "KOR",
+      "country": "대한민국",
+      "publishedAt": "2026-12-21",
+      "duration": 65,
+      "videoUrl": "media/ranked_006_research.mp4",
+      "thumbnailUrl": "media/ranked_006_research.jpg",
+      "captionsUrl": "media/ranked_006_research.vtt",
+      "allowDownload": true,
+      "relatedUrl": "https://ranked.databrew.co.kr/",
+      "relatedLabel": "국뽕의 과학 바로가기",
+      "relatedProjectId": "korea-ranked",
+      "status": "published",
+      "en": {
+        "seriesName": "Korea, Ranked. (Korean)",
+        "title": "How much does South Korea spend on R&D?",
+        "subtitle": "R&D spending as a share of GDP",
+        "country": "South Korea",
+        "relatedLabel": "Explore Korea, Ranked."
+      }
+    },
+    {
       "seriesId": "atlas",
       "seriesName": "어른들의 사회과부도",
       "contentId": "atlas-009-sgp",
@@ -188,33 +215,6 @@
       "allowDownload": true,
       "status": "published",
       "publishedAt": "2026-12-18"
-    },
-    {
-      "seriesId": "atlas",
-      "seriesName": "어른들의 사회과부도",
-      "contentId": "atlas-005-nld",
-      "episode": "005",
-      "title": "네덜란드가 수출한 농산물, 다 직접 길렀을까?",
-      "subtitle": "이 나라는 뭘로 돈 벌까?",
-      "countryCode": "NLD",
-      "country": "네덜란드",
-      "relatedUrl": "https://atlas.databrew.co.kr/",
-      "relatedLabel": "사회과부도 바로가기",
-      "relatedProjectId": "sahoegwabudo",
-      "en": {
-        "seriesName": "The World Atlas for Adults (Korean)",
-        "title": "Did the Netherlands grow everything it exported?",
-        "subtitle": "How does this country make money?",
-        "country": "The Netherlands",
-        "relatedLabel": "Explore the atlas"
-      },
-      "duration": 66,
-      "videoUrl": "media/atlas_005_nld.mp4",
-      "thumbnailUrl": "media/atlas_005_nld.webp",
-      "captionsUrl": "media/atlas_005_nld.vtt",
-      "allowDownload": true,
-      "status": "published",
-      "publishedAt": "2026-12-17"
     }
   ],
   "older": "feed-2.json"
