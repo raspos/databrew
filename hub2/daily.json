@@ -12,26 +12,26 @@
   },
   "source_url": "https://lee.databrew.co.kr/",
   "headline": "이현중 WATCH · 시즌 투웨이 계약 확률",
-  "deck": "모형 추정 · 전일 대비 −0.56%p · 2026-12-20 기준. 12.20 10:00 KST · Rip City Remix vs Capital City Go-Go 예정 독자 모형 추정치입니다.",
+  "deck": "모형 추정 · 전일 대비 −0.56%p · 2026-12-21 기준. 12.22 07:00 KST · Long Island Nets vs Rip City Remix 예정 독자 모형 추정치입니다.",
   "featured": {
     "id": "lee",
-    "metric": "23.25%",
+    "metric": "23.46%",
     "metric_label": "시즌 투웨이 계약 확률",
-    "detail": "2026-12-20 기준 · M2"
+    "detail": "2026-12-21 기준 · M2"
   },
   "sources": [
     {
       "url": "https://raw.githubusercontent.com/raspos/lee_watch/main/web/public/data/latest.json",
-      "observed_at": "2026-12-20",
-      "evidence": "시즌 투웨이 계약 확률: 23.25% · 2026-12-20 기준 · M2"
+      "observed_at": "2026-12-21",
+      "evidence": "시즌 투웨이 계약 확률: 23.46% · 2026-12-21 기준 · M2"
     },
     {
       "url": "https://raw.githubusercontent.com/raspos/lee_watch/main/web/public/data/latest.json",
-      "observed_at": "2026-12-20",
-      "evidence": "12.20 10:00 KST · Rip City Remix vs Capital City Go-Go 예정"
+      "observed_at": "2026-12-21",
+      "evidence": "12.22 07:00 KST · Long Island Nets vs Rip City Remix 예정"
     }
   ],
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "history": [
     {
       "date": "2026-12-18",
@@ -45,6 +45,13 @@
       "id": "lee",
       "headline": "이현중, 시즌 투웨이 계약 확률은?",
       "score": 65,
+      "source_url": "https://lee.databrew.co.kr/"
+    },
+    {
+      "date": "2026-12-20",
+      "id": "lee",
+      "headline": "이현중 WATCH · 시즌 투웨이 계약 확률",
+      "score": 70,
       "source_url": "https://lee.databrew.co.kr/"
     }
   ],
@@ -63,52 +70,23 @@
       },
       "source_url": "https://lee.databrew.co.kr/",
       "headline": "이현중 WATCH · 시즌 투웨이 계약 확률",
-      "deck": "모형 추정 · 전일 대비 −0.56%p · 2026-12-20 기준. 12.20 10:00 KST · Rip City Remix vs Capital City Go-Go 예정 독자 모형 추정치입니다.",
+      "deck": "모형 추정 · 전일 대비 −0.56%p · 2026-12-21 기준. 12.22 07:00 KST · Long Island Nets vs Rip City Remix 예정 독자 모형 추정치입니다.",
       "featured": {
         "id": "lee",
-        "metric": "23.25%",
+        "metric": "23.46%",
         "metric_label": "시즌 투웨이 계약 확률",
-        "detail": "2026-12-20 기준 · M2"
+        "detail": "2026-12-21 기준 · M2"
       },
       "sources": [
         {
           "url": "https://raw.githubusercontent.com/raspos/lee_watch/main/web/public/data/latest.json",
-          "observed_at": "2026-12-20",
-          "evidence": "시즌 투웨이 계약 확률: 23.25% · 2026-12-20 기준 · M2"
+          "observed_at": "2026-12-21",
+          "evidence": "시즌 투웨이 계약 확률: 23.46% · 2026-12-21 기준 · M2"
         },
         {
           "url": "https://raw.githubusercontent.com/raspos/lee_watch/main/web/public/data/latest.json",
-          "observed_at": "2026-12-20",
-          "evidence": "12.20 10:00 KST · Rip City Remix vs Capital City Go-Go 예정"
-        }
-      ]
-    },
-    {
-      "pick": 0,
-      "id": "mlb",
-      "score": 50,
-      "scores": {
-        "launch": 20,
-        "timeliness": 30,
-        "update": 0,
-        "event": 0,
-        "interest": 0,
-        "rotation": 0
-      },
-      "source_url": "https://mlb.databrew.co.kr/",
-      "headline": "제게는 박찬호가 두 명 있습니다",
-      "deck": "박찬호 선생님께 박찬호 경기를 틀어달라고 조르던 중학생이 야구기자를 거쳐 경제기자가 됐습니다. 두 해 묵은 숙제, 빅리그 아카이브를 소개합니다.",
-      "featured": {
-        "id": "mlb",
-        "metric": "",
-        "metric_label": "",
-        "detail": ""
-      },
-      "sources": [
-        {
-          "url": "https://databrew.co.kr/articles/20261218-big-league-archive/",
-          "observed_at": "2026-12-18",
-          "evidence": "제게는 박찬호가 두 명 있습니다"
+          "observed_at": "2026-12-21",
+          "evidence": "12.22 07:00 KST · Long Island Nets vs Rip City Remix 예정"
         }
       ]
     },
@@ -125,8 +103,8 @@
         "rotation": 5
       },
       "source_url": "https://atlas.databrew.co.kr/",
-      "headline": "필리핀으로 들어온 396억 달러, 누가 보냈을까?",
-      "deck": "어른들의 사회과부도 · 2026-12-19 발행 영상",
+      "headline": "싱가포르 수출액이 GDP보다 큰 이유는?",
+      "deck": "어른들의 사회과부도 · 2026-12-21 발행 영상",
       "featured": {
         "id": "atlas",
         "metric": "",
@@ -135,9 +113,9 @@
       },
       "sources": [
         {
-          "url": "https://videos.databrew.co.kr/#atlas-007-phl",
-          "observed_at": "2026-12-19",
-          "evidence": "필리핀으로 들어온 396억 달러, 누가 보냈을까?"
+          "url": "https://videos.databrew.co.kr/#atlas-009-sgp",
+          "observed_at": "2026-12-21",
+          "evidence": "싱가포르 수출액이 GDP보다 큰 이유는?"
         }
       ]
     },
@@ -154,8 +132,8 @@
         "rotation": 5
       },
       "source_url": "https://ranked.databrew.co.kr/",
-      "headline": "한국에서 태어나면 몇 살까지 살까?",
-      "deck": "국뽕의 과학 · 2026-12-19 발행 영상",
+      "headline": "한국은 아직도 오래 일하는 나라일까?",
+      "deck": "국뽕의 과학 · 2026-12-20 발행 영상",
       "featured": {
         "id": "ranked",
         "metric": "",
@@ -164,22 +142,21 @@
       },
       "sources": [
         {
-          "url": "https://videos.databrew.co.kr/#ranked-004",
-          "observed_at": "2026-12-19",
-          "evidence": "한국에서 태어나면 몇 살까지 살까?"
+          "url": "https://videos.databrew.co.kr/#ranked-005",
+          "observed_at": "2026-12-20",
+          "evidence": "한국은 아직도 오래 일하는 나라일까?"
         }
       ]
     }
   ],
   "mags": [
     "atlas",
-    "mlb",
     "ranked"
   ],
   "video_ids": [
-    "ranked-004",
-    "atlas-007-phl",
-    "ranked-003"
+    "atlas-009-sgp",
+    "ranked-005",
+    "atlas-008-mng"
   ],
   "not_reviewed": [
     "bok",
@@ -195,6 +172,7 @@
     "hongdam",
     "reconstruction",
     "governor",
+    "mlb",
     "son7",
     "ewar",
     "seyoung",
