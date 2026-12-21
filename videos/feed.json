@@ -1,6 +1,33 @@
 {
   "items": [
     {
+      "seriesId": "atlas",
+      "seriesName": "어른들의 사회과부도",
+      "contentId": "atlas-010-cri",
+      "episode": "010",
+      "title": "코스타리카는 바나나보다 뭘 더 많이 팔까?",
+      "subtitle": "이 나라는 뭘로 돈 벌까?",
+      "countryCode": "CRI",
+      "country": "코스타리카",
+      "relatedUrl": "https://atlas.databrew.co.kr/",
+      "relatedLabel": "사회과부도 바로가기",
+      "relatedProjectId": "sahoegwabudo",
+      "en": {
+        "seriesName": "The World Atlas for Adults (Korean)",
+        "title": "What does Costa Rica sell more of than bananas?",
+        "subtitle": "How does this country make money?",
+        "country": "Costa Rica",
+        "relatedLabel": "Explore the atlas"
+      },
+      "duration": 64,
+      "videoUrl": "media/atlas_010_cri.mp4",
+      "thumbnailUrl": "media/atlas_010_cri.webp",
+      "captionsUrl": "media/atlas_010_cri.vtt",
+      "allowDownload": true,
+      "status": "published",
+      "publishedAt": "2026-12-22"
+    },
+    {
       "seriesId": "ranked",
       "seriesName": "국뽕의 과학",
       "contentId": "ranked-006",
@@ -188,33 +215,6 @@
         "country": "South Korea",
         "relatedLabel": "Explore Korea, Ranked."
       }
-    },
-    {
-      "seriesId": "atlas",
-      "seriesName": "어른들의 사회과부도",
-      "contentId": "atlas-006-nor",
-      "episode": "006",
-      "title": "노르웨이는 석유로 번 돈을 어디에 쌓아 둘까?",
-      "subtitle": "이 나라는 뭘로 돈 벌까?",
-      "countryCode": "NOR",
-      "country": "노르웨이",
-      "relatedUrl": "https://atlas.databrew.co.kr/",
-      "relatedLabel": "사회과부도 바로가기",
-      "relatedProjectId": "sahoegwabudo",
-      "en": {
-        "seriesName": "The World Atlas for Adults (Korean)",
-        "title": "Where does Norway put its oil money?",
-        "subtitle": "How does this country make money?",
-        "country": "Norway",
-        "relatedLabel": "Explore the atlas"
-      },
-      "duration": 65,
-      "videoUrl": "media/atlas_006_nor.mp4",
-      "thumbnailUrl": "media/atlas_006_nor.webp",
-      "captionsUrl": "media/atlas_006_nor.vtt",
-      "allowDownload": true,
-      "status": "published",
-      "publishedAt": "2026-12-18"
     }
   ],
   "older": "feed-2.json"
