@@ -1,37 +1,32 @@
 {
   "pick": 0,
   "id": "lee",
-  "score": 70,
+  "score": 55,
   "scores": {
     "launch": 0,
     "timeliness": 30,
     "update": 25,
-    "event": 15,
+    "event": 0,
     "interest": 0,
     "rotation": 0
   },
   "source_url": "https://lee.databrew.co.kr/",
   "headline": "이현중 WATCH · 시즌 투웨이 계약 확률",
-  "deck": "모형 추정 · 전일 대비 −0.56%p · 2026-12-21 기준. 12.22 07:00 KST · Long Island Nets vs Rip City Remix 예정 독자 모형 추정치입니다.",
+  "deck": "모형 추정 · 전일 대비 −0.56%p · 2026-12-22 기준. 독자 모형 추정치입니다.",
   "featured": {
     "id": "lee",
-    "metric": "23.46%",
+    "metric": "22.90%",
     "metric_label": "시즌 투웨이 계약 확률",
-    "detail": "2026-12-21 기준 · M2"
+    "detail": "2026-12-22 기준 · M2"
   },
   "sources": [
     {
       "url": "https://raw.githubusercontent.com/raspos/lee_watch/main/web/public/data/latest.json",
-      "observed_at": "2026-12-21",
-      "evidence": "시즌 투웨이 계약 확률: 23.46% · 2026-12-21 기준 · M2"
-    },
-    {
-      "url": "https://raw.githubusercontent.com/raspos/lee_watch/main/web/public/data/latest.json",
-      "observed_at": "2026-12-21",
-      "evidence": "12.22 07:00 KST · Long Island Nets vs Rip City Remix 예정"
+      "observed_at": "2026-12-22",
+      "evidence": "시즌 투웨이 계약 확률: 22.90% · 2026-12-22 기준 · M2"
     }
   ],
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "history": [
     {
       "date": "2026-12-18",
@@ -53,40 +48,42 @@
       "headline": "이현중 WATCH · 시즌 투웨이 계약 확률",
       "score": 70,
       "source_url": "https://lee.databrew.co.kr/"
+    },
+    {
+      "date": "2026-12-21",
+      "id": "lee",
+      "headline": "이현중 WATCH · 시즌 투웨이 계약 확률",
+      "score": 70,
+      "source_url": "https://lee.databrew.co.kr/"
     }
   ],
   "candidates": [
     {
       "pick": 0,
       "id": "lee",
-      "score": 70,
+      "score": 55,
       "scores": {
         "launch": 0,
         "timeliness": 30,
         "update": 25,
-        "event": 15,
+        "event": 0,
         "interest": 0,
         "rotation": 0
       },
       "source_url": "https://lee.databrew.co.kr/",
       "headline": "이현중 WATCH · 시즌 투웨이 계약 확률",
-      "deck": "모형 추정 · 전일 대비 −0.56%p · 2026-12-21 기준. 12.22 07:00 KST · Long Island Nets vs Rip City Remix 예정 독자 모형 추정치입니다.",
+      "deck": "모형 추정 · 전일 대비 −0.56%p · 2026-12-22 기준. 독자 모형 추정치입니다.",
       "featured": {
         "id": "lee",
-        "metric": "23.46%",
+        "metric": "22.90%",
         "metric_label": "시즌 투웨이 계약 확률",
-        "detail": "2026-12-21 기준 · M2"
+        "detail": "2026-12-22 기준 · M2"
       },
       "sources": [
         {
           "url": "https://raw.githubusercontent.com/raspos/lee_watch/main/web/public/data/latest.json",
-          "observed_at": "2026-12-21",
-          "evidence": "시즌 투웨이 계약 확률: 23.46% · 2026-12-21 기준 · M2"
-        },
-        {
-          "url": "https://raw.githubusercontent.com/raspos/lee_watch/main/web/public/data/latest.json",
-          "observed_at": "2026-12-21",
-          "evidence": "12.22 07:00 KST · Long Island Nets vs Rip City Remix 예정"
+          "observed_at": "2026-12-22",
+          "evidence": "시즌 투웨이 계약 확률: 22.90% · 2026-12-22 기준 · M2"
         }
       ]
     },
@@ -103,8 +100,8 @@
         "rotation": 5
       },
       "source_url": "https://atlas.databrew.co.kr/",
-      "headline": "싱가포르 수출액이 GDP보다 큰 이유는?",
-      "deck": "어른들의 사회과부도 · 2026-12-21 발행 영상",
+      "headline": "코스타리카는 바나나보다 뭘 더 많이 팔까?",
+      "deck": "어른들의 사회과부도 · 2026-12-22 발행 영상",
       "featured": {
         "id": "atlas",
         "metric": "",
@@ -113,9 +110,9 @@
       },
       "sources": [
         {
-          "url": "https://videos.databrew.co.kr/#atlas-009-sgp",
-          "observed_at": "2026-12-21",
-          "evidence": "싱가포르 수출액이 GDP보다 큰 이유는?"
+          "url": "https://videos.databrew.co.kr/#atlas-010-cri",
+          "observed_at": "2026-12-22",
+          "evidence": "코스타리카는 바나나보다 뭘 더 많이 팔까?"
         }
       ]
     },
@@ -132,8 +129,8 @@
         "rotation": 5
       },
       "source_url": "https://ranked.databrew.co.kr/",
-      "headline": "한국은 아직도 오래 일하는 나라일까?",
-      "deck": "국뽕의 과학 · 2026-12-20 발행 영상",
+      "headline": "한국 병원엔 병상이 얼마나 많을까?",
+      "deck": "국뽕의 과학 · 2026-12-22 발행 영상",
       "featured": {
         "id": "ranked",
         "metric": "",
@@ -142,25 +139,54 @@
       },
       "sources": [
         {
-          "url": "https://videos.databrew.co.kr/#ranked-005",
-          "observed_at": "2026-12-20",
-          "evidence": "한국은 아직도 오래 일하는 나라일까?"
+          "url": "https://videos.databrew.co.kr/#ranked-007",
+          "observed_at": "2026-12-22",
+          "evidence": "한국 병원엔 병상이 얼마나 많을까?"
+        }
+      ]
+    },
+    {
+      "pick": 0,
+      "id": "fx",
+      "score": 30,
+      "scores": {
+        "launch": 0,
+        "timeliness": 0,
+        "update": 25,
+        "event": 0,
+        "interest": 0,
+        "rotation": 5
+      },
+      "source_url": "https://fx.databrew.co.kr/",
+      "headline": "FX워치 · 30일 후 원·달러 80% 예측구간",
+      "deck": "2027.01.21 전망 · 모델 P · 2026-12-22 기준. 독자 모형 추정치입니다.",
+      "featured": {
+        "id": "fx",
+        "metric": "1,292.97–1,382.94원",
+        "metric_label": "30일 후 원·달러 80% 예측구간",
+        "detail": "2026-12-22 기준 · P"
+      },
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/raspos/fx-odds/main/data/live_forecasts.csv",
+          "observed_at": "2026-12-22",
+          "evidence": "30일 후 원·달러 80% 예측구간: 1,292.97–1,382.94원 · 2026-12-22 기준 · P"
         }
       ]
     }
   ],
   "mags": [
     "atlas",
+    "fx",
     "ranked"
   ],
   "video_ids": [
-    "atlas-009-sgp",
-    "ranked-005",
-    "atlas-008-mng"
+    "ranked-007",
+    "atlas-010-cri",
+    "ranked-006"
   ],
   "not_reviewed": [
     "bok",
-    "fx",
     "debt",
     "pay",
     "gaemi",
@@ -179,6 +205,7 @@
     "xi",
     "baseball",
     "major",
+    "construction",
     "ramen",
     "parcel",
     "50k",
