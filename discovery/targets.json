@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "scope": "Hub source domains plus independently identified apt and ku; discovery candidates, not verified complete ADMIN inventory. Audit does not change publication settings.",
+  "targets": [
+    {
+      "url": "https://50k.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://apt.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://atlas.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://balchik.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://baseball.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://bibigo.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://bok.databrew.co.kr/",
+      "publication": "review"
+    },
+    {
+      "url": "https://chip.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://construction.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://debt.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://ewar.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://fx.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://gaemi.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://governor.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://hacking.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://hongdam.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://honmaek.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://ku.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://lee.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://leegpt.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://leex.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://major.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://mlb.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://newsroom.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://nobel.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://parcel.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://pay.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://people.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://personnel.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://politube.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://ramen.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://ranked.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://reconstruction.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://records.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://scorecard.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://seyoung.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://son7.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://survival.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://univ-atlas.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://videos.databrew.co.kr/",
+      "publication": "public_candidate"
+    },
+    {
+      "url": "https://xi.databrew.co.kr/",
+      "publication": "public_candidate"
+    }
+  ]
+}
