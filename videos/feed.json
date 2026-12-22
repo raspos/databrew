@@ -1,6 +1,33 @@
 {
   "items": [
     {
+      "seriesId": "ranked",
+      "seriesName": "국뽕의 과학",
+      "contentId": "ranked-007",
+      "episode": "007",
+      "title": "한국 병원엔 병상이 얼마나 많을까?",
+      "subtitle": "인구 대비 병상 수",
+      "countryCode": "KOR",
+      "country": "대한민국",
+      "publishedAt": "2026-12-22",
+      "duration": 63,
+      "videoUrl": "media/ranked_007_hospital_beds.mp4",
+      "thumbnailUrl": "media/ranked_007_hospital_beds.jpg",
+      "captionsUrl": "media/ranked_007_hospital_beds.vtt",
+      "allowDownload": true,
+      "relatedUrl": "https://ranked.databrew.co.kr/",
+      "relatedLabel": "국뽕의 과학 바로가기",
+      "relatedProjectId": "korea-ranked",
+      "status": "published",
+      "en": {
+        "seriesName": "Korea, Ranked. (Korean)",
+        "title": "How many hospital beds does South Korea have?",
+        "subtitle": "Hospital beds per 1,000 people",
+        "country": "South Korea",
+        "relatedLabel": "Explore Korea, Ranked."
+      }
+    },
+    {
       "seriesId": "atlas",
       "seriesName": "어른들의 사회과부도",
       "contentId": "atlas-010-cri",
@@ -188,33 +215,6 @@
       "allowDownload": true,
       "status": "published",
       "publishedAt": "2026-12-19"
-    },
-    {
-      "seriesId": "ranked",
-      "seriesName": "국뽕의 과학",
-      "contentId": "ranked-003",
-      "episode": "003",
-      "title": "한국 경제는 어느 나라와 크기가 비슷할까?",
-      "subtitle": "명목 GDP",
-      "countryCode": "KOR",
-      "country": "대한민국",
-      "publishedAt": "2026-12-18",
-      "duration": 65,
-      "videoUrl": "media/ranked_003_gdp.mp4",
-      "thumbnailUrl": "media/ranked_003_gdp.jpg",
-      "captionsUrl": "media/ranked_003_gdp.vtt",
-      "allowDownload": true,
-      "relatedUrl": "https://ranked.databrew.co.kr/",
-      "relatedLabel": "국뽕의 과학 바로가기",
-      "relatedProjectId": "korea-ranked",
-      "status": "published",
-      "en": {
-        "seriesName": "Korea, Ranked. (Korean)",
-        "title": "Which economies are closest in size to South Korea’s?",
-        "subtitle": "Nominal GDP",
-        "country": "South Korea",
-        "relatedLabel": "Explore Korea, Ranked."
-      }
     }
   ],
   "older": "feed-2.json"
