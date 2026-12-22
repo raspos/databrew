@@ -1,0 +1,28 @@
+name: Discovery audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['discovery/audit.py', 'discovery/targets.json', '.github/workflows/discovery-audit.yml']
+  schedule:
+    - cron: '37 0 * * 1'
+permissions:
+  contents: read
+concurrency:
+  group: discovery-audit
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate parser
+        run: python3 discovery/audit.py --self-test
+      - name: Audit registered public site candidates
+        run: python3 discovery/audit.py --output discovery-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: discovery-report
+          path: discovery-report.json
+          retention-days: 7
