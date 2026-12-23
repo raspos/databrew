@@ -12,21 +12,21 @@
   },
   "source_url": "https://lee.databrew.co.kr/",
   "headline": "이현중 WATCH · 시즌 투웨이 계약 확률",
-  "deck": "모형 추정 · 전일 대비 −0.63%p · 2026-12-22 기준. 독자 모형 추정치입니다.",
+  "deck": "모형 추정 · 전일 대비 −0.55%p · 2026-12-23 기준. 독자 모형 추정치입니다.",
   "featured": {
     "id": "lee",
-    "metric": "22.83%",
+    "metric": "22.28%",
     "metric_label": "시즌 투웨이 계약 확률",
-    "detail": "2026-12-22 기준 · M2"
+    "detail": "2026-12-23 기준 · M2"
   },
   "sources": [
     {
       "url": "https://raw.githubusercontent.com/raspos/lee_watch/main/web/public/data/latest.json",
-      "observed_at": "2026-12-22",
-      "evidence": "시즌 투웨이 계약 확률: 22.83% · 2026-12-22 기준 · M2"
+      "observed_at": "2026-12-23",
+      "evidence": "시즌 투웨이 계약 확률: 22.28% · 2026-12-23 기준 · M2"
     }
   ],
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "history": [
     {
       "date": "2026-12-18",
@@ -62,6 +62,13 @@
       "headline": "이현중 WATCH · 시즌 투웨이 계약 확률",
       "score": 55,
       "source_url": "https://lee.databrew.co.kr/"
+    },
+    {
+      "date": "2026-12-23",
+      "id": "lee",
+      "headline": "이현중 WATCH · 시즌 투웨이 계약 확률",
+      "score": 55,
+      "source_url": "https://lee.databrew.co.kr/"
     }
   ],
   "candidates": [
@@ -79,18 +86,18 @@
       },
       "source_url": "https://lee.databrew.co.kr/",
       "headline": "이현중 WATCH · 시즌 투웨이 계약 확률",
-      "deck": "모형 추정 · 전일 대비 −0.63%p · 2026-12-22 기준. 독자 모형 추정치입니다.",
+      "deck": "모형 추정 · 전일 대비 −0.55%p · 2026-12-23 기준. 독자 모형 추정치입니다.",
       "featured": {
         "id": "lee",
-        "metric": "22.83%",
+        "metric": "22.28%",
         "metric_label": "시즌 투웨이 계약 확률",
-        "detail": "2026-12-22 기준 · M2"
+        "detail": "2026-12-23 기준 · M2"
       },
       "sources": [
         {
           "url": "https://raw.githubusercontent.com/raspos/lee_watch/main/web/public/data/latest.json",
-          "observed_at": "2026-12-22",
-          "evidence": "시즌 투웨이 계약 확률: 22.83% · 2026-12-22 기준 · M2"
+          "observed_at": "2026-12-23",
+          "evidence": "시즌 투웨이 계약 확률: 22.28% · 2026-12-23 기준 · M2"
         }
       ]
     },
@@ -107,8 +114,8 @@
         "rotation": 5
       },
       "source_url": "https://atlas.databrew.co.kr/",
-      "headline": "코스타리카는 바나나보다 뭘 더 많이 팔까?",
-      "deck": "어른들의 사회과부도 · 2026-12-22 발행 영상",
+      "headline": "모로코에서 만든 자동차는 어디로 갈까?",
+      "deck": "어른들의 사회과부도 · 2026-12-23 발행 영상",
       "featured": {
         "id": "atlas",
         "metric": "",
@@ -117,9 +124,9 @@
       },
       "sources": [
         {
-          "url": "https://videos.databrew.co.kr/#atlas-010-cri",
-          "observed_at": "2026-12-22",
-          "evidence": "코스타리카는 바나나보다 뭘 더 많이 팔까?"
+          "url": "https://videos.databrew.co.kr/#atlas-011-mar",
+          "observed_at": "2026-12-23",
+          "evidence": "모로코에서 만든 자동차는 어디로 갈까?"
         }
       ]
     },
@@ -166,18 +173,18 @@
       },
       "source_url": "https://fx.databrew.co.kr/",
       "headline": "FX워치 · 30일 후 원·달러 80% 예측구간",
-      "deck": "2027.01.21 전망 · 모델 P · 2026-12-22 기준. 독자 모형 추정치입니다.",
+      "deck": "2027.01.22 전망 · 모델 P · 2026-12-23 기준. 독자 모형 추정치입니다.",
       "featured": {
         "id": "fx",
-        "metric": "1,292.97–1,382.94원",
+        "metric": "1,293.03–1,383.71원",
         "metric_label": "30일 후 원·달러 80% 예측구간",
-        "detail": "2026-12-22 기준 · P"
+        "detail": "2026-12-23 기준 · P"
       },
       "sources": [
         {
           "url": "https://raw.githubusercontent.com/raspos/fx-odds/main/data/live_forecasts.csv",
-          "observed_at": "2026-12-22",
-          "evidence": "30일 후 원·달러 80% 예측구간: 1,292.97–1,382.94원 · 2026-12-22 기준 · P"
+          "observed_at": "2026-12-23",
+          "evidence": "30일 후 원·달러 80% 예측구간: 1,293.03–1,383.71원 · 2026-12-23 기준 · P"
         }
       ]
     }
@@ -188,9 +195,9 @@
     "ranked"
   ],
   "video_ids": [
+    "atlas-011-mar",
     "ranked-007",
-    "atlas-010-cri",
-    "ranked-006"
+    "atlas-010-cri"
   ],
   "not_reviewed": [
     "bok",

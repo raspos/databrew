@@ -269,30 +269,30 @@
     "source_url": "https://raw.githubusercontent.com/raspos/lee_watch/main/web/public/data/latest.json",
     "status": "ok",
     "unit": "%",
-    "updated_at": "2026-12-22T23:32:22.607043+00:00",
+    "updated_at": "2026-12-23T18:15:01.182594+00:00",
     "value": "22.28"
   },
   "leegpt": {
-    "as_of": "2026-12-22",
-    "brief": "254건 중 78건 · 전주 대비 +17.7%p",
-    "desc": "직전 7일 13.0%, 최근 7일 30.7%",
+    "as_of": "2026-12-23",
+    "brief": "173건 중 31건 · 전주 대비 −9.4%p",
+    "desc": "직전 7일 27.3%, 최근 7일 17.9%",
     "model": "7일 공개 발언 분절 비중",
-    "note": "주간 발언 254건 중 78건 · 전주 대비 +17.7%p",
+    "note": "주간 발언 173건 중 31건 · 전주 대비 −9.4%p",
     "series": [
-      13.0,
-      30.7
+      27.3,
+      17.9
     ],
     "source_url": "https://leegpt.databrew.co.kr/data/signal.json",
-    "stamp": "12.16–12.22",
+    "stamp": "12.17–12.23",
     "status": "ok",
     "ticks": [
       "직전 7일",
       "최근 7일"
     ],
     "unit": "%",
-    "updated_at": "2026-12-23T06:53:12+09:00",
+    "updated_at": "2026-12-24T06:54:28+09:00",
     "updated_at_basis": "hub_sync",
-    "value": "30.7"
+    "value": "17.9"
   },
   "parcel": {
     "as_of": "2025-12-31",
