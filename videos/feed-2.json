@@ -1,6 +1,33 @@
 {
   "items": [
     {
+      "seriesId": "atlas",
+      "seriesName": "어른들의 사회과부도",
+      "contentId": "atlas-007-phl",
+      "episode": "007",
+      "title": "필리핀으로 들어온 396억 달러, 누가 보냈을까?",
+      "subtitle": "이 나라는 뭘로 돈 벌까?",
+      "countryCode": "PHL",
+      "country": "필리핀",
+      "relatedUrl": "https://atlas.databrew.co.kr/",
+      "relatedLabel": "사회과부도 바로가기",
+      "relatedProjectId": "sahoegwabudo",
+      "en": {
+        "seriesName": "The World Atlas for Adults (Korean)",
+        "title": "Who sent nearly $40 billion to the Philippines?",
+        "subtitle": "How does this country make money?",
+        "country": "The Philippines",
+        "relatedLabel": "Explore the atlas"
+      },
+      "duration": 63,
+      "videoUrl": "media/atlas_007_phl.mp4",
+      "thumbnailUrl": "media/atlas_007_phl.webp",
+      "captionsUrl": "media/atlas_007_phl.vtt",
+      "allowDownload": true,
+      "status": "published",
+      "publishedAt": "2026-12-19"
+    },
+    {
       "seriesId": "ranked",
       "seriesName": "국뽕의 과학",
       "contentId": "ranked-003",
@@ -188,33 +215,6 @@
       "allowDownload": true,
       "status": "published",
       "publishedAt": "2026-12-15"
-    },
-    {
-      "seriesId": "atlas",
-      "seriesName": "어른들의 사회과부도",
-      "contentId": "atlas-002-irl",
-      "episode": "002",
-      "title": "맥주의 나라 아일랜드, 진짜 돈벌이는 약과 소프트웨어",
-      "subtitle": "이 나라는 뭘로 돈 벌까?",
-      "countryCode": "IRL",
-      "country": "아일랜드",
-      "relatedUrl": "https://atlas.databrew.co.kr/",
-      "relatedLabel": "사회과부도 바로가기",
-      "relatedProjectId": "sahoegwabudo",
-      "en": {
-        "seriesName": "The World Atlas for Adults (Korean)",
-        "title": "Beyond beer, Ireland earns from medicines and software",
-        "subtitle": "How does this country make money?",
-        "country": "Ireland",
-        "relatedLabel": "Explore the atlas"
-      },
-      "duration": 76,
-      "videoUrl": "media/atlas_002_ireland.mp4",
-      "thumbnailUrl": "media/atlas_002_ireland.webp",
-      "captionsUrl": "media/atlas_002_ireland.vtt",
-      "allowDownload": true,
-      "status": "published",
-      "publishedAt": "2026-12-14"
     }
   ],
   "older": "feed-3.json"
