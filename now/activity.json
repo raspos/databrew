@@ -2,6 +2,19 @@
   "schema_version": 3,
   "projects": [
     {
+      "id": "construction-wars",
+      "name": "건설삼국지",
+      "description": "우리 동네 아파트를 가장 많이 지은 건설사는 어디일까?",
+      "series": "archive",
+      "project_url": "https://databrew.co.kr/projects/construction-wars/",
+      "url": "https://databrew.co.kr/projects/construction-wars/",
+      "thumbnail": "../thumbs/magazine/construction-wars.webp",
+      "paused": false,
+      "story": "우리 동네 아파트를 가장 많이 지은 건설사는 어디일까. 건설삼국지는 수도권 9,634개 단지, 약 606만 가구를 시공사별로 지도에 표시합니다. 전체 준공 실적과 최근 10년을 비교하고 두 건설사의 지역별 맞대결도 살펴봅니다.",
+      "first_seen": null,
+      "is_new": false
+    },
+    {
       "id": "bokwatch",
       "name": "BOK워치",
       "description": "다음 금통위에서 금리는 어떻게 결정될까?",
