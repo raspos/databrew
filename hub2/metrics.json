@@ -159,12 +159,11 @@
     "value": "1,293.38–1,384.57"
   },
   "gaemi": {
-    "as_of": "2026-12-23",
-    "desc": "12.08~12.23 개인 순매수 강도 상위 50종목 지수",
+    "as_of": "2026-12-24",
+    "desc": "12.09~12.24 개인 순매수 강도 상위 50종목 지수",
     "model": "GAEMI 50 PURE",
-    "note": "GAEMI 50 PURE · 전일 대비 +0.17%",
+    "note": "GAEMI 50 PURE · 전일 대비 −0.54%",
     "series": [
-      866.63,
       858.8,
       870.99,
       841.26,
@@ -175,18 +174,19 @@
       857.95,
       875.17,
       858.98,
-      860.41
+      860.41,
+      855.75
     ],
     "source_url": "https://raw.githubusercontent.com/raspos/gaemi-index/main/data/index_summary.json",
-    "stamp": "12.23 잠정",
+    "stamp": "12.24 잠정",
     "status": "ok",
     "ticks": [
-      "12.08",
-      "12.23"
+      "12.09",
+      "12.24"
     ],
     "unit": "pt",
-    "updated_at": "2026-12-24T00:35:13+09:00",
-    "value": "860.41"
+    "updated_at": "2026-12-24T12:27:56+09:00",
+    "value": "855.75"
   },
   "hacking": {
     "as_of": "2026-12-24",
