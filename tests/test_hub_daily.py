@@ -81,6 +81,47 @@ class HubDailyTests(unittest.TestCase):
         css=(ROOT/'hub2/home.css').read_text(encoding='utf-8')
         self.assertIn('aspect-ratio:1380/888',css)
 
+    def test_compact_cards_preserve_svg_and_copy(self):
+        from html.parser import HTMLParser
+        class CompactParser(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.active=None
+                self.cards=[]
+                self.svg=0
+            def handle_starttag(self,tag,attrs):
+                attrs=dict(attrs)
+                if tag=='a' and attrs.get('class')=='compact-pick':
+                    self.active=[]
+                    self.svg=0
+                if self.active is not None:
+                    self.active.append(tag)
+                    if tag=='svg':self.svg+=1
+                    if tag=='p' and self.svg:raise AssertionError('Paragraph inside SVG')
+            def handle_endtag(self,tag):
+                if self.active is None:return
+                if tag=='svg':self.svg-=1
+                if tag=='a':
+                    if self.svg!=0:raise AssertionError('Unclosed SVG in compact card')
+                    self.cards.append(self.active)
+                    self.active=None
+        parser=CompactParser()
+        parser.feed((ROOT/'index.html').read_text(encoding='utf-8'))
+        self.assertEqual(len(parser.cards),4)
+        for card in parser.cards:
+            for tag in ('img','h3','p','svg'):self.assertEqual(card.count(tag),1)
+            self.assertEqual(card.count('path'),2)
+
+    def test_video_fallback_follows_latest_public_feed(self):
+        feed=daily.read(ROOT/'videos/feed.json')
+        day=dt.datetime.now(daily.KST).date()
+        html=(ROOT/'index.html').read_text(encoding='utf-8')
+        latest=daily.latest_video_entries(day,feed)
+        self.assertEqual(len(latest),4)
+        self.assertEqual(html,daily.render_initial_videos(html,day,feed))
+        links=re.findall(r'<a class="video"[^>]*href="https://videos.databrew.co.kr/#([^"]+)"',html)
+        self.assertEqual(links,[v['contentId'] for v in latest]*2)
+
     def test_no_boost_for_future_or_stale_observations(self):
         day = dt.date(2026, 12, 18)
         project = dict(id='example', first_seen='2026-12-19')

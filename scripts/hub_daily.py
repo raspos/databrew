@@ -270,7 +270,7 @@ def render_initial_recommendations(html, item, library, edition):
     def update(match):
         block = match[0]
         def swap_text(text, tag, value):
-            text, n = re.subn(r'(<'+tag+r'[^>]*>).*?(</'+tag+r'>)', lambda m:m[1]+escape(value)+m[2], text,count=1,flags=re.S)
+            text, n = re.subn(r'(<'+tag+r'(?=[\s>])[^>]*>).*?(</'+tag+r'>)', lambda m:m[1]+escape(value)+m[2], text,count=1,flags=re.S)
             if n != 1: raise ValueError('Recommendation text element changed: '+tag)
             return text
         def replace(text, pattern, fn):
@@ -292,6 +292,8 @@ def render_initial_recommendations(html, item, library, edition):
                 text=swap_text(text,'p',data['description'])
                 text=replace(text,r'(<div class="proj-link">).*?(<svg)',lambda m:m[1]+'프로젝트 열기\n'+m[2])
             else:text=swap_text(text,'p',data['headline'])
+            if text.count('<svg')!=text.count('</svg>') or not re.search(r'<p(?:\s[^>]*)?>[^<]*</p>',text):
+                raise ValueError('Invalid recommendation markup: '+data['id'])
             return text
         block=replace(block,r'<article class="long-pick"[^>]*>.*?</article>',lambda m:card(m,cards[0],True))
         i=iter(cards[1:3])
@@ -309,6 +311,56 @@ def render_initial_recommendations(html, item, library, edition):
     if n!=2:raise ValueError('Expected desktop and mobile recommendation sections')
     return html
 
+def latest_video_entries(day, feed):
+    """The same public newest-first strip used by feeds.js, not the feature shortlist."""
+    valid=[]
+    for v in feed.get('items',[]):
+        if (v.get('status')!='published' or age(day,v.get('publishedAt')) is None
+            or age(day,v.get('publishedAt'))<0 or not re.fullmatch(r'[a-z0-9][a-z0-9_-]*',v.get('contentId',''))
+            or not v.get('seriesName') or not v.get('title')
+            or type(v.get('duration')) is not int or v['duration']<=0
+            or not v.get('videoUrl') or not re.fullmatch(r'media/[a-zA-Z0-9_-]+\.(?:webp|png|jpg)',v.get('thumbnailUrl',''))):
+            continue
+        if (ROOT/'videos'/v['thumbnailUrl']).is_file():
+            valid.append(v)
+    return sorted(valid,key=lambda v:v['publishedAt'],reverse=True)[:4]
+
+def video_hook(v):
+    clean=lambda x:' '.join(str(x or '').split())
+    if clean(v.get('hubCoverText')):return clean(v['hubCoverText'])[:36]
+    number=re.search(r'[\d,.]+\s*(?:억\s*달러|조\s*원|억\s*원|만\s*명|대|㎞|%|위)',v['title'])
+    if number:return number[0]
+    if v.get('seriesId')=='ranked' and clean(v.get('subtitle')):return clean(v['subtitle'])[:28]
+    hooks={'atlas-006-nor':'석유 수익','atlas-005-nld':'농산물 수출','atlas-003-isl':'알루미늄'}
+    return hooks.get(v['contentId']) or clean(v.get('country')) or clean(v.get('subtitle'))[:24] or clean(v['seriesName'])
+
+def render_initial_videos(html, day, feed):
+    """Keep both no-JS/failure fallbacks current without touching the video layout."""
+    entries=latest_video_entries(day,feed)
+    if len(entries)<4:return html
+    def attr(tag,name,value):
+        tag=re.sub(r' '+name+r'="[^"]*"','',tag)
+        return tag[:-1]+' '+name+'="'+escape(str(value),quote=True)+'">'
+    def replace(text,pattern,fn):
+        text,n=re.subn(pattern,fn,text,count=1,flags=re.S)
+        if n!=1:raise ValueError('Video markup changed: '+pattern)
+        return text
+    def render(m,v):
+        text=m[0]
+        text=replace(text,r'<a class="video"[^>]*>',lambda m:attr(attr(m[0],'href','https://videos.databrew.co.kr/#'+v['contentId']),'aria-label',v['title']))
+        text=replace(text,r'<div class="poster editorial-poster"[^>]*>',lambda m:attr(m[0],'data-series',v['seriesId']))
+        text=replace(text,r'(<div class="poster-copy"[^>]*><span>).*?(</span><b>).*?(</b>)',
+                     lambda m:m[1]+escape('사회과부도' if v['seriesId']=='atlas' else v['seriesName'])+m[2]+escape(video_hook(v))+m[3])
+        text=replace(text,r'<img\b[^>]*>',lambda m:attr(m[0],'src','videos/'+v['thumbnailUrl']))
+        text=replace(text,r'(<div class="duration mono">).*?(</div>)',lambda m:m[1]+f"{v['duration']//60:02d}:{v['duration']%60:02d}"+m[2])
+        text=replace(text,r'(<div class="cliptext"><strong>).*?(</strong><h3>).*?(</h3>)',
+                     lambda m:m[1]+escape(v['seriesName'])+m[2]+escape(v['title'])+m[3])
+        return text
+    items=iter(entries*2)
+    html,n=re.subn(r'<a class="video"[^>]*>.*?</a>',lambda m:render(m,next(items)),html,flags=re.S)
+    if n!=8:raise ValueError('Expected four video cards on each layout')
+    return html
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--reselect', action='store_true', help='Correct the current edition without duplicating history')
@@ -320,6 +372,7 @@ if __name__ == '__main__':
     library, edition = read(HUB/'library.json'), read(HUB/'edition.json')
     rendered = render_initial_lead(original, item, library, edition)
     rendered = render_initial_recommendations(rendered, item, library, edition)
+    rendered = render_initial_videos(rendered, dt.datetime.now(KST).date(), read(ROOT/'videos/feed.json'))
     if rendered != original:
         index.write_text(rendered, encoding='utf-8')
     (HUB/'daily.json').write_text(json.dumps(item,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

@@ -141,8 +141,13 @@ function apply(root,library,preserveInitialLead=false){
      if(main){one('h4',element).textContent=card.headline;one('p',element).textContent=card.description;one('.proj-link',element).firstChild.textContent='프로젝트 열기';}
      else one('p',element).textContent=card.headline;
    };
-   updateCard(el('.long-pick'),cards[0],true);
-   all('.compact-pick',root).forEach((c,i)=>updateCard(c,cards[i+1],false));
+   const main=el('.long-pick'), compact=all('.compact-pick',root);
+   const complete=(c,selectors)=>c&&selectors.every(sel=>one(sel,c));
+   const shared=['img','.series-line b','.series-line span','h3','p'];
+   if(compact.length===2&&complete(main,[...shared,'.long-main','h4','.proj-link'])&&compact.every(c=>complete(c,shared))){
+     updateCard(main,cards[0],true);
+     compact.forEach((c,i)=>updateCard(c,cards[i+1],false));
+   }
  }
  all('.magazine',root).forEach((a,i)=>{
   let key=cards.length===6?cards[i+3].id:edition.mags[i];
@@ -178,10 +183,12 @@ async function start(){
  };
  // On a failed edition fetch, leave the published first-render lead intact.
  const preserveInitialLead=!preview&&(!base||(base.auto&&!daily));
- if(library)boards.forEach(root=>apply(root,library,preserveInitialLead));
- if(data)all('[data-metric-id]').forEach(el=>{const v=data[el.dataset.metricId];if(!v?.value||!v.as_of)return;one('b',el).textContent=v.value+(v.unit||'');one('span',el).textContent=v.label+' · '+v.as_of.slice(5).replace('-','.')+' 기준'+(v.status==='ok'?'':' · 갱신 지연');});
- if(window.dbFeeds)boards.forEach(b=>window.dbFeeds(b,edition));
- if(window.dbWatch)window.dbWatch(data||{},edition);
+ // Independent modules must not block the public feeds if a card fails.
+ const safely=(name,fn)=>{try{fn()}catch(error){console.error('databrew '+name,error)}};
+ if(library)boards.forEach(root=>safely('edition',()=>apply(root,library,preserveInitialLead)));
+ if(window.dbFeeds)boards.forEach(b=>safely('feeds',()=>window.dbFeeds(b,edition)));
+ if(data)all('[data-metric-id]').forEach(el=>safely('metric',()=>{const v=data[el.dataset.metricId];if(!v?.value||!v.as_of)return;one('b',el).textContent=v.value+(v.unit||'');one('span',el).textContent=v.label+' · '+v.as_of.slice(5).replace('-','.')+' 기준'+(v.status==='ok'?'':' · 갱신 지연');}));
+ if(window.dbWatch)safely('watch',()=>window.dbWatch(data||{},edition));
 }
 start();
 })();
