@@ -22,10 +22,9 @@
     "value": "2.56"
   },
   "bok": {
-    "as_of": "2026-12-22",
-    "comparison_change": 3.35,
+    "as_of": "2026-12-23",
+    "comparison_change": 1.23,
     "data": [
-      59.41,
       63.72,
       68.98,
       67.59,
@@ -35,19 +34,19 @@
       80.08,
       79.46,
       79.15,
-      82.5
+      82.5,
+      83.73
     ],
     "dates": [
-      "12.04",
-      "12.22"
+      "12.07",
+      "12.23"
     ],
     "label": "1.14 금통위 동결 확률",
     "meeting": "2027-01-14",
-    "meta": "종합 예측 M5 · 12.22 기준",
+    "meta": "종합 예측 M5 · 12.23 기준",
     "model": "M5",
     "note": "2027.01.14 금통위 · 종합 예측 M5",
     "observation_dates": [
-      "2026-12-04",
       "2026-12-07",
       "2026-12-09",
       "2026-12-10",
@@ -57,28 +56,29 @@
       "2026-12-17",
       "2026-12-18",
       "2026-12-21",
-      "2026-12-22"
+      "2026-12-22",
+      "2026-12-23"
     ],
     "source_url": "https://raw.githubusercontent.com/raspos/bokwatch/main/site/data/awm.json",
     "status": "ok",
     "unit": "%",
-    "updated_at": "2026-12-23T14:17+09:00",
-    "value": "82.50"
+    "updated_at": "2026-12-24T08:56+09:00",
+    "value": "83.73"
   },
   "debt": {
-    "as_of": "2026-12-18",
+    "as_of": "2026-12-23",
     "brief": "1년 내 만기 · 금리 유지 가정",
     "desc": "금리별 연 이자 증가액 가정, 억 달러",
     "model": "10년물 일괄 차환",
-    "note": "1년 내 만기 국채 · 12.18 금리 유지 가정",
+    "note": "1년 내 만기 국채 · 12.23 금리 유지 가정",
     "principal_as_of": "2026-11-30",
     "series": [
-      407,
-      1470,
-      2532
+      460,
+      1523,
+      2585
     ],
     "source_url": "https://debt.databrew.co.kr/data/refi_advanced.json",
-    "stamp": "12.18 금리",
+    "stamp": "12.23 금리",
     "status": "ok",
     "ticks": [
       "−1%p",
@@ -86,9 +86,9 @@
       "+1%p"
     ],
     "unit": "억 달러",
-    "updated_at": "2026-12-21T16:09:34+09:00",
+    "updated_at": "2026-12-24T10:15:03+09:00",
     "updated_at_basis": "hub_sync",
-    "value": "+1,470"
+    "value": "+1,523"
   },
   "ewar": {
     "as_of": "2026-11-10",
@@ -159,14 +159,11 @@
     "value": "1,293.03–1,383.71"
   },
   "gaemi": {
-    "as_of": "2026-12-18",
-    "desc": "12.03~12.18 개인 순매수 강도 상위 50종목 지수",
+    "as_of": "2026-12-23",
+    "desc": "12.08~12.23 개인 순매수 강도 상위 50종목 지수",
     "model": "GAEMI 50 PURE",
-    "note": "GAEMI 50 PURE · 전일 대비 +0.45%",
+    "note": "GAEMI 50 PURE · 전일 대비 +0.17%",
     "series": [
-      892.87,
-      838.63,
-      839.27,
       866.63,
       858.8,
       870.99,
@@ -175,18 +172,21 @@
       865.93,
       852.04,
       854.07,
-      857.95
+      857.95,
+      875.17,
+      858.98,
+      860.41
     ],
     "source_url": "https://raw.githubusercontent.com/raspos/gaemi-index/main/data/index_summary.json",
-    "stamp": "12.18 잠정",
+    "stamp": "12.23 잠정",
     "status": "ok",
     "ticks": [
-      "12.03",
-      "12.18"
+      "12.08",
+      "12.23"
     ],
     "unit": "pt",
-    "updated_at": "2026-12-19T21:40:13+09:00",
-    "value": "857.95"
+    "updated_at": "2026-12-24T00:35:13+09:00",
+    "value": "860.41"
   },
   "hacking": {
     "as_of": "2026-12-18",
@@ -269,7 +269,7 @@
     "source_url": "https://raw.githubusercontent.com/raspos/lee_watch/main/web/public/data/latest.json",
     "status": "ok",
     "unit": "%",
-    "updated_at": "2026-12-23T18:15:01.182594+00:00",
+    "updated_at": "2026-12-23T23:29:26.742226+00:00",
     "value": "22.28"
   },
   "leegpt": {
