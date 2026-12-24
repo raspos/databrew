@@ -1,5 +1,32 @@
 [
   {
+    "id": "20261224-financial-hacking",
+    "title": "4대 은행 이어 은행연합회까지…금융권 해킹 사고 93건, 92%가 4분기에 공개",
+    "url": "articles/20261224-financial-hacking/",
+    "outlet": "프로딴짓러",
+    "date": "2026-12-24",
+    "image": "articles/20261224-financial-hacking/cover.jpg",
+    "summary": "은행연합회에서 대출모집인 5만9000명의 정보가 유출됐습니다. Hacking워치의 올해 공개 사고 93건을 월별·업권별로 분석하고 한국은행의 AI 사이버 위협 경고를 살펴봅니다.",
+    "tag": "Hacking워치",
+    "tagAuto": false,
+    "en": {
+      "title": "All Four Major Banks, Then the Banks' Federation: 93 Financial Cyber Incidents, 92% Disclosed in Q4",
+      "outlet": "databrew",
+      "summary": "Hacking Watch tracks 93 incidents disclosed in 2026, amid warnings about AI-driven cyber risk."
+    },
+    "representative": {
+      "path": "articles/20261224-financial-hacking/cover.jpg",
+      "width": 1600,
+      "height": 900,
+      "credit": "databrew",
+      "rights": "original",
+      "source": "Hacking워치 2026년 12월 24일 공개일 우선 집계 데이터로 제작한 자체 차트",
+      "alt": "올해 공개된 금융권 해킹 사고 93건 중 86건이 4분기에 집중. 1~6월 등록 0건, 7월 2건, 8월 1건, 9월 4건, 10월 30건, 11월 36건, 12월 20건"
+    },
+    "sourceNote": "Hacking워치 2026년 12월 24일 데이터베이스(공개일 우선, 없으면 신고일·인지일·발생일), 연합뉴스 12월 17일·24일 보도, 한국은행 2026년 12월 금융안정보고서(12월 23일). 유출 인원 합계는 공식 확인 또는 복수 출처 확인 사례 중 인원 규모가 파악된 46건의 합산이며 전체 사고 피해 규모가 아닙니다. 공개일 기준 자체 등록 사고로 전체 금융권 발생 통계와는 다릅니다.",
+    "aiNote": "AI와 함께 원고를 다듬고 Hacking워치 원장에서 공개일·업권별 건수를 재집계해 표와 대표 이미지를 제작했습니다."
+  },
+  {
     "id": "20261224-road-to-50k-defense",
     "title": "5만 달러를 찍고 내려온 나라들…한국은 5만 달러를 지킬 수 있을까",
     "url": "articles/20261224-road-to-50k-defense/",
