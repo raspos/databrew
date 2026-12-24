@@ -52,6 +52,35 @@ class HubDailyTests(unittest.TestCase):
         blank = lambda s: re.sub(r'<section class="feature"[^>]*>.*?</section>|<time class="edition-date"[^>]*>.*?</time>', '', s, flags=re.S)
         self.assertEqual(blank(html),blank(rendered))
 
+    def test_daily_recommendations_are_distinct_and_match_first_render(self):
+        current = daily.read(daily.HUB/'daily.json')
+        library = daily.read(daily.HUB/'library.json')
+        edition = daily.read(daily.HUB/'edition.json')
+        cards = current['recommendations']
+        ids = [p['id'] for p in cards]
+        self.assertEqual(len(set(ids)),6)
+        self.assertNotIn(current['id'],ids)
+        self.assertEqual(current['mags'],ids[3:])
+        for card in cards:
+            self.assertIn(card['id'],library['reg'])
+            self.assertTrue((ROOT/card['image']).is_file(),card)
+        html = (ROOT/'index.html').read_text(encoding='utf-8')
+        self.assertEqual(html,daily.render_initial_recommendations(html,current,library,edition))
+        self.assertEqual(html,daily.render_initial_recommendations(html,current,library,dict(edition,auto=False)))
+        if edition.get('auto'):
+            for section in re.findall(r'<section class="inner projects"[^>]*>.*?</section>',html,re.S):
+                for card in cards:
+                    self.assertIn('href="'+card['url']+'"',section)
+
+    def test_video_lead_uses_registered_episode_art(self):
+        library = daily.read(daily.HUB/'library.json')
+        for asset in library.get('video_lead_art',{}).values():
+            self.assertTrue((ROOT/asset['src']).is_file())
+            self.assertTrue(asset['ai_generated'])
+            self.assertTrue(asset['alt'])
+        css=(ROOT/'hub2/home.css').read_text(encoding='utf-8')
+        self.assertIn('aspect-ratio:1380/888',css)
+
     def test_no_boost_for_future_or_stale_observations(self):
         day = dt.date(2026, 12, 18)
         project = dict(id='example', first_seen='2026-12-19')

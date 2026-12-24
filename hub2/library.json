@@ -386,5 +386,14 @@
       "그 외",
       "건"
     ]
-  ]
+  ],
+  "video_lead_art": {
+    "atlas-012-chl": {
+      "src": "hub2/lead/atlas-012-chl.webp",
+      "alt": "칠레 노천 구리 광산과 가정용 구리 전선을 연결한 특집 일러스트",
+      "ai_generated": true,
+      "width": 1536,
+      "height": 1024
+    }
+  }
 }

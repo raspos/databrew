@@ -83,6 +83,60 @@ def choose_lead(options, recent):
             best = alternative
     return best
 
+def recommend(day, library, projects, options, lead_id, history):
+    """Six live, distinct project cards; daily news first, then catalogue rotation."""
+    reg = library['reg']
+    active = {key: projects[meta['img']] for key, meta in reg.items()
+              if key != lead_id and meta['img'] in projects
+              and not projects[meta['img']].get('paused')
+              and projects[meta['img']].get('description')}
+    recent_leads = [h['id'] for h in history[-3:]]
+    recent_cards = {key for h in history[-3:] for key in h.get('recommendations', [])}
+    suppressed = {key for key in active if recent_leads.count(key) >= 2}
+    news = {p['id']: p['score'] for p in options if p['id'] in active}
+    keys = list(active)
+    def priority(key):
+        raw = age(day, active[key].get('first_seen'))
+        new = raw if raw is not None and 0 <= raw < 14 else 999
+        # On ties, rotate by publication day; do not rely on hash randomization.
+        rotation = (keys.index(key) - day.toordinal()) % max(1,len(keys))
+        return (key in suppressed, key not in news, -news.get(key,0),
+                key in recent_cards, new, rotation)
+    pool = sorted(keys, key=priority)
+    chosen = []
+    series = set()
+    # Prioritize different project series, but keep two current-news choices
+    # competitive; recently repeated feature leads are deferred.
+    for key in pool:
+        if key in suppressed or reg[key]['series'] in series:
+            continue
+        chosen.append(key); series.add(reg[key]['series'])
+        if len(chosen) == 6: break
+    for key in pool:
+        if len(chosen) == 6: break
+        if key not in chosen: chosen.append(key)
+    if len(chosen) != 6:
+        raise ValueError('Insufficient registered recommendation projects')
+    result = []
+    categories = {'ATLAS':'데이터·비교','WATCH':'데이터 추적','SPORTS':'스포츠 기록',
+                  'CRAFT':'시뮬레이션','WATCHDOG':'검증·기록','LAB':'데이터 실험'}
+    for key in chosen:
+        meta, project = reg[key], active[key]
+        thumb = 'thumbs/' + meta['img'] + '.webp'
+        art = meta.get('lead_art') or {}
+        if art.get('src') and (ROOT/art['src']).is_file():
+            thumb = art['src']
+        elif key == 'mlb' and (ROOT/'hub2/park.webp').is_file():
+            thumb = 'hub2/park.webp'
+        elif not (ROOT/thumb).is_file():
+            thumb = 'thumbs/magazine/' + meta['img'] + '.webp'
+        result.append(dict(id=key,title=meta['title'],series=meta['series'],
+                           category=categories.get(meta['series'],'데이터 프로젝트'),
+                           headline=re.split(r'(?<=[.!?])\s+',project['description'],maxsplit=1)[0],
+                           description=project.get('story') or project['description'],
+                           url=meta['url'],image=thumb))
+    return result
+
 def make(day, reselect=False):
     lib = read(HUB / "library.json")
     metrics = read(HUB / 'metrics.json')
@@ -94,7 +148,10 @@ def make(day, reselect=False):
         return previous
     history = previous.get("history",[])
     if 'date' in previous and previous['date'] != day.isoformat():
-        history = (history + [{k:previous[k] for k in ('date','id','headline','score','source_url')}])[-30:]
+        archived = {k:previous[k] for k in ('date','id','headline','score','source_url')}
+        if previous.get('recommendations'):
+            archived['recommendations'] = [p['id'] for p in previous['recommendations']]
+        history = (history + [archived])[-30:]
     recent = [h['id'] for h in history[-3:]]
     options = []
     for pid, meta in lib['reg'].items():
@@ -110,6 +167,7 @@ def make(day, reselect=False):
         matching = next((i for i,f in enumerate(lib['features']) if f[0]==pid),None)
         confirmed = meter.get('status')=='ok' and fresh(day,meter.get('as_of'),2) and meter.get('value') and meter.get('label')
         evidence = []
+        lead_art = None
         if confirmed:
             metric = meter['value']+meter.get('unit','')
             label = meter['label']
@@ -125,7 +183,8 @@ def make(day, reselect=False):
             metric=label=detail=''
             evidence.append(dict(url='https://databrew.co.kr/'+item['url'].lstrip('/') if not item['url'].startswith('https://') else item['url'],observed_at=item['date'],evidence=item['title']))
         elif clips:
-            item=clips[0];headline=item['title'];deck=f"{item['seriesName']} · {item['publishedAt']} 발행 영상"
+            item=max(clips,key=lambda v:v['publishedAt']);headline=item['title'];deck=f"{item['seriesName']} · {item['publishedAt']} 발행 영상"
+            lead_art=lib.get('video_lead_art',{}).get(item['contentId'])
             metric=label=detail=''
             evidence.append(dict(url='https://videos.databrew.co.kr/#'+item['contentId'],observed_at=item['publishedAt'],evidence=item['title']))
         elif values['launch']:
@@ -136,22 +195,16 @@ def make(day, reselect=False):
         if values['event']:
             evidence.append(dict(url=meter.get('source_url') or meta['url'],observed_at=meter['as_of'],evidence=' / '.join(events(day,pid,meter))))
         feature=dict(id=pid,metric=metric,metric_label=label,detail=detail)
+        if lead_art: feature['lead_art']=lead_art
         options.append(dict(pick=matching if matching is not None else 0,id=pid,score=total,scores=values,
                             source_url=meta['url'],headline=headline,deck=deck,featured=feature,sources=evidence))
     if len(options)<3 or max((p['score'] for p in options),default=0)<15:
         if previous: return previous
         raise ValueError('Insufficient verified candidates; keep previous edition')
     best=choose_lead(options, recent)
-    others=[p for p in options if p['id'] != best['id']]
-    mags=[];series={lib['reg'][best['id']]['series']}
-    for p in others:
-        group=lib['reg'][p['id']]['series']
-        if group not in series: mags.append(p['id']);series.add(group)
-        if len(mags)==3:break
-    for p in others:
-        if len(mags)==3:break
-        if p['id'] not in mags:mags.append(p['id'])
-    return dict(best,date=day.isoformat(),history=history,candidates=options,mags=mags,
+    recommendations = recommend(day, lib, projects, options, best['id'], history)
+    return dict(best,date=day.isoformat(),history=history,candidates=options,
+                recommendations=recommendations,mags=[p['id'] for p in recommendations[3:]],
                 video_ids=select_videos(day,videos),
                 not_reviewed=[pid for pid in lib['reg'] if pid not in {p['id'] for p in options}])
 
@@ -163,7 +216,7 @@ def render_initial_lead(html, item, library, edition):
     project = library['reg'][lead['id']]
     headline = item['headline'][:90].strip()
     deck = item['deck'][:240].strip()
-    asset = project.get('lead_art') or {}
+    asset = lead.get('lead_art') or project.get('lead_art') or {}
     dedicated = bool(re.fullmatch(r'hub2/lead/[a-z0-9_-]+\.webp', asset.get('src', '')))
     art = asset['src'] if dedicated else ('hub2/park.webp' if lead['id'] == 'mlb' else 'thumbs/magazine/' + project['img'] + '.webp')
     alt = (asset.get('alt') or project['title']+' 특집 일러스트') if dedicated else ('다저스 유니폼을 입은 박찬호와 야구장 일러스트' if lead['id'] == 'mlb' else project['title']+' 프로젝트 대표 이미지')
@@ -205,6 +258,57 @@ def render_initial_lead(html, item, library, edition):
         raise ValueError('Expected two edition dates')
     return html
 
+def render_initial_recommendations(html, item, library, edition):
+    cards = item.get('recommendations')
+    if not edition.get('auto') or not cards:
+        return html
+    if len(cards) != 6 or len({card['id'] for card in cards}) != 6:
+        raise ValueError('Expected six unique recommendation projects')
+    def attr(tag, name, value):
+        tag = re.sub(r' '+name+r'="[^"]*"', '', tag)
+        return tag[:-1]+' '+name+'="'+escape(str(value),quote=True)+'">'
+    def update(match):
+        block = match[0]
+        def swap_text(text, tag, value):
+            text, n = re.subn(r'(<'+tag+r'[^>]*>).*?(</'+tag+r'>)', lambda m:m[1]+escape(value)+m[2], text,count=1,flags=re.S)
+            if n != 1: raise ValueError('Recommendation text element changed: '+tag)
+            return text
+        def replace(text, pattern, fn):
+            text, n = re.subn(pattern,fn,text,count=1,flags=re.S)
+            if n != 1: raise ValueError('Recommendation markup changed: '+pattern)
+            return text
+        def card(m, data, main):
+            text = m[0]
+            if main:
+                text=replace(text,r'<article class="long-pick"[^>]*>',lambda m:attr(m[0],'aria-label',data['title']))
+                text=replace(text,r'<a\b[^>]*class="long-main"[^>]*>',lambda m:attr(m[0],'href',data['url']))
+            else:
+                text=replace(text,r'<a class="compact-pick"[^>]*>',lambda m:attr(attr(m[0],'href',data['url']),'aria-label',data['title']))
+            text=replace(text,r'<img\b[^>]*>',lambda m:attr(attr(m[0],'src',data['image']),'alt',data['title']+' 프로젝트 대표 이미지'))
+            text=replace(text,r'<div class="series-line">.*?</div>',lambda m:swap_text(swap_text(m[0],'b',data['series']),'span',data['category']))
+            text=swap_text(text,'h3',data['title'])
+            if main:
+                text=swap_text(text,'h4',data['headline'])
+                text=swap_text(text,'p',data['description'])
+                text=replace(text,r'(<div class="proj-link">).*?(<svg)',lambda m:m[1]+'프로젝트 열기\n'+m[2])
+            else:text=swap_text(text,'p',data['headline'])
+            return text
+        block=replace(block,r'<article class="long-pick"[^>]*>.*?</article>',lambda m:card(m,cards[0],True))
+        i=iter(cards[1:3])
+        block,n=re.subn(r'<a class="compact-pick"[^>]*>.*?</a>',lambda m:card(m,next(i),False),block,flags=re.S)
+        if n!=2:raise ValueError('Expected two compact recommendation cards')
+        def magazine(m,data):
+            meta=library['reg'][data['id']]
+            text=replace(m[0],r'<a class="magazine"[^>]*>',lambda m:attr(m[0],'href',data['url']))
+            return replace(text,r'<img\b[^>]*>',lambda m:attr(attr(m[0],'src','thumbs/magazine/'+meta['img']+'.webp'),'alt',data['title']))
+        i=iter(cards[3:])
+        block,n=re.subn(r'<a class="magazine"[^>]*>.*?</a>',lambda m:magazine(m,next(i)),block,flags=re.S)
+        if n!=3:raise ValueError('Expected three magazine recommendations')
+        return block
+    html,n=re.subn(r'<section class="inner projects"[^>]*>.*?</section>',update,html,flags=re.S)
+    if n!=2:raise ValueError('Expected desktop and mobile recommendation sections')
+    return html
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--reselect', action='store_true', help='Correct the current edition without duplicating history')
@@ -213,7 +317,9 @@ if __name__ == '__main__':
     item = make(day, reselect=args.reselect)
     index = ROOT / 'index.html'
     original = index.read_text(encoding='utf-8')
-    rendered = render_initial_lead(original, item, read(HUB/'library.json'), read(HUB/'edition.json'))
+    library, edition = read(HUB/'library.json'), read(HUB/'edition.json')
+    rendered = render_initial_lead(original, item, library, edition)
+    rendered = render_initial_recommendations(rendered, item, library, edition)
     if rendered != original:
         index.write_text(rendered, encoding='utf-8')
     (HUB/'daily.json').write_text(json.dumps(item,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

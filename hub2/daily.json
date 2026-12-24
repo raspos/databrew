@@ -17,7 +17,14 @@
     "id": "atlas",
     "metric": "",
     "metric_label": "",
-    "detail": ""
+    "detail": "",
+    "lead_art": {
+      "src": "hub2/lead/atlas-012-chl.webp",
+      "alt": "칠레 노천 구리 광산과 가정용 구리 전선을 연결한 특집 일러스트",
+      "ai_generated": true,
+      "width": 1536,
+      "height": 1024
+    }
   },
   "sources": [
     {
@@ -120,7 +127,14 @@
         "id": "atlas",
         "metric": "",
         "metric_label": "",
-        "detail": ""
+        "detail": "",
+        "lead_art": {
+          "src": "hub2/lead/atlas-012-chl.webp",
+          "alt": "칠레 노천 구리 광산과 가정용 구리 전선을 연결한 특집 일러스트",
+          "ai_generated": true,
+          "width": 1536,
+          "height": 1024
+        }
       },
       "sources": [
         {
@@ -189,10 +203,72 @@
       ]
     }
   ],
+  "recommendations": [
+    {
+      "id": "ranked",
+      "title": "국뽕의 과학",
+      "series": "ATLAS",
+      "category": "데이터·비교",
+      "headline": "대한민국은 세계 몇 등일까.",
+      "description": "대한민국은 세계 몇 위일까. 세계은행·OECD 등 국제기구의 공식 통계로 한국의 경제·기술·사회·스포츠 순위를 비교합니다. 나라별 비교와 과거 타임라인으로 잘하는 것과 부족한 것을 함께 살펴봅니다.",
+      "url": "https://ranked.databrew.co.kr/",
+      "image": "thumbs/korea-ranked.webp"
+    },
+    {
+      "id": "fx",
+      "title": "FX워치",
+      "series": "WATCH",
+      "category": "데이터 추적",
+      "headline": "원/달러 환율은 앞으로 어디까지 움직일 수 있을까?",
+      "description": "환율은 어느 방향으로, 어디까지 움직일 수 있을까. FX워치는 달러당 원화값의 7일·30일 예상 구간과 특정 환율 도달 확률을 보여줍니다. 뉴스와 금융시장 압력지수로 움직임의 배경도 살펴봅니다.",
+      "url": "https://fx.databrew.co.kr/",
+      "image": "hub2/lead/fx.webp"
+    },
+    {
+      "id": "mlb",
+      "title": "빅리그 아카이브",
+      "series": "SPORTS",
+      "category": "스포츠 기록",
+      "headline": "한국 야구에서 미국 무대로, 95명의 발자취.",
+      "description": "한국 야구에서 미국 무대로, 95명의 발자취.",
+      "url": "https://mlb.databrew.co.kr/",
+      "image": "hub2/park.webp"
+    },
+    {
+      "id": "survival",
+      "title": "대한민국 자영업자로 살아남기",
+      "series": "LAB",
+      "category": "데이터 실험",
+      "headline": "한국 자영업자의 창업과 경영을 체험하는 35개월 시뮬레이션.",
+      "description": "창업하기 전에 데이터로 한 번 실패해 볼 수 있다면. 업종과 지역, 자본금을 고르는 자영업 생존 시뮬레이터입니다. 공개 폐업·생존 통계와 상권 경쟁 밀도를 통해 선택한 창업 조건의 위험을 살펴봅니다.",
+      "url": "https://survival.databrew.co.kr/",
+      "image": "thumbs/magazine/self-employed.webp"
+    },
+    {
+      "id": "politube",
+      "title": "폴리튜브100 WATCH",
+      "series": "WATCHDOG",
+      "category": "검증·기록",
+      "headline": "숫자로 보는 대한민국 정치 유튜브",
+      "description": "숫자로 보는 대한민국 정치 유튜브",
+      "url": "https://politube.databrew.co.kr/",
+      "image": "thumbs/magazine/politube.webp"
+    },
+    {
+      "id": "personnel",
+      "title": "인사 크래프트",
+      "series": "CRAFT",
+      "category": "시뮬레이션",
+      "headline": "이번 인사에서 원하는 부서로 갈 수 있을까?",
+      "description": "이번 인사에서 원하는 부서로 갈 수 있을까. 기자 캐릭터를 만들고 경력과 희망 부서를 정한 뒤, 4주간 인사판을 헤쳐 나가는 게임입니다. 부서장 면담과 인사 농사, 경쟁자와 빈자리가 발령 결과에 영향을 줍니다.",
+      "url": "https://personnel.databrew.co.kr/",
+      "image": "thumbs/magazine/personnel-craft.webp"
+    }
+  ],
   "mags": [
-    "lee",
-    "fx",
-    "ranked"
+    "survival",
+    "politube",
+    "personnel"
   ],
   "video_ids": [
     "atlas-012-chl",

@@ -90,7 +90,7 @@ function apply(root,library,preserveInitialLead=false){
  el('.feature .deck').textContent=deck;
  el('.edition-date').textContent=edition.date||date;
  el('.edition-date').dateTime=edition.date||'';
- const art=el('.hero-art'), credit=el('.hero-credit'), asset=project.lead_art;
+ const art=el('.hero-art'), credit=el('.hero-credit'), asset=dynamic?.lead_art||project.lead_art;
  const existing=id==='mlb'?'hub2/park.webp':('thumbs/magazine/'+project.img+'.webp');
  const hasLead=asset && typeof asset.src==='string' && /^hub2\/lead\/[a-z0-9_-]+\.webp$/.test(asset.src);
  function useExisting(){
@@ -128,8 +128,24 @@ function apply(root,library,preserveInitialLead=false){
  }
  const buttons=all('.topic-btn',root);
  edition.topics.forEach(i=>el('.categories').append(buttons[i]));
+ if(preserveInitialLead)return;
+ const cards=edition.recommendations||[];
+ if(cards.length===6&&new Set(cards.map(c=>c.id)).size===6&&cards.every(c=>Object.hasOwn(reg,c.id))){
+   const updateCard=(element,card,main)=>{
+     const registered=reg[card.id], link=main?one('.long-main',element):element;
+     element.setAttribute('aria-label',registered.title);link.href=registered.url;
+     const image=one('img',element);image.src=card.image;image.alt=registered.title+' 프로젝트 대표 이미지';
+     one('.series-line b',element).textContent=registered.series;
+     one('.series-line span',element).textContent=card.category;
+     one('h3',element).textContent=registered.title;
+     if(main){one('h4',element).textContent=card.headline;one('p',element).textContent=card.description;one('.proj-link',element).firstChild.textContent='프로젝트 열기';}
+     else one('p',element).textContent=card.headline;
+   };
+   updateCard(el('.long-pick'),cards[0],true);
+   all('.compact-pick',root).forEach((c,i)=>updateCard(c,cards[i+1],false));
+ }
  all('.magazine',root).forEach((a,i)=>{
-  let key=edition.mags[i];
+  let key=cards.length===6?cards[i+3].id:edition.mags[i];
   if(!Object.hasOwn(reg,key))return;
   const target=reg[key];a.href=target.url;
   const img=one('img',a);img.src='thumbs/magazine/'+target.img+'.webp';img.alt=target.title;
@@ -155,6 +171,7 @@ async function start(){
    deck:typeof lead.deck==='string'?lead.deck.slice(0,240):'',
    mags:Array.isArray(lead.mags)&&lead.mags.length===3&&new Set(lead.mags).size===3?lead.mags:(Array.isArray(draft.mags)&&new Set(draft.mags).size===3?draft.mags:[]),
    featured:draft.auto&&lead.featured&&!preview?lead.featured:null,
+   recommendations:draft.auto&&!preview&&Array.isArray(lead.recommendations)?lead.recommendations:[],
    date:lead.date||'',
    video_ids:draft.auto&&!preview?lead.video_ids:[],
    topics:order(draft.topics,6),stories:order(draft.stories,4),videos:order(draft.videos,4)
