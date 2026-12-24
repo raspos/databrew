@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel><title>databrew STORIES</title><link>https://databrew.co.kr/stories/</link><description>독립 데이터저널리즘 분석과 이야기</description><language>ko</language><atom:link href="https://databrew.co.kr/rss.xml" rel="self" type="application/rss+xml"/>
-    <item><title>4대 은행 이어 은행연합회까지…금융권 해킹 사고 93건, 92%가 4분기에 공개</title><link>https://databrew.co.kr/articles/20261224-financial-hacking/</link><guid isPermaLink="true">https://databrew.co.kr/articles/20261224-financial-hacking/</guid><pubDate>Wed, 23 Dec 2026 15:00:00 GMT</pubDate><description>4대 시중은행이 모두 털린 데 이어 이번엔 은행연합회까지 털렸습니다. 24일 연합뉴스 보도에 따르면 대출모집인 약 5만9000명의 이름과 주민등록번호, 휴대전화번호 등이 유출됐습니다.
+    <item><title>4대 은행 이어 은행연합회까지…금융권 해킹 사고 93건, 92%가 4분기에 공개</title><link>https://databrew.co.kr/articles/20261224-financial-hacking/</link><guid isPermaLink="true">https://databrew.co.kr/articles/20261224-financial-hacking/</guid><pubDate>Wed, 23 Dec 2026 15:00:00 GMT</pubDate><description>4대 시중은행이 모두 털린 데 이어 이번엔 은행연합회까지 털렸습니다. 대출모집인 약 5만9000명의 이름과 주민등록번호, 휴대전화번호 등이 유출됐습니다.
 
 이제는 해킹 뉴스에 둔감해질 정도입니다. 웬만한 규모의 개인정보 유출 사고에는 놀라지도 않게 됩니다. 어쩌면 이런 무감각이 더 무서운 일인지도 모르겠습니다.
 
@@ -65,9 +65,7 @@ AI 시대, 공격과 방어 중 어느 쪽의 발전 속도가 더 빠를까요?
 
 databrew | Hacking워치
 대한민국 금융권 해킹 사고 추적 프로젝트
-https://hacking.databrew.co.kr/
-
-자료: Hacking워치 원장 · 4대 은행 개인정보 유출 보도 · 은행연합회 사고 보도 · 한국은행 금융안정보고서</description></item>
+https://hacking.databrew.co.kr/</description></item>
     <item><title>5만 달러를 찍고 내려온 나라들…한국은 5만 달러를 지킬 수 있을까</title><link>https://databrew.co.kr/articles/20261224-road-to-50k-defense/</link><guid isPermaLink="true">https://databrew.co.kr/articles/20261224-road-to-50k-defense/</guid><pubDate>Wed, 23 Dec 2026 15:00:00 GMT</pubDate><description>3만 달러에서 4만 달러까지 12년. 그런데 4만 달러에서 5만 달러까지는 불과 1년이 걸릴 수도 있습니다.
 
 지난 23일 연합뉴스 보도에 따르면 정부의 경제성장 전망대로 경제가 성장하고 내년 연평균 달러당 원화값이 1388.7원보다 강세를 보일 경우 우리나라의 1인당 국내총생산(GDP)은 처음으로 5만 달러를 넘어섭니다. 환율이 1320원이라면 5만2603달러에 달합니다.
