@@ -1,5 +1,33 @@
 [
   {
+    "id": "20261224-road-to-50k-defense",
+    "title": "5만 달러를 찍고 내려온 나라들…한국은 5만 달러를 지킬 수 있을까",
+    "url": "articles/20261224-road-to-50k-defense/",
+    "outlet": "프로딴짓러",
+    "date": "2026-12-24",
+    "image": "thumbs/magazine/road-to-50k.webp",
+    "summary": "내년 5만 달러 시대가 가시권에 들어왔다. GDP와 GNI의 차이, 환율별 달성 조건, 국민소득 5만 달러를 찍고 내려온 7개국의 사례를 비교했습니다.",
+    "tag": "ROAD TO $50K",
+    "tagAuto": true,
+    "project": "road-to-50k",
+    "en": {
+      "title": "Reaching $50,000 Is One Thing. Can Korea Stay There?",
+      "summary": "A close look at GDP and GNI, exchange-rate scenarios, and economies that fell below $50,000 after crossing it.",
+      "outlet": "databrew"
+    },
+    "representative": {
+      "path": "thumbs/magazine/road-to-50k.webp",
+      "width": 720,
+      "height": 324,
+      "credit": "databrew",
+      "rights": "original",
+      "source": "ROAD TO $50K 기존 프로젝트 표지",
+      "alt": "항구와 도시를 배경으로 한 ROAD TO $50K 프로젝트 표지"
+    },
+    "sourceNote": "세계은행 WDI 명목 GDP(NY.GDP.MKTP.CD), 명목 GNI(NY.GNP.MKTP.CD), 총인구(SP.POP.TOTL) 및 ROAD TO $50K 2026년 12월 21일 갱신 데이터. 기본 비교국 14개국, 2025년까지 실제 연간 관측치. 내년 GNI 기준 환율은 연합뉴스가 재정경제부 전망을 토대로 추산한 GDP 기준 1388.7원에 과거 연도별 GNI/GDP 비율의 단순 평균(2016~2025년, 2021~2025년 또는 2025년 단년)을 곱해 계산한 조건부 추산이며, 공식 GNI 전망은 아닙니다. 본문 요인별 분해는 회계적 분해이며 인과관계 추정이 아닙니다.",
+    "aiNote": "AI와 함께 원고를 다듬고 ROAD TO $50K 원자료에서 GDP·GNI를 구분하여 재계산하고 표를 구성했습니다."
+  },
+  {
     "id": "20261221-construction-wars",
     "title": "전체는 현대건설, 최근 10년은 GS건설…수도권 아파트 606만 가구 누가 지었나",
     "url": "articles/20261221-construction-wars/",
