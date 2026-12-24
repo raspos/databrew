@@ -27,6 +27,31 @@ class HubDailyTests(unittest.TestCase):
             self.assertGreaterEqual(result['score'], 15)
         self.assertEqual(sum(result['scores'].values()), result['score'])
 
+    def test_repeated_routine_lead_rotates_without_overriding_major_event(self):
+        lead = dict(id='lee', score=55, scores=dict(event=0, launch=0))
+        alternative = dict(id='atlas', score=40, scores=dict(event=0, launch=0))
+        self.assertEqual(daily.choose_lead([lead, alternative], ['lee','lee'])['id'], 'atlas')
+        self.assertEqual(daily.choose_lead([lead, alternative], ['atlas','lee'])['id'], 'lee')
+        self.assertEqual(daily.choose_lead([lead, dict(alternative, score=39)], ['lee','lee'])['id'], 'lee')
+        self.assertEqual(daily.choose_lead([dict(lead, scores=dict(event=15, launch=0)), alternative], ['lee','lee'])['id'], 'lee')
+
+    def test_first_render_matches_daily_and_preserves_other_markup(self):
+        html = (ROOT/'index.html').read_text(encoding='utf-8')
+        item = daily.read(daily.HUB/'daily.json')
+        library = daily.read(daily.HUB/'library.json')
+        edition = daily.read(daily.HUB/'edition.json')
+        rendered = daily.render_initial_lead(html, item, library, edition)
+        if edition.get('auto'):
+            self.assertEqual(html, rendered)
+            features = re.findall(r'<section class="feature"[^>]*>.*?</section>', rendered, re.S)
+            self.assertEqual(len(features),2)
+            for feature in features:
+                self.assertIn('<h1>'+daily.escape(item['headline'][:90].strip())+'</h1>',feature)
+            self.assertEqual(rendered.count('datetime="'+item['date']+'"'), 2)
+        self.assertEqual(daily.render_initial_lead(html,item,library,dict(edition,auto=False)),html)
+        blank = lambda s: re.sub(r'<section class="feature"[^>]*>.*?</section>|<time class="edition-date"[^>]*>.*?</time>', '', s, flags=re.S)
+        self.assertEqual(blank(html),blank(rendered))
+
     def test_no_boost_for_future_or_stale_observations(self):
         day = dt.date(2026, 12, 18)
         project = dict(id='example', first_seen='2026-12-19')

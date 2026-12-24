@@ -75,12 +75,13 @@ window.addEventListener('hashchange',route);
  all('[data-jump]').forEach(b=>b.onclick=()=>{if(catalog.open)catalog.close();jump(b.dataset.jump)});
 
 one('.all-index').addEventListener('click',()=>catalog.close());
-function apply(root,library){
+function apply(root,library,preserveInitialLead=false){
  const {reg,features}=library;
  const f=features[edition.pick]||features[0], dynamic=edition.featured;
  const id=dynamic?.id && Object.hasOwn(reg,dynamic.id) ? dynamic.id : f[0], project=reg[id];
  const el=s=>one(s,root);
  if(!project)return;
+ if(!preserveInitialLead){
  const head=(edition.headline||'').trim()||f[1];
  const deck=(edition.deck||'').trim()||f[2];
  el('.feature').setAttribute('aria-label','오늘의 특집 · '+project.title);
@@ -124,6 +125,7 @@ function apply(root,library){
    el('.ratio div').style.width=100*Number(f[4])/(Number(f[4])+Number(f[6]))+'%';
    split.setAttribute('aria-label',el('.parts').textContent);
  }
+ }
  const buttons=all('.topic-btn',root);
  edition.topics.forEach(i=>el('.categories').append(buttons[i]));
  all('.magazine',root).forEach((a,i)=>{
@@ -157,7 +159,9 @@ async function start(){
    video_ids:draft.auto&&!preview?lead.video_ids:[],
    topics:order(draft.topics,6),stories:order(draft.stories,4),videos:order(draft.videos,4)
  };
- if(library)boards.forEach(root=>apply(root,library));
+ // On a failed edition fetch, leave the published first-render lead intact.
+ const preserveInitialLead=!preview&&(!base||(base.auto&&!daily));
+ if(library)boards.forEach(root=>apply(root,library,preserveInitialLead));
  if(data)all('[data-metric-id]').forEach(el=>{const v=data[el.dataset.metricId];if(!v?.value||!v.as_of)return;one('b',el).textContent=v.value+(v.unit||'');one('span',el).textContent=v.label+' · '+v.as_of.slice(5).replace('-','.')+' 기준'+(v.status==='ok'?'':' · 갱신 지연');});
  if(window.dbFeeds)boards.forEach(b=>window.dbFeeds(b,edition));
  if(window.dbWatch)window.dbWatch(data||{},edition);

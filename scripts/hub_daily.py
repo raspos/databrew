@@ -5,8 +5,11 @@ schedule. Stale or unverified observations never substitute for a probability.
 Manual newsroom editions remain separately controlled by hub2/edition.json.
 """
 from pathlib import Path
+import argparse
 import datetime as dt
+from html import escape
 import json
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 HUB = ROOT / 'hub2'
@@ -68,17 +71,29 @@ def select_videos(day, videos):
     other = next((v for v in entries[1:] if v['seriesId'] != first['seriesId']),None)
     return [v['contentId'] for v in [first]+([other] if other else [])+[v for v in entries[1:] if v is not other]][:3]
 
-def make(day):
+def choose_lead(options, recent):
+    """Rotate a routine repeat when a verified alternative is competitive."""
+    options.sort(key=lambda p:(-p['score'],p['id'] in recent[-1:],p['id']))
+    best = options[0]
+    if (recent[-2:] == [best['id']] * 2
+            and not best['scores']['event'] and not best['scores']['launch']):
+        alternative = next((p for p in options[1:]
+                            if p['score'] >= max(15, best['score'] - 15)), None)
+        if alternative:
+            best = alternative
+    return best
+
+def make(day, reselect=False):
     lib = read(HUB / "library.json")
     metrics = read(HUB / 'metrics.json')
     projects = {p['id']: p for p in read(ROOT / 'now/activity.json')['projects']}
     stories = read(ROOT / "articles.json")
     videos = read(ROOT / "videos/feed.json")['items']
     previous = read(HUB / 'daily.json') if (HUB / 'daily.json').exists() else {}
-    if previous.get('date') == day.isoformat():
+    if previous.get('date') == day.isoformat() and not reselect:
         return previous
     history = previous.get("history",[])
-    if 'date' in previous:
+    if 'date' in previous and previous['date'] != day.isoformat():
         history = (history + [{k:previous[k] for k in ('date','id','headline','score','source_url')}])[-30:]
     recent = [h['id'] for h in history[-3:]]
     options = []
@@ -126,23 +141,80 @@ def make(day):
     if len(options)<3 or max((p['score'] for p in options),default=0)<15:
         if previous: return previous
         raise ValueError('Insufficient verified candidates; keep previous edition')
-    # Avoid repeating equally strong leads, but a meaningful new signal can win again.
-    options.sort(key=lambda p:(-p['score'],p['id'] in recent[-1:],p['id']))
-    best=options[0]
+    best=choose_lead(options, recent)
+    others=[p for p in options if p['id'] != best['id']]
     mags=[];series={lib['reg'][best['id']]['series']}
-    for p in options[1:]:
+    for p in others:
         group=lib['reg'][p['id']]['series']
         if group not in series: mags.append(p['id']);series.add(group)
         if len(mags)==3:break
-    for p in options[1:]:
+    for p in others:
         if len(mags)==3:break
         if p['id'] not in mags:mags.append(p['id'])
     return dict(best,date=day.isoformat(),history=history,candidates=options,mags=mags,
                 video_ids=select_videos(day,videos),
                 not_reviewed=[pid for pid in lib['reg'] if pid not in {p['id'] for p in options}])
 
+def render_initial_lead(html, item, library, edition):
+    """Publish the same initial lead as home.js, preserving all other markup."""
+    if not edition.get('auto') or not item.get('featured'):
+        return html
+    lead = item['featured']
+    project = library['reg'][lead['id']]
+    headline = item['headline'][:90].strip()
+    deck = item['deck'][:240].strip()
+    asset = project.get('lead_art') or {}
+    dedicated = bool(re.fullmatch(r'hub2/lead/[a-z0-9_-]+\.webp', asset.get('src', '')))
+    art = asset['src'] if dedicated else ('hub2/park.webp' if lead['id'] == 'mlb' else 'thumbs/magazine/' + project['img'] + '.webp')
+    alt = (asset.get('alt') or project['title']+' 특집 일러스트') if dedicated else ('다저스 유니폼을 입은 박찬호와 야구장 일러스트' if lead['id'] == 'mlb' else project['title']+' 프로젝트 대표 이미지')
+    def attr(tag, name, value):
+        tag = re.sub(r' '+name+r'="[^"]*"', '', tag)
+        return tag[:-1] + ' '+name+'="'+escape(str(value), quote=True)+'">'
+    def hidden(tag, hide):
+        tag = re.sub(r'\s+hidden(?=[\s>])', '', tag)
+        return tag[:-1] + (' hidden>' if hide else '>')
+    def replace(block, pattern, fn):
+        result, count = re.subn(pattern, fn, block, count=1, flags=re.S)
+        if count != 1:
+            raise ValueError('Initial lead markup changed: '+pattern)
+        return result
+    def render(match):
+        block = match[0]
+        block = replace(block, r'<section class="feature"[^>]*>', lambda m: attr(m[0], 'aria-label', '오늘의 특집 · '+project['title']))
+        block = replace(block, r'<a class="hero-link"[^>]*>', lambda m: attr(m[0], 'href', project['url']))
+        def image_tag(m):
+            tag = attr(attr(m[0], 'src', art), 'alt', alt)
+            tag = re.sub(r' (?:width|height)="[^"]*"', '', tag)
+            if dedicated and all(type(asset.get(k)) is int and asset[k]>0 for k in ('width','height')):
+                tag = attr(attr(tag,'width',asset['width']),'height',asset['height'])
+            return tag
+        block = replace(block,r'<img\b[^>]*class="hero-art"[^>]*>',image_tag)
+        block = replace(block,r'<span class="hero-credit"[^>]*>',lambda m:hidden(m[0],not(dedicated and asset.get('ai_generated') is True)))
+        block = replace(block,r'(<div class="kicker">.*?<span>).*?(</span>)',lambda m:m[1]+escape(project['title'])+m[2])
+        block = replace(block,r'(<h1>).*?(</h1>)',lambda m:m[1]+escape(headline)+m[2])
+        block = replace(block,r'(<p class="deck">).*?(</p>)',lambda m:m[1]+escape(deck)+m[2])
+        block = replace(block,r'(<div class="lead-metric"[^>]*>).*?</div>',lambda m:hidden(m[1],not lead.get('metric'))+'<b>'+escape(lead.get('metric') or '')+'</b><span>'+escape(lead.get('metric_label') or '')+'</span><small>'+escape(lead.get('detail') or '')+'</small></div>')
+        block = replace(block,r'<div class="split"[^>]*>',lambda m:hidden(m[0],True))
+        block = replace(block,r'(<a class="cta"[^>]*>).*?(<svg)',lambda m:attr(m[1],'href',project['url'])+'프로젝트 열기\n'+m[2])
+        return block
+    html, count = re.subn(r'<section class="feature"[^>]*>.*?</section>',render,html,flags=re.S)
+    if count != 2:
+        raise ValueError('Expected exactly two initial lead sections')
+    html, count = re.subn(r'<time class="edition-date"[^>]*>.*?</time>',lambda m:'<time class="edition-date" datetime="'+escape(item['date'])+'">'+escape(item['date'])+'</time>',html,flags=re.S)
+    if count != 2:
+        raise ValueError('Expected two edition dates')
+    return html
+
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--reselect', action='store_true', help='Correct the current edition without duplicating history')
+    args = parser.parse_args()
     day = (dt.datetime.now(KST)-dt.timedelta(hours=6)).date()
-    item = make(day)
+    item = make(day, reselect=args.reselect)
+    index = ROOT / 'index.html'
+    original = index.read_text(encoding='utf-8')
+    rendered = render_initial_lead(original, item, read(HUB/'library.json'), read(HUB/'edition.json'))
+    if rendered != original:
+        index.write_text(rendered, encoding='utf-8')
     (HUB/'daily.json').write_text(json.dumps(item,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(day, item['id'], item['score'])
