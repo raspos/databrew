@@ -1,6 +1,33 @@
 {
   "items": [
     {
+      "seriesId": "ranked",
+      "seriesName": "국뽕의 과학",
+      "contentId": "ranked-009",
+      "episode": "009",
+      "title": "한국의 남녀 임금은 얼마나 차이 날까?",
+      "subtitle": "남녀 임금 격차",
+      "countryCode": "KOR",
+      "country": "대한민국",
+      "publishedAt": "2026-12-24",
+      "duration": 65,
+      "videoUrl": "media/ranked_009_gender_pay.mp4",
+      "thumbnailUrl": "media/ranked_009_gender_pay.jpg",
+      "captionsUrl": "media/ranked_009_gender_pay.vtt",
+      "allowDownload": true,
+      "relatedUrl": "https://ranked.databrew.co.kr/",
+      "relatedLabel": "국뽕의 과학 바로가기",
+      "relatedProjectId": "korea-ranked",
+      "status": "published",
+      "en": {
+        "seriesName": "Korea, Ranked. (Korean)",
+        "title": "How wide is South Korea’s gender pay gap?",
+        "subtitle": "Gender pay gap",
+        "country": "South Korea",
+        "relatedLabel": "Explore Korea, Ranked."
+      }
+    },
+    {
       "seriesId": "atlas",
       "seriesName": "어른들의 사회과부도",
       "contentId": "atlas-012-chl",
@@ -26,6 +53,33 @@
       "allowDownload": true,
       "status": "published",
       "publishedAt": "2026-12-24"
+    },
+    {
+      "seriesId": "ranked",
+      "seriesName": "국뽕의 과학",
+      "contentId": "ranked-008",
+      "episode": "008",
+      "title": "한국의 1인당 GDP는 일본과 얼마나 다를까?",
+      "subtitle": "1인당 명목 GDP",
+      "countryCode": "KOR",
+      "country": "대한민국",
+      "publishedAt": "2026-12-23",
+      "duration": 65,
+      "videoUrl": "media/ranked_008_gdp_per_capita.mp4",
+      "thumbnailUrl": "media/ranked_008_gdp_per_capita.jpg",
+      "captionsUrl": "media/ranked_008_gdp_per_capita.vtt",
+      "allowDownload": true,
+      "relatedUrl": "https://ranked.databrew.co.kr/",
+      "relatedLabel": "국뽕의 과학 바로가기",
+      "relatedProjectId": "korea-ranked",
+      "status": "published",
+      "en": {
+        "seriesName": "Korea, Ranked. (Korean)",
+        "title": "How does South Korea’s GDP per capita compare with Japan’s?",
+        "subtitle": "Nominal GDP per capita",
+        "country": "South Korea",
+        "relatedLabel": "Explore Korea, Ranked."
+      }
     },
     {
       "seriesId": "atlas",
@@ -161,60 +215,6 @@
       "allowDownload": true,
       "status": "published",
       "publishedAt": "2026-12-21"
-    },
-    {
-      "seriesId": "ranked",
-      "seriesName": "국뽕의 과학",
-      "contentId": "ranked-005",
-      "episode": "005",
-      "title": "한국은 아직도 오래 일하는 나라일까?",
-      "subtitle": "연간 노동시간",
-      "countryCode": "KOR",
-      "country": "대한민국",
-      "publishedAt": "2026-12-20",
-      "duration": 66,
-      "videoUrl": "media/ranked_005_working_hours.mp4",
-      "thumbnailUrl": "media/ranked_005_working_hours.jpg",
-      "captionsUrl": "media/ranked_005_working_hours.vtt",
-      "allowDownload": true,
-      "relatedUrl": "https://ranked.databrew.co.kr/",
-      "relatedLabel": "국뽕의 과학 바로가기",
-      "relatedProjectId": "korea-ranked",
-      "status": "published",
-      "en": {
-        "seriesName": "Korea, Ranked. (Korean)",
-        "title": "Do South Koreans still work long hours?",
-        "subtitle": "Annual hours worked",
-        "country": "South Korea",
-        "relatedLabel": "Explore Korea, Ranked."
-      }
-    },
-    {
-      "seriesId": "atlas",
-      "seriesName": "어른들의 사회과부도",
-      "contentId": "atlas-008-mng",
-      "episode": "008",
-      "title": "몽골은 양털보다 뭘 더 많이 팔까?",
-      "subtitle": "이 나라는 뭘로 돈 벌까?",
-      "countryCode": "MNG",
-      "country": "몽골",
-      "relatedUrl": "https://atlas.databrew.co.kr/",
-      "relatedLabel": "사회과부도 바로가기",
-      "relatedProjectId": "sahoegwabudo",
-      "en": {
-        "seriesName": "The World Atlas for Adults (Korean)",
-        "title": "What does Mongolia export more of than wool?",
-        "subtitle": "How does this country make money?",
-        "country": "Mongolia",
-        "relatedLabel": "Explore the atlas"
-      },
-      "duration": 65,
-      "videoUrl": "media/atlas_008_mng.mp4",
-      "thumbnailUrl": "media/atlas_008_mng.webp",
-      "captionsUrl": "media/atlas_008_mng.vtt",
-      "allowDownload": true,
-      "status": "published",
-      "publishedAt": "2026-12-20"
     }
   ],
   "older": "feed-2.json"
