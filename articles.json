@@ -1,5 +1,86 @@
 [
   {
+    "id": "20261224-whatif-nps-merger",
+    "title": "국민연금이 손들지 않았다면…다시 세어 본 삼성물산 합병 표결",
+    "url": "articles/20261224-whatif-nps-merger/",
+    "outlet": "프로딴짓러",
+    "date": "2026-12-24",
+    "image": "articles/20261224-whatif-nps-merger/cover.png",
+    "summary": "2015년 삼성물산 합병안 찬성률은 69.53%였습니다. 국민연금 표를 반대로 옮기면 56.3%로 떨어져 부결됩니다. 기권이나 불참이어도 결과는 같습니다.",
+    "tag": "WHAT IF?",
+    "tagAuto": false,
+    "en": {
+      "title": "Recounting the Samsung C&T merger vote without the National Pension Service",
+      "outlet": "databrew",
+      "summary": "Move the pension fund's shares from yes to no and approval falls from 69.53% to 56.3%, below the two-thirds needed."
+    },
+    "representative": {
+      "path": "articles/20261224-whatif-nps-merger/cover.png",
+      "width": 1600,
+      "height": 900,
+      "credit": "databrew",
+      "rights": "original",
+      "source": "만약에. WHAT IF? 에피소드 자료로 제작한 자체 차트",
+      "alt": "합병안 찬성률 막대. 실제 69.53%, 국민연금 반대 시 56.3%, 불참 시 64.9%, 통과선 66.7%"
+    },
+    "sourceNote": "전자공시(삼성물산 임시주주총회결과, 증권발행실적보고서, 주요사항보고서, 주식매수청구권 행사결과), 경향신문 2015년 7월 17일 주총 집계, 지디넷코리아 2016년 12월 5일, 법률신문 판결 기사, Elliott v. Korea 환송 중재 판정문(2026년 9월 30일). SK이노베이션·현대모비스 사례는 뉴시스 등 당시 보도. 국민연금 표 외에 다른 주주의 투표는 바뀌지 않는다고 가정했습니다.",
+    "aiNote": "AI와 함께 자료를 찾고 계산과 원고, 도표를 만들었습니다."
+  },
+  {
+    "id": "20261224-whatif-bok-six-months",
+    "title": "6개월 일찍 올렸어도 집값은 올랐다…한국은행 추정치로 다시 쓴 2021년",
+    "url": "articles/20261224-whatif-bok-six-months/",
+    "outlet": "프로딴짓러",
+    "date": "2026-12-24",
+    "image": "articles/20261224-whatif-bok-six-months/cover.png",
+    "summary": "2021년 2월에 기준금리를 올렸다면 집값을 잡았을까요. 한국은행이 직접 공표한 추정치를 대입해 보니 1년 집값 상승률은 12.6%에서 12.4~12.5%로 바뀌는 데 그쳤습니다.",
+    "tag": "WHAT IF?",
+    "tagAuto": false,
+    "en": {
+      "title": "Home prices would have risen anyway: rewriting 2021 with the Bank of Korea's own estimates",
+      "outlet": "databrew",
+      "summary": "We ran three earlier rate paths through the Bank of Korea's published estimates. Prices barely move; household interest does."
+    },
+    "representative": {
+      "path": "articles/20261224-whatif-bok-six-months/cover.png",
+      "width": 1600,
+      "height": 900,
+      "credit": "databrew",
+      "rights": "original",
+      "source": "만약에. WHAT IF? 에피소드 자료로 제작한 자체 차트",
+      "alt": "2021~2023년 실제 기준금리와 세 가지 대안 경로. 모두 3.50%에서 만난다"
+    },
+    "sourceNote": "한국은행 통화신용정책보고서(2021년 9월) 54~55쪽, 한국은행 ECOS(기준금리·주택매매가격지수 KB·가계신용·소비자물가·국내총생산), 금융안정상황(2021년 9월) 보도, KDI 현안분석(2021년 11월). 뉴질랜드 사례는 RNZ와 REINZ 2021년 10월 자료. 시나리오 수치는 한국은행 추정치를 금리 차에 비례해 적용한 조건부 계산이며 공식 전망이 아닙니다.",
+    "aiNote": "AI와 함께 자료를 찾고 계산과 원고, 도표를 만들었습니다."
+  },
+  {
+    "id": "20261224-whatif-son-gold",
+    "title": "손흥민은 상무에 바로 갈 수도 없었다…금메달이 지운 21개월",
+    "url": "articles/20261224-whatif-son-gold/",
+    "outlet": "프로딴짓러",
+    "date": "2026-12-24",
+    "image": "articles/20261224-whatif-son-gold/cover.png",
+    "summary": "2018년 아시안게임 결승에서 졌다면 손흥민은 상무가 아니라 사회복무요원으로 가야 할 처지였습니다. 그 21개월에 실제로 뛴 경기와 골을 세어 봤습니다.",
+    "tag": "WHAT IF?",
+    "tagAuto": false,
+    "en": {
+      "title": "Son Heung-min could not simply have joined the army team: the 21 months a gold medal erased",
+      "outlet": "databrew",
+      "summary": "Without the 2018 Asian Games gold, Son faced 21 months as a public service worker. We counted what he actually did in those months."
+    },
+    "representative": {
+      "path": "articles/20261224-whatif-son-gold/cover.png",
+      "width": 1600,
+      "height": 900,
+      "credit": "databrew",
+      "rights": "original",
+      "source": "만약에. WHAT IF? 에피소드 자료로 제작한 자체 차트",
+      "alt": "손흥민의 토트넘 누적 골 그래프. 실제는 173골까지 이어지고, 시나리오 A와 B의 선은 복무 기간 동안 멈춘 뒤 물음표로 끝난다"
+    },
+    "sourceNote": "스포티비뉴스·한국일보·매일신문의 2018년 보도, 병무청 국외여행 기간 연장 안내, 토트넘 홋스퍼 공식 기록, Transfermarkt 경기별 기록(2026년 12월 24일 조회), Spotrac 계약 추정치. 복무 기간은 가정이며 복귀 이후 성적은 추정하지 않았습니다.",
+    "aiNote": "AI와 함께 자료를 찾고 계산과 원고, 도표를 만들었습니다."
+  },
+  {
     "id": "20261224-financial-hacking",
     "title": "4대 은행 이어 은행연합회까지…금융권 해킹 사고 93건, 92%가 4분기에 공개",
     "url": "articles/20261224-financial-hacking/",
