@@ -2,19 +2,6 @@
   "schema_version": 3,
   "projects": [
     {
-      "id": "whatif",
-      "name": "만약에. WHAT IF?",
-      "description": "그날, 다른 선택을 했다면 세상은 어떻게 달라졌을까?",
-      "series": "archive",
-      "project_url": "https://databrew.co.kr/projects/whatif/",
-      "url": "https://databrew.co.kr/projects/whatif/",
-      "thumbnail": "../thumbs/magazine/whatif.webp",
-      "paused": false,
-      "story": "그날, 다른 선택을 했다면 세상은 어떻게 달라졌을까. WHAT IF?는 실제 사건의 조건 하나만 바꾸고 그 뒤를 데이터로 계산합니다. 손흥민의 금메달부터 한국은행 금리, 삼성물산 합병까지 세 갈래 시나리오를 실제 역사와 비교합니다.",
-      "first_seen": "2026-12-25T11:29:54+09:00",
-      "is_new": true
-    },
-    {
       "id": "bokwatch",
       "name": "BOK워치",
       "description": "다음 금통위에서 금리는 어떻게 결정될까?",
@@ -416,6 +403,19 @@
       "story": "한국과 일본이 하나의 나라가 된다면 어떤 변화가 생길까. 두 나라의 경제·인구·생활비를 비교하고 가상 공동 통화와 제도를 설계해 보는 사고실험입니다. 단순 합계와 실제 통합의 차이를 숫자로 따져봅니다.",
       "first_seen": null,
       "is_new": false
+    },
+    {
+      "id": "whatif",
+      "name": "만약에. WHAT IF?",
+      "description": "그날, 다른 선택을 했다면 세상은 어떻게 달라졌을까?",
+      "series": "archive",
+      "project_url": "https://databrew.co.kr/projects/whatif/",
+      "url": "https://databrew.co.kr/projects/whatif/",
+      "thumbnail": "../thumbs/magazine/whatif.webp",
+      "paused": false,
+      "story": "그날, 다른 선택을 했다면 세상은 어떻게 달라졌을까. WHAT IF?는 실제 사건의 조건 하나만 바꾸고 그 뒤를 데이터로 계산합니다. 손흥민의 금메달부터 한국은행 금리, 삼성물산 합병까지 세 갈래 시나리오를 실제 역사와 비교합니다.",
+      "first_seen": "2026-12-25T11:29:54+09:00",
+      "is_new": true
     },
     {
       "id": "bibigo-index",
@@ -1937,5 +1937,5 @@
       "summary_source": "editorial"
     }
   ],
-  "updated_at": "2026-12-25T09:21:17+09:00"
+  "updated_at": "2026-12-25T11:36:16+09:00"
 }
