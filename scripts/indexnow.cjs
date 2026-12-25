@@ -85,6 +85,18 @@ function validatePage(a, html, sitemap) {
   return url;
 }
 
+// A proxied GitHub Pages response can add one Cloudflare RUM script immediately
+// before </body>. Keep every byte of the release intact, including all analytics tags.
+function releaseMatches(html, release) {
+  if (html === release) return true;
+  const at = release.lastIndexOf('</body>');
+  const extra = html.length - release.length;
+  if (at < 0 || extra < 1 || extra > 640 ||
+      !html.startsWith(release.slice(0,at)) || !html.endsWith(release.slice(at))) return false;
+  const tag = html.slice(at,at+extra);
+  return /^<script type="module" src="https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js\/v[a-f0-9]{24,96}" integrity="sha(?:256|384|512)-[a-zA-Z0-9+/]{42,88}={0,2}" data-cf-beacon='\{"version":"[0-9.]+","token":"[0-9a-f]{32}","r":1,"spa":2\}' crossorigin="anonymous"><\/script>\n?$/.test(tag);
+}
+
 async function verify(entries, key, request=get, expected=read) {
   if ((await request(proofPath(key))).trim() !== key) throw Error('IndexNow proof differs');
   if (!entries.length) return [];
@@ -98,7 +110,7 @@ async function verify(entries, key, request=get, expected=read) {
   for (const article of entries) {
     seo.validate(article);
     const html = await request(article.url);
-    if (html !== expected(article.url + 'index.html')) throw Error('Pages HTML differs from release');
+    if (!releaseMatches(html, expected(article.url + 'index.html'))) throw Error('Pages HTML differs from release');
     urls.add(validatePage(article, html, sitemap));
   }
   return [...urls];
@@ -217,7 +229,7 @@ async function main() {
   console.log(await submit(urls, key));
 }
 
-module.exports = {publicationBase, changed, fromPush, validatePage, verify, submit, recover, missedStories};
+module.exports = {releaseMatches, publicationBase, changed, fromPush, validatePage, verify, submit, recover, missedStories};
 if (require.main === module) main().catch(err => {
   console.error('IndexNow ·', err.message.replace(/[a-f0-9]{48,64}/ig, '[redacted]'));
   process.exitCode = 1;

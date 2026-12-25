@@ -97,3 +97,15 @@ test('the public proof is deliberately noindex and its filename never includes t
   };
   assert.deepEqual(await ix.verify([],key), []);
 });
+
+test('edge HTML can only add the single observed Cloudflare performance script, not change a publication', () => {
+  const tag = '<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v' + 'a'.repeat(32) +
+    '" integrity="sha512-' + 'x'.repeat(86) + '==" data-cf-beacon=\'{"version":"2024.11.0","token":"' +
+    'b'.repeat(32) + '","r":1,"spa":2}\' crossorigin="anonymous"></script>\n';
+  const body = '<html><body>article<script src="detail.js"></script></body></html>';
+  const plus = html => body.replace('</body>',html+'</body>');
+  assert.ok(ix.releaseMatches(plus(tag),body));
+  for (const html of [plus(tag+tag), plus(tag).replace('article','changed'), plus(tag).replace('detail.js','new.js'),
+    plus(tag.replace('cloudflareinsights.com', 'example.org')),plus(tag.replace('module','module" onload="extra()')),
+    plus(tag+'<script>alert(1)</script>'), tag+body]) assert.equal(ix.releaseMatches(html,body),false);
+});
