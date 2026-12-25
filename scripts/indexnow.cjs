@@ -9,7 +9,9 @@ const seo = require('./search-discovery.js');
 
 const host = 'databrew.co.kr';
 const base = 'https://' + host + '/';
-const proofPath = key => 'articles/indexnow-' + key + '.txt';
+// The proof response contains the key. Request logs must not contain it.
+const proofPath = key => 'articles/indexnow-' + require('node:crypto').createHash('sha256')
+  .update('databrew:stories:' + key).digest('hex') + '.txt';
 const endpoint = 'https://searchadvisor.naver.com/indexnow';
 const normalize = s => s.replace(/\r\n/g, '\n');
 const read = p => normalize(fs.readFileSync(p, 'utf8'));
@@ -66,7 +68,7 @@ async function get(path) {
   assert.ok(!path.includes('..') && /^[a-zA-Z0-9_.-][a-zA-Z0-9_./-]*$/.test(path), 'Unsafe public path');
   const res = await fetch(base + path, {redirect:'error', cache:'no-store', signal:AbortSignal.timeout(15000)});
   if (res.status !== 200) throw Object.assign(Error('Public GET HTTP ' + res.status), {code:res.status});
-  if (!/^articles\/indexnow-[0-9a-f]{48}\.txt$/.test(path) && /\b(noindex|none)\b/i.test(res.headers.get('x-robots-tag') || '')) throw Error('Indexing blocked by header');
+  if (!/^articles\/indexnow-[0-9a-f]{64}\.txt$/.test(path) && /\b(noindex|none)\b/i.test(res.headers.get('x-robots-tag') || '')) throw Error('Indexing blocked by header');
   return normalize(await res.text());
 }
 
@@ -189,7 +191,11 @@ async function main() {
     return;
   }
   if (!/^[0-9a-f]{48}$/.test(key)) throw Error('Invalid ownership proof format');
-  if (entries.length || manual) {
+  if (!entries.length && !manual) {
+    console.log('No changed public Stories. No request sent.');
+    return;
+  }
+  {
     assert.match(process.env.GITHUB_SHA, /^[a-f0-9]{40}$/);
     for (let i = 0; !pagesReady(); i++) {
       if (i === 16) throw Error('Pages deployment not confirmed');
@@ -213,6 +219,6 @@ async function main() {
 
 module.exports = {publicationBase, changed, fromPush, validatePage, verify, submit, recover, missedStories};
 if (require.main === module) main().catch(err => {
-  console.error('IndexNow ·', err.message.replace(/[a-f0-9]{48}/ig, '[redacted]'));
+  console.error('IndexNow ·', err.message.replace(/[a-f0-9]{48,64}/ig, '[redacted]'));
   process.exitCode = 1;
 });

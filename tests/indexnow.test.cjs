@@ -22,9 +22,9 @@ test('only published new or changed local editorial pages, never templates, exte
 });
 
 test('production proof, unchanged crawl policy, release HTML, sitemap and canonical must agree', async () => {
-  const get = async path => path === 'articles/indexnow-proof.txt' ? 'proof' : read(path.endsWith('/') ? path+'index.html' : path);
+  const get = async path => path === 'articles/indexnow-382e619f589ec387fa0b679224bdb983ee1022921c6a0e8fed141b67fc0c2ca8.txt' ? 'proof' : read(path.endsWith('/') ? path+'index.html' : path);
   assert.deepEqual(await ix.verify(articles, 'proof', get), articles.map(article=>root+article.url));
-  for (const [blocked,replacement] of [['articles/indexnow-proof.txt','wrong'],['robots.txt','User-agent: Yeti\nDisallow: /'],
+  for (const [blocked,replacement] of [['articles/indexnow-382e619f589ec387fa0b679224bdb983ee1022921c6a0e8fed141b67fc0c2ca8.txt','wrong'],['robots.txt','User-agent: Yeti\nDisallow: /'],
       ['sitemap.xml',''], [a.url,'outdated']]) {
     await assert.rejects(ix.verify([a],'proof',p=>p===blocked ? replacement : get(p)));
   }
@@ -40,7 +40,7 @@ test('no empty or third-party POST, no resubmission on 429, 202 remains pending'
     calls++;
     assert.equal(url, 'https://searchadvisor.naver.com/indexnow');
     assert.equal(options.redirect, 'error');
-    assert.deepEqual(JSON.parse(options.body), {host:'databrew.co.kr',key:'proof',keyLocation:root+'articles/indexnow-proof.txt',urlList:[root+a.url]});
+    assert.deepEqual(JSON.parse(options.body), {host:'databrew.co.kr',key:'proof',keyLocation:root+'articles/indexnow-382e619f589ec387fa0b679224bdb983ee1022921c6a0e8fed141b67fc0c2ca8.txt',urlList:[root+a.url]});
     return {status: calls===1 ? 202 : 429};
   };
   await ix.submit([], 'proof', fake);
@@ -83,4 +83,17 @@ test('only a confirmed paused run can recover an unchanged batch once', () => {
   assert.throws(()=>invoke({},[],log+'\nIndexNow · HTTP 202'));
   assert.throws(()=>invoke({},[],''));
   assert.throws(()=>ix.recover('../','121'));
+});
+
+test('the public proof is deliberately noindex and its filename never includes the key', async (t) => {
+  const key = 'ef'.repeat(24);
+  const original = global.fetch;
+  t.after(() => { global.fetch = original; });
+  global.fetch = async url => {
+    assert.ok(!url.includes(key));
+    const name = require('node:crypto').createHash('sha256').update('databrew:stories:' + key).digest('hex');
+    assert.equal(url, 'https://databrew.co.kr/articles/indexnow-' + name + '.txt');
+    return new Response(key, {headers:{'x-robots-tag':'noindex, nosnippet'}});
+  };
+  assert.deepEqual(await ix.verify([],key), []);
 });
