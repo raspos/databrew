@@ -208,6 +208,44 @@ def make(day, reselect=False):
                 video_ids=select_videos(day,videos),
                 not_reviewed=[pid for pid in lib['reg'] if pid not in {p['id'] for p in options}])
 
+def render_initial_watch(html, metrics):
+    """Match the first paint (both layouts) to the verified JSON masthead."""
+    def spark(data, width, height, color):
+        low, high = min(data), max(data)
+        points = [(3+(width-6)*i/max(1,len(data)-1),
+                   height-3-(v-low)*(height-6)/(high-low or 1))
+                  for i,v in enumerate(data)]
+        coords = ' '.join(f'{x:.2f},{y:.2f}' for x,y in points)
+        x,y = points[-1]
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">'
+                f'<polyline points="{coords}" fill="none" stroke="{color}" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/>'
+                f'<circle cx="{x:.2f}" cy="{y:.2f}" r="2.6" fill="{color}"/></svg>')
+    def meta(v, mobile=False, ident=''):
+        m = v['meta'].replace('전일 대비 ', '') if mobile and ident=='lee' else v['meta']
+        return escape(m + (' · 지연' if v.get('status') in ('stale','delayed') else ''))
+    for i, ident in enumerate(('bok','lee','fx')):
+        v = metrics.get(ident)
+        if not v or not v.get('value'): continue
+        def render(m):
+            block=m[0]
+            mobile='width="46"' in block
+            block=re.sub(r'(<div class="metric-label">).*?(</div>)',lambda x:x[1]+escape(v['label'])+x[2],block,count=1)
+            block=re.sub(r'(<span class="mono">).*?(</span>)',lambda x:x[1]+escape(v['value'])+'<b>'+escape(v['unit'])+'</b>'+x[2],block,count=1)
+            block=re.sub(r'(<div class="sub">).*?(</div>)',lambda x:x[1]+meta(v,mobile,ident)+x[2],block,count=1)
+            if ident in ('bok','lee') and v.get('data'):
+                block=re.sub(r'(<div class="read">.*?</span>)<svg[^>]*>.*?</svg>',lambda x:x[1]+spark(v['data'],46 if mobile else 80,24 if mobile else 32,'#F2C4A0' if ident=='lee' else '#8ED7C2'),block,count=1,flags=re.S)
+            return block
+        html,n=re.subn(r'<a class="metric met'+str(i)+r'"[^>]*>.*?</a>',render,html,flags=re.S)
+        if n != (1 if ident=='fx' else 2):
+            raise ValueError('Unexpected masthead markup: '+ident)
+    if metrics.get('fx',{}).get('value'):
+        v=metrics['fx']
+        html,n=re.subn(r'(<div class="fx-detail"><b>).*?(</b><span>).*?(</span></div>)',
+            lambda m:m[1]+escape(v['value'])+'<small>'+escape(v['unit'])+'</small>'+m[2]+meta(v)+m[3],html,flags=re.S)
+        if n!=1: raise ValueError('Unexpected mobile FX markup')
+    return html
+
+
 def render_initial_lead(html, item, library, edition):
     """Publish the same initial lead as home.js, preserving all other markup."""
     if not edition.get('auto') or not item.get('featured'):
@@ -370,7 +408,8 @@ if __name__ == '__main__':
     index = ROOT / 'index.html'
     original = index.read_text(encoding='utf-8')
     library, edition = read(HUB/'library.json'), read(HUB/'edition.json')
-    rendered = render_initial_lead(original, item, library, edition)
+    rendered = render_initial_watch(original, read(HUB/'metrics.json'))
+    rendered = render_initial_lead(rendered, item, library, edition)
     rendered = render_initial_recommendations(rendered, item, library, edition)
     rendered = render_initial_videos(rendered, dt.datetime.now(KST).date(), read(ROOT/'videos/feed.json'))
     if rendered != original:

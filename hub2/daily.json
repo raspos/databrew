@@ -1,29 +1,34 @@
 {
   "pick": 0,
-  "id": "lee",
+  "id": "whatif",
   "score": 55,
   "scores": {
-    "launch": 0,
+    "launch": 20,
     "timeliness": 30,
-    "update": 25,
+    "update": 0,
     "event": 0,
     "interest": 0,
-    "rotation": 0
+    "rotation": 5
   },
-  "source_url": "https://lee.databrew.co.kr/",
-  "headline": "이현중 WATCH · 시즌 투웨이 계약 확률",
-  "deck": "모형 추정 · 전일 대비 −0.54%p · 2026-12-24 기준. 독자 모형 추정치입니다.",
+  "source_url": "https://whatif.databrew.co.kr/",
+  "headline": "그날, 다른 선택을 했다면 세상은 어떻게 달라졌을까?",
+  "deck": "손흥민이 아시안게임에서 금메달을 따지 못했다면? 한국은행이 기준금리를 일찍 올렸다면? 실제 사건의 조건 하나를 바꾸고 세 갈래 시나리오를 데이터로 비교합니다.",
   "featured": {
-    "id": "lee",
-    "metric": "21.74%",
-    "metric_label": "시즌 투웨이 계약 확률",
-    "detail": "2026-12-24 기준 · M2"
+    "id": "whatif",
+    "metric": "",
+    "metric_label": "",
+    "detail": ""
   },
   "sources": [
     {
-      "url": "https://raw.githubusercontent.com/raspos/lee_watch/main/web/public/data/latest.json",
-      "observed_at": "2026-12-24",
-      "evidence": "시즌 투웨이 계약 확률: 21.74% · 2026-12-24 기준 · M2"
+      "url": "https://databrew.co.kr/projects/whatif/",
+      "observed_at": "2026-12-25",
+      "evidence": "신규 공개 프로젝트: 실제 사건의 조건 하나를 바꿔 데이터로 비교"
+    },
+    {
+      "url": "https://databrew.co.kr/articles/20261224-whatif-son-gold/",
+      "observed_at": "2026-12-25",
+      "evidence": "손흥민은 상무에 바로 갈 수도 없었다…금메달이 지운 21개월"
     }
   ],
   "date": "2026-12-25",
@@ -87,6 +92,40 @@
     }
   ],
   "candidates": [
+    {
+      "pick": 0,
+      "id": "whatif",
+      "score": 55,
+      "scores": {
+        "launch": 20,
+        "timeliness": 30,
+        "update": 0,
+        "event": 0,
+        "interest": 0,
+        "rotation": 5
+      },
+      "source_url": "https://whatif.databrew.co.kr/",
+      "headline": "그날, 다른 선택을 했다면 세상은 어떻게 달라졌을까?",
+      "deck": "손흥민이 아시안게임에서 금메달을 따지 못했다면? 한국은행이 기준금리를 일찍 올렸다면? 실제 사건의 조건 하나를 바꾸고 세 갈래 시나리오를 데이터로 비교합니다.",
+      "featured": {
+        "id": "whatif",
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
+      },
+      "sources": [
+        {
+          "url": "https://databrew.co.kr/projects/whatif/",
+          "observed_at": "2026-12-25",
+          "evidence": "신규 공개 프로젝트: 실제 사건의 조건 하나를 바꿔 데이터로 비교"
+        },
+        {
+          "url": "https://databrew.co.kr/articles/20261224-whatif-son-gold/",
+          "observed_at": "2026-12-25",
+          "evidence": "손흥민은 상무에 바로 갈 수도 없었다…금메달이 지운 21개월"
+        }
+      ]
+    },
     {
       "pick": 0,
       "id": "lee",

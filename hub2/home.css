@@ -857,3 +857,15 @@ body #databrew-analytics-preferences .db-analytics-actions button{min-height:40p
  .mobile .stories .story>.story-pv{min-width:0;font-size:10px;gap:3px}
  .mobile .stories .story>.story-pv b{font-size:11px}
 }
+
+/* Recommendation covers contain their own lettering: show the complete art, never crop. */
+.artboard .projects .pick-art,
+.artboard .projects .compact-art,
+.artboard .projects .magazine-cover{
+  object-fit:contain;
+  object-position:center;
+  background:#f1eae0;
+}
+@media(prefers-color-scheme:dark){
+  .artboard .projects .pick-art,.artboard .projects .compact-art,.artboard .projects .magazine-cover{background:#19242a}
+}

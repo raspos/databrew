@@ -13,6 +13,21 @@ spec.loader.exec_module(daily)
 
 
 class HubDailyTests(unittest.TestCase):
+    def test_initial_masthead_matches_verified_observations(self):
+        page = (ROOT/'index.html').read_text(encoding='utf-8')
+        metrics = daily.read(daily.HUB/'metrics.json')
+        self.assertEqual(page, daily.render_initial_watch(page, metrics))
+        for i,key in enumerate(('bok','lee','fx')):
+            card = metrics[key]
+            blocks = re.findall(r'<a class="metric met'+str(i)+r'"[^>]*>.*?</a>', page,re.S)
+            self.assertEqual(len(blocks),1 if key=='fx' else 2)
+            for block in blocks:
+                self.assertIn(daily.escape(card['value'])+'<b>'+daily.escape(card['unit'])+'</b>', block)
+                self.assertIn(daily.escape(card['as_of'][5:].replace('-','.'))+' 기준', block)
+        self.assertIn('<div class="fx-detail"><b>'+daily.escape(metrics['fx']['value']),page)
+        css=(ROOT/'hub2/home.css').read_text(encoding='utf-8')
+        self.assertRegex(css,r'(?s)\.artboard \.projects \.pick-art,.*?object-fit:contain')
+
     def test_automatic_lead_is_stable_and_rotates(self):
         current = daily.read(daily.HUB / 'daily.json')
         day = dt.date.fromisoformat(current['date'])
