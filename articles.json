@@ -1,5 +1,32 @@
 [
   {
+    "id": "20261224-whatif-son-gold",
+    "title": "손흥민은 상무에 바로 갈 수도 없었다…금메달이 지운 21개월",
+    "url": "articles/20261224-whatif-son-gold/",
+    "outlet": "프로딴짓러",
+    "date": "2026-12-25",
+    "image": "articles/20261224-whatif-son-gold/cover.png",
+    "summary": "2018년 아시안게임 결승에서 졌다면 손흥민은 상무가 아니라 사회복무요원으로 가야 할 처지였습니다. 그 21개월에 실제로 뛴 경기와 골을 세어 봤습니다.",
+    "tag": "WHAT IF?",
+    "tagAuto": false,
+    "en": {
+      "title": "Son Heung-min could not simply have joined the army team: the 21 months a gold medal erased",
+      "outlet": "databrew",
+      "summary": "Without the 2018 Asian Games gold, Son faced 21 months as a public service worker. We counted what he actually did in those months."
+    },
+    "representative": {
+      "path": "articles/20261224-whatif-son-gold/cover.png",
+      "width": 1600,
+      "height": 900,
+      "credit": "databrew",
+      "rights": "original",
+      "source": "만약에. WHAT IF? 에피소드 자료로 제작한 자체 차트",
+      "alt": "손흥민의 토트넘 누적 골 그래프. 실제는 173골까지 이어지고, 시나리오 A와 B의 선은 복무 기간 동안 멈춘 뒤 물음표로 끝난다"
+    },
+    "sourceNote": "스포티비뉴스·한국일보·매일신문의 2018년 보도, 병무청 국외여행 기간 연장 안내, 토트넘 홋스퍼 공식 기록, Transfermarkt 경기별 기록(2026년 12월 24일 조회), Spotrac 계약 추정치. 복무 기간은 가정이며 복귀 이후 성적은 추정하지 않았습니다.",
+    "aiNote": "AI와 함께 자료를 찾고 계산과 원고, 도표를 만들었습니다."
+  },
+  {
     "id": "20261224-financial-hacking",
     "title": "4대 은행 이어 은행연합회까지…금융권 해킹 사고 93건, 92%가 4분기에 공개",
     "url": "articles/20261224-financial-hacking/",

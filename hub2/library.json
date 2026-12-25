@@ -279,6 +279,13 @@
       "id": "newsroom",
       "url": "https://newsroom.databrew.co.kr/",
       "img": "korean-newsroom-hub"
+    },
+    "whatif": {
+      "series": "LAB",
+      "title": "만약에. WHAT IF?",
+      "id": "whatif",
+      "url": "https://whatif.databrew.co.kr/",
+      "img": "whatif"
     }
   },
   "topics": [
@@ -286,7 +293,7 @@
       "경제·금융",
       "경제",
       "chart-no-axes-combined",
-      "bok fx debt gaemi hacking governor 50k nobel"
+      "bok fx debt gaemi hacking governor 50k nobel whatif"
     ],
     [
       "기업·산업",
