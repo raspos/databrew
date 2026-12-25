@@ -1,44 +1,32 @@
 {
   "pick": 0,
-  "id": "whatif",
+  "id": "lee",
   "score": 55,
   "scores": {
-    "launch": 20,
+    "launch": 0,
     "timeliness": 30,
-    "update": 0,
+    "update": 25,
     "event": 0,
     "interest": 0,
-    "rotation": 5
+    "rotation": 0
   },
-  "source_url": "https://whatif.databrew.co.kr/",
-  "headline": "그날, 다른 선택을 했다면 세상은 어떻게 달라졌을까?",
-  "deck": "손흥민이 아시안게임에서 금메달을 따지 못했다면? 한국은행이 기준금리를 일찍 올렸다면? 실제 사건의 조건 하나를 바꾸고 세 갈래 시나리오를 데이터로 비교합니다.",
+  "source_url": "https://lee.databrew.co.kr/",
+  "headline": "이현중 WATCH · 시즌 투웨이 계약 확률",
+  "deck": "모형 추정 · 전일 대비 −0.53%p · 2026-12-25 기준. 독자 모형 추정치입니다.",
   "featured": {
-    "id": "whatif",
-    "metric": "",
-    "metric_label": "",
-    "detail": "",
-    "lead_art": {
-      "src": "hub2/lead/whatif.webp",
-      "alt": "갈림길에서 축구 경기장과 금융가로 이어지는 두 경로를 표현한 가상의 서울 풍경 일러스트",
-      "ai_generated": true,
-      "width": 1380,
-      "height": 888
-    }
+    "id": "lee",
+    "metric": "21.21%",
+    "metric_label": "시즌 투웨이 계약 확률",
+    "detail": "2026-12-25 기준 · M2"
   },
   "sources": [
     {
-      "url": "https://databrew.co.kr/projects/whatif/",
+      "url": "https://raw.githubusercontent.com/raspos/lee_watch/main/web/public/data/latest.json",
       "observed_at": "2026-12-25",
-      "evidence": "신규 공개 프로젝트: 실제 사건의 조건 하나를 바꿔 데이터로 비교"
-    },
-    {
-      "url": "https://databrew.co.kr/articles/20261224-whatif-son-gold/",
-      "observed_at": "2026-12-25",
-      "evidence": "손흥민은 상무에 바로 갈 수도 없었다…금메달이 지운 21개월"
+      "evidence": "시즌 투웨이 계약 확률: 21.21% · 2026-12-25 기준 · M2"
     }
   ],
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "history": [
     {
       "date": "2026-12-18",
@@ -96,50 +84,24 @@
         "politube",
         "personnel"
       ]
+    },
+    {
+      "date": "2026-12-25",
+      "id": "whatif",
+      "headline": "그날, 다른 선택을 했다면 세상은 어떻게 달라졌을까?",
+      "score": 55,
+      "source_url": "https://whatif.databrew.co.kr/",
+      "recommendations": [
+        "ranked",
+        "hacking",
+        "leegpt",
+        "hongdam",
+        "son7",
+        "chip"
+      ]
     }
   ],
   "candidates": [
-    {
-      "pick": 0,
-      "id": "whatif",
-      "score": 55,
-      "scores": {
-        "launch": 20,
-        "timeliness": 30,
-        "update": 0,
-        "event": 0,
-        "interest": 0,
-        "rotation": 5
-      },
-      "source_url": "https://whatif.databrew.co.kr/",
-      "headline": "그날, 다른 선택을 했다면 세상은 어떻게 달라졌을까?",
-      "deck": "손흥민이 아시안게임에서 금메달을 따지 못했다면? 한국은행이 기준금리를 일찍 올렸다면? 실제 사건의 조건 하나를 바꾸고 세 갈래 시나리오를 데이터로 비교합니다.",
-      "featured": {
-        "id": "whatif",
-        "metric": "",
-        "metric_label": "",
-        "detail": "",
-        "lead_art": {
-          "src": "hub2/lead/whatif.webp",
-          "alt": "갈림길에서 축구 경기장과 금융가로 이어지는 두 경로를 표현한 가상의 서울 풍경 일러스트",
-          "ai_generated": true,
-          "width": 1380,
-          "height": 888
-        }
-      },
-      "sources": [
-        {
-          "url": "https://databrew.co.kr/projects/whatif/",
-          "observed_at": "2026-12-25",
-          "evidence": "신규 공개 프로젝트: 실제 사건의 조건 하나를 바꿔 데이터로 비교"
-        },
-        {
-          "url": "https://databrew.co.kr/articles/20261224-whatif-son-gold/",
-          "observed_at": "2026-12-25",
-          "evidence": "손흥민은 상무에 바로 갈 수도 없었다…금메달이 지운 21개월"
-        }
-      ]
-    },
     {
       "pick": 0,
       "id": "lee",
@@ -154,18 +116,18 @@
       },
       "source_url": "https://lee.databrew.co.kr/",
       "headline": "이현중 WATCH · 시즌 투웨이 계약 확률",
-      "deck": "모형 추정 · 전일 대비 −0.54%p · 2026-12-24 기준. 독자 모형 추정치입니다.",
+      "deck": "모형 추정 · 전일 대비 −0.53%p · 2026-12-25 기준. 독자 모형 추정치입니다.",
       "featured": {
         "id": "lee",
-        "metric": "21.74%",
+        "metric": "21.21%",
         "metric_label": "시즌 투웨이 계약 확률",
-        "detail": "2026-12-24 기준 · M2"
+        "detail": "2026-12-25 기준 · M2"
       },
       "sources": [
         {
           "url": "https://raw.githubusercontent.com/raspos/lee_watch/main/web/public/data/latest.json",
-          "observed_at": "2026-12-24",
-          "evidence": "시즌 투웨이 계약 확률: 21.74% · 2026-12-24 기준 · M2"
+          "observed_at": "2026-12-25",
+          "evidence": "시즌 투웨이 계약 확률: 21.21% · 2026-12-25 기준 · M2"
         }
       ]
     },
@@ -240,84 +202,77 @@
         "rotation": 0
       },
       "source_url": "https://atlas.databrew.co.kr/",
-      "headline": "칠레 광산과 우리 집 전선은 무슨 관계일까?",
-      "deck": "어른들의 사회과부도 · 2026-12-24 발행 영상",
+      "headline": "뉴질랜드 우유는 어떻게 바다를 건널까?",
+      "deck": "어른들의 사회과부도 · 2026-12-25 발행 영상",
       "featured": {
         "id": "atlas",
         "metric": "",
         "metric_label": "",
-        "detail": "",
-        "lead_art": {
-          "src": "hub2/lead/atlas-012-chl.webp",
-          "alt": "칠레 노천 구리 광산과 가정용 구리 전선을 연결한 특집 일러스트",
-          "ai_generated": true,
-          "width": 1536,
-          "height": 1024
-        }
+        "detail": ""
       },
       "sources": [
         {
-          "url": "https://videos.databrew.co.kr/#atlas-012-chl",
-          "observed_at": "2026-12-24",
-          "evidence": "칠레 광산과 우리 집 전선은 무슨 관계일까?"
+          "url": "https://videos.databrew.co.kr/#atlas-013-nzl",
+          "observed_at": "2026-12-25",
+          "evidence": "뉴질랜드 우유는 어떻게 바다를 건널까?"
         }
       ]
     },
     {
       "pick": 0,
       "id": "fx",
-      "score": 30,
+      "score": 35,
       "scores": {
         "launch": 0,
-        "timeliness": 0,
-        "update": 25,
+        "timeliness": 30,
+        "update": 0,
         "event": 0,
         "interest": 0,
         "rotation": 5
       },
       "source_url": "https://fx.databrew.co.kr/",
-      "headline": "FX워치 · 30일 후 원·달러 80% 예측구간",
-      "deck": "2027.01.23 전망 · 모델 P · 2026-12-24 기준. 독자 모형 추정치입니다.",
+      "headline": "달러 7.9% 뛸 때 원화도 7.8% 올랐다…AI 호황의 힘",
+      "deck": "달러가 4년 만의 연간 최대 상승률을 향하는 사이 원화는 강세를 보였습니다. FX워치의 아시아 4개 통화 비교와 30일 예측 구간으로 배경과 내년 변수를 살펴봅니다.",
       "featured": {
         "id": "fx",
-        "metric": "1,293.38–1,384.57원",
-        "metric_label": "30일 후 원·달러 80% 예측구간",
-        "detail": "2026-12-24 기준 · P"
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
       },
       "sources": [
         {
-          "url": "https://raw.githubusercontent.com/raspos/fx-odds/main/data/live_forecasts.csv",
-          "observed_at": "2026-12-24",
-          "evidence": "30일 후 원·달러 80% 예측구간: 1,293.38–1,384.57원 · 2026-12-24 기준 · P"
+          "url": "https://databrew.co.kr/articles/20261225-fx-dollar-won/",
+          "observed_at": "2026-12-25",
+          "evidence": "달러 7.9% 뛸 때 원화도 7.8% 올랐다…AI 호황의 힘"
         }
       ]
     },
     {
       "pick": 0,
-      "id": "hacking",
-      "score": 30,
+      "id": "whatif",
+      "score": 20,
       "scores": {
-        "launch": 0,
+        "launch": 20,
         "timeliness": 0,
-        "update": 25,
+        "update": 0,
         "event": 0,
         "interest": 0,
-        "rotation": 5
+        "rotation": 0
       },
-      "source_url": "https://hacking.databrew.co.kr/",
-      "headline": "Hacking워치 · 2026년 확인된 금융권 보안 사고",
-      "deck": "공식 발표 또는 복수 출처로 확인 · 2026-12-24 기준.",
+      "source_url": "https://whatif.databrew.co.kr/",
+      "headline": "만약에. WHAT IF?",
+      "deck": "그날, 다른 선택을 했다면 세상은 어떻게 달라졌을까?",
       "featured": {
-        "id": "hacking",
-        "metric": "74건",
-        "metric_label": "2026년 확인된 금융권 보안 사고",
-        "detail": "2026-12-24 기준 · 공식·복수 출처 확인"
+        "id": "whatif",
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
       },
       "sources": [
         {
-          "url": "https://raw.githubusercontent.com/raspos/hacking-watch/main/data/incidents.json",
-          "observed_at": "2026-12-24",
-          "evidence": "2026년 확인된 금융권 보안 사고: 74건 · 2026-12-24 기준 · 공식·복수 출처 확인"
+          "url": "https://databrew.co.kr/projects/whatif/",
+          "observed_at": "2026-12-25T11:29:54+09:00",
+          "evidence": "허브에서 신규 등록 확인"
         }
       ]
     }
@@ -334,71 +289,72 @@
       "image": "thumbs/korea-ranked.webp"
     },
     {
-      "id": "hacking",
-      "title": "Hacking워치",
+      "id": "fx",
+      "title": "FX워치",
       "series": "WATCH",
       "category": "데이터 추적",
-      "headline": "금융권은 얼마나, 어떻게 뚫렸나?",
-      "description": "금융권 해킹은 몇 건이고 피해는 얼마나 될까. Hacking워치는 2025년 이후 국내 금융회사 해킹·정보유출 사고를 하나의 DB로 모아 유출 인원과 건수, 피해 규모가 바뀐 이력을 보여줍니다. 당국 조치와 관련 보도도 사고별로 묶어 볼 수 있습니다.",
-      "url": "https://hacking.databrew.co.kr/",
-      "image": "thumbs/magazine/hacking-watch.webp"
+      "headline": "원/달러 환율은 앞으로 어디까지 움직일 수 있을까?",
+      "description": "환율은 어느 방향으로, 어디까지 움직일 수 있을까. FX워치는 달러당 원화값의 7일·30일 예상 구간과 특정 환율 도달 확률을 보여줍니다. 뉴스와 금융시장 압력지수로 움직임의 배경도 살펴봅니다.",
+      "url": "https://fx.databrew.co.kr/",
+      "image": "hub2/lead/fx.webp"
     },
     {
-      "id": "leegpt",
-      "title": "이재명GPT",
-      "series": "WATCHDOG",
-      "category": "검증·기록",
-      "headline": "대통령의 말은 취임 이후 어떻게 이어지고 달라졌을까?",
-      "description": "대통령의 말은 취임 이후 어떻게 이어지고 달라졌을까. 이재명GPT는 공개 발언을 주제별 타임라인으로 모으고 원문을 연결합니다. 말의 변화와 일관성, 말과 행동도 함께 살펴봅니다.",
-      "url": "https://leegpt.databrew.co.kr/",
-      "image": "thumbs/magazine/lee-gpt.webp"
-    },
-    {
-      "id": "hongdam",
-      "title": "홍담 크래프트",
-      "series": "CRAFT",
-      "category": "시뮬레이션",
-      "headline": "홍보팀장이 되어 6번의 위기 취재를 막아낼 수 있을까?",
-      "description": "단독 질문지를 받은 기업 홍보팀장의 하루는 어떨까. 여섯 번의 위기를 넘기며 기자의 질문에 대응하는 전략 게임입니다. 한정된 홍보예산과 체력, 평판을 관리해야 하고 기자 성향에 따라 같은 대응도 결과가 달라집니다.",
-      "url": "https://hongdam.databrew.co.kr/",
-      "image": "thumbs/hongdam-craft.webp"
-    },
-    {
-      "id": "son7",
-      "title": "손흥민 골 기념관",
-      "series": "SPORTS",
-      "category": "스포츠 기록",
-      "headline": "손흥민의 모든 골을 기록하다.",
-      "description": "손흥민의 통산 득점은 숫자 하나로 끝나지 않습니다. 프로 1군 공식 경기와 A매치 득점을 날짜·상대·시간대·방식별로 모은 디지털 기념관입니다. 팀과 시즌을 넘나들며 골의 기록과 확인 가능한 영상 자료를 찾아볼 수 있습니다.",
-      "url": "https://son7.databrew.co.kr/",
-      "image": "thumbs/son-goal-museum.webp"
-    },
-    {
-      "id": "chip",
-      "title": "CHIP CYCLE",
+      "id": "whatif",
+      "title": "만약에. WHAT IF?",
       "series": "LAB",
       "category": "데이터 실험",
-      "headline": "반도체 수출액은 폭증했는데 판매 개수는 줄었다.",
-      "description": "반도체 수출액이 늘었다면 물량이 늘어난 걸까, 가격이 오른 걸까. D램·플래시·복합구조칩의 20년 통관자료로 수출액과 수량, 단가를 비교합니다. 수출 증가를 가격 효과와 물량 효과로 나눠 보여줍니다.",
-      "url": "https://chip.databrew.co.kr/",
-      "image": "thumbs/chip-cycle.webp"
+      "headline": "그날, 다른 선택을 했다면 세상은 어떻게 달라졌을까?",
+      "description": "그날, 다른 선택을 했다면 세상은 어떻게 달라졌을까. WHAT IF?는 실제 사건의 조건 하나만 바꾸고 그 뒤를 데이터로 계산합니다. 손흥민의 금메달부터 한국은행 금리, 삼성물산 합병까지 세 갈래 시나리오를 실제 역사와 비교합니다.",
+      "url": "https://whatif.databrew.co.kr/",
+      "image": "hub2/lead/whatif.webp"
+    },
+    {
+      "id": "reconstruction",
+      "title": "재건축 크래프트",
+      "series": "CRAFT",
+      "category": "시뮬레이션",
+      "headline": "재건축 수주전에서 목표 수주액을 채울 수 있을까?",
+      "description": "재건축 시공권을 따내려면 어느 단지에 집중해야 할까. 건설사 영업본부장이 되어 15개 가상 단지의 수주전을 벌이는 게임입니다. 한정된 예산과 시공 능력 속에서 조합원 표심과 경쟁사의 움직임을 읽어야 합니다.",
+      "url": "https://reconstruction.databrew.co.kr/",
+      "image": "thumbs/reconstruction-craft.webp"
+    },
+    {
+      "id": "ewar",
+      "title": "E-WAR",
+      "series": "SPORTS",
+      "category": "스포츠 기록",
+      "headline": "기대를 뛰어넘은 선수는 누구인가?",
+      "description": "가장 잘한 선수와 기대보다 잘한 선수는 다를 수 있습니다. E-WAR는 과거 성적과 나이로 계산한 기대 WAR에서 실제 성과가 얼마나 벗어났는지 보여줍니다. 선수별·구단별 기대 초과 성적을 비교할 수 있습니다.",
+      "url": "https://ewar.databrew.co.kr/",
+      "image": "thumbs/e-war.webp"
+    },
+    {
+      "id": "politube",
+      "title": "폴리튜브100 WATCH",
+      "series": "WATCHDOG",
+      "category": "검증·기록",
+      "headline": "숫자로 보는 대한민국 정치 유튜브",
+      "description": "숫자로 보는 대한민국 정치 유튜브",
+      "url": "https://politube.databrew.co.kr/",
+      "image": "thumbs/magazine/politube.webp"
     }
   ],
   "mags": [
-    "hongdam",
-    "son7",
-    "chip"
+    "reconstruction",
+    "ewar",
+    "politube"
   ],
   "video_ids": [
+    "atlas-013-nzl",
     "ranked-009",
-    "atlas-012-chl",
-    "ranked-008"
+    "atlas-012-chl"
   ],
   "not_reviewed": [
     "bok",
     "debt",
     "pay",
     "gaemi",
+    "hacking",
     "politube",
     "leegpt",
     "leex",
