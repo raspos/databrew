@@ -1,5 +1,33 @@
 [
   {
+    "id": "20261225-fx-dollar-won",
+    "title": "달러 7.9% 뛸 때 원화도 7.8% 올랐다…AI 호황의 힘",
+    "url": "articles/20261225-fx-dollar-won/",
+    "outlet": "프로딴짓러",
+    "date": "2026-12-25",
+    "project": "fx-odds",
+    "tag": "FX워치",
+    "tagAuto": true,
+    "image": "thumbs/fx-odds.webp",
+    "summary": "달러가 4년 만의 연간 최대 상승률을 향하는 사이 원화는 강세를 보였습니다. FX워치의 아시아 4개 통화 비교와 30일 예측 구간으로 배경과 내년 변수를 살펴봅니다.",
+    "en": {
+      "title": "The Dollar Rose 7.9% and the Won 7.8%: Two Sides of the AI Boom",
+      "outlet": "databrew",
+      "summary": "FX Watch's verified Asian currency data and forecast range help explain the Korean won's strength despite a rising dollar."
+    },
+    "representative": {
+      "path": "thumbs/fx-odds.webp",
+      "width": 600,
+      "height": 270,
+      "credit": "databrew",
+      "rights": "original",
+      "source": "FX워치 기존 프로젝트 표지",
+      "alt": "FX워치 프로젝트 표지"
+    },
+    "sourceNote": "로이터 2026년 12월 23·24일 보도, 산업통상부 11월 수출입 동향(12월 1일), FX워치 DATA TRACE 2026년 12월 24일 검증본(한국은행 ECOS 731Y001), ICE 달러인덱스 일별 종가(Portfolio Terminal). 서울 외환시장 주간 종가 기준 원화 +7.8%와 ECOS 매매기준율 기준 +7.23%는 산식은 같으나 기준 시세가 다릅니다. 모델 P 예측구간은 12월 24일 기준 1월 23일 목표일의 80% 구간이며 방향이나 확정 가격을 보장하지 않습니다. 키움증권 김유미 연구원 12월 24일 보고서 「외환 수급이 주도하는 환율 방향성」 및 유안타증권 12월 24일 보고서 「환율과 금리의 판도를 바꾼 Chip Dollar」도 참고했습니다.",
+    "aiNote": "AI와 함께 기존 취재 원고를 독자용으로 다듬고 FX워치의 검증값과 공개된 일별 달러인덱스를 대조해 표와 선 그래프를 제작했습니다."
+  },
+  {
     "id": "20261224-whatif-son-gold",
     "title": "손흥민은 상무에 바로 갈 수도 없었다…금메달이 지운 21개월",
     "url": "articles/20261224-whatif-son-gold/",
