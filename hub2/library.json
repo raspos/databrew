@@ -286,7 +286,7 @@
       "id": "whatif",
       "url": "https://whatif.databrew.co.kr/",
       "img": "whatif"
-    }
+    , "lead_art": {"src":"hub2/lead/whatif.webp","alt":"갈림길에서 축구 경기장과 금융가로 이어지는 두 경로를 표현한 가상의 서울 풍경 일러스트","ai_generated":true,"width":1380,"height":888}}
   },
   "topics": [
     [
