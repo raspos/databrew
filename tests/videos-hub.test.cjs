@@ -142,3 +142,33 @@ check('injected local review copy can use undated previews with inline captions'
   await page.locator('.video-close').click();
   await page.locator('dialog').waitFor({state:'detached'});
 });
+
+test('legacy video entry preserves episode links and safe campaign tags without moving QA traffic', () => {
+  const page = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
+  const base = 'https://databrew.co.kr/videos/';
+  const target = 'https://videos.databrew.co.kr/';
+  assert.ok(page.includes('<link rel="canonical" href="' + target + '">'));
+  const code = page.split('<script id="legacy-video-route">')[1].split('</script>')[0];
+  function destination(href, debug = false) {
+    let next;
+    const location = new URL(href, base);
+    location.replace = url => { next = url; };
+    require('node:vm').runInNewContext(code, {
+      location, URL, URLSearchParams, sessionStorage: { getItem: () => debug ? '1' : null }
+    });
+    return next;
+  }
+  assert.equal(destination(base), target);
+  assert.equal(destination('index.html?utm_source=threads&code=private&utm_medium=social#ranked-001'),
+               target + '?utm_source=threads&utm_medium=social#ranked-001');
+  assert.equal(destination('?utm_term=user%40example.com&next=https://example.org#access_token=test'), target);
+  for (const entry of fs.readdirSync(dir).filter(n => /^feed(?:-\d+)?\.json$/.test(n))) {
+    for (const item of JSON.parse(fs.readFileSync(path.join(dir, entry), 'utf8')).items) {
+      if (item.status === 'published') assert.equal(destination('#' + item.contentId), target + '#' + item.contentId);
+    }
+  }
+  for (const uri of ['?qa=1','?databrew_debug=1','?preview','feed.json','media/demo.mp4','http://localhost/videos/',target]) {
+    assert.equal(destination(uri), undefined);
+  }
+  assert.equal(destination(base, true), undefined);
+});

@@ -52,8 +52,8 @@ nav a{color:#f7f4ef}
 .kicker strong{font-weight:700}
 .kicker i{display:block;width:30px;height:1px;background:#b98558}
 .kicker span{font-weight:500}
-h1,h2,h3{color:var(--navy);font-weight:700}
-h1{font-size:49px;line-height:1.19;letter-spacing:-.058em;margin:16px 0 17px}
+.lead-heading,h2,h3{color:var(--navy);font-weight:700}
+.lead-heading{font-size:49px;line-height:1.19;letter-spacing:-.058em;margin:16px 0 17px}
 .deck{font-size:17px;line-height:1.65;letter-spacing:-.029em;color:#42525a;width:480px}
 .split{width:448px;margin:23px 0 27px}
 .parts{font-size:16px;line-height:1.4;font-weight:600;color:#215d61}
@@ -171,7 +171,7 @@ footer{padding:40px 0 28px}
 .mobile .feature-text{width:100%}
 .mobile .kicker{font-size:13px;line-height:20px;gap:10px}
 .mobile .kicker i{width:21px}
-.mobile h1{font-size:33px;line-height:1.23;margin:10px 0 11px;letter-spacing:-.052em}
+.mobile .lead-heading{font-size:33px;line-height:1.23;margin:10px 0 11px;letter-spacing:-.052em}
 .mobile .deck{font-size:15px;line-height:1.6;width:350px}
 .mobile .split{margin:15px 0 19px;width:350px}
 .mobile .parts{font-size:14px}
@@ -494,7 +494,7 @@ to{opacity:1;transform:translateX(0)}
 .mobile .numbers .fullpic{padding-left:10px;gap:5px}
 .desktop .storylist{height:468px}
 .desktop .story{padding:18px 0}
-.feature h1{white-space:pre-line;overflow-wrap:anywhere}
+.feature .lead-heading{white-space:pre-line;overflow-wrap:anywhere}
 .feature .deck{overflow-wrap:anywhere}
 .catalog-content,.de-shell{color:#142e3a;background:var(--paper);width:100%;text-align:left;letter-spacing:-.025em}
 .catalog-content{padding:24px 36px 32px}
@@ -580,7 +580,7 @@ a:hover h3,.fullpic:hover,.textlink:hover,.footnav a:hover,.legal a:hover{text-d
 .hero-art{width:100%;height:auto;aspect-ratio:1.5}
  .feature-text{width:41%}
 .deck,.split{width:100%}
-h1{font-size:clamp(36px,3.65vw,47px)}
+.lead-heading{font-size:clamp(36px,3.65vw,47px)}
  .deck{font-size:16px}
 .parts span{font-size:13px;margin-left:5px}
 .parts b{font-size:24px}
@@ -702,7 +702,7 @@ h1{font-size:clamp(36px,3.65vw,47px)}
 }
 @media(prefers-color-scheme:dark){
  :root{--paper:#12191e;--line:#36464d;--ink:#f1f3f3;--sub:#c3cfcf;--copper:#f8c49c}
- h1,h2,h3,.deck,.textlink,.parts span,.story-pv,.story-pv b,.numbers .fullpic,.compact-pick p,.metadata time,.metadata strong,.cliptext strong,.archive-count,.archive-count b,.archive-count span:first-child,.series-line,.series-line b,.series-line .small-series-0,.parts>div,.parts>div+div{color:#f1f3f3}
+ .lead-heading,h2,h3,.deck,.textlink,.parts span,.story-pv,.story-pv b,.numbers .fullpic,.compact-pick p,.metadata time,.metadata strong,.cliptext strong,.archive-count,.archive-count b,.archive-count span:first-child,.series-line,.series-line b,.series-line .small-series-0,.parts>div,.parts>div+div{color:#f1f3f3}
  .now{background:#252e35;border-color:#40505b}
 .nowname,.flash-item time{color:#ffcdac}
  .catalog-content,.topic-group h4,.catalog-content h3,#preview5 .cat-title h3,.src5{color:#132f3c}
@@ -744,7 +744,7 @@ h1{font-size:clamp(36px,3.65vw,47px)}
 .brew-heading h2{font-size:26px}.edition-date{font:500 12px var(--mono);color:var(--sub)}
 .feature{padding:20px 0 24px;gap:4%;align-items:center}
 .desktop .feature .hero-link{width:51%;display:block}
-.desktop .feature-text{width:45%}.desktop .feature h1{font-size:clamp(27px,3.25vw,45px);margin:9px 0 10px}
+.desktop .feature-text{width:45%}.desktop .feature .lead-heading{font-size:clamp(27px,3.25vw,45px);margin:9px 0 10px}
 .feature .deck{width:100%;font-size:15px;line-height:1.6}
 .feature .split{margin:15px 0 17px}.feature .cta{height:42px}
 .feature .lead-metric{margin:14px 0;display:grid;gap:1px}.feature .lead-metric[hidden],.feature .split[hidden]{display:none}
@@ -780,7 +780,7 @@ h1{font-size:clamp(36px,3.65vw,47px)}
  .mobile .navtop .tools{gap:9px}
  .mobile .brew-heading{margin:16px 0 0}.mobile .brew-heading h2{font-size:21px}
  .mobile .feature{padding:14px 0 20px;gap:12px}
- .mobile .feature h1{font-size:26px;margin:5px 0 6px}
+ .mobile .feature .lead-heading{font-size:26px;margin:5px 0 6px}
  .mobile .feature .deck{font-size:14px}
  .mobile .two{display:grid;grid-template-columns:1fr 1fr;gap:11px}
  .mobile .two .section-head{height:43px;gap:4px}.mobile .two .section-title h2{font-size:16px}.mobile .two .textlink{font-size:11px}

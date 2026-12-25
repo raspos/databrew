@@ -33,4 +33,4 @@ IFR이 꼽은 한국의 가장 큰 산업용 로봇 수요처는 전기·전자 
 
 databrew의 실험은 계속됩니다.
 
-[국뽕의 과학](https://ranked.databrew.co.kr/) · [첫 편 영상 보기](https://databrew.co.kr/videos/#ranked-001) · [어른들의 사회과부도](https://atlas.databrew.co.kr/)
+[국뽕의 과학](https://ranked.databrew.co.kr/) · [첫 편 영상 보기](https://videos.databrew.co.kr/#ranked-001) · [어른들의 사회과부도](https://atlas.databrew.co.kr/)

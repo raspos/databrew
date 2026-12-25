@@ -60,8 +60,11 @@ class HubDailyTests(unittest.TestCase):
             self.assertEqual(html, rendered)
             features = re.findall(r'<section class="feature"[^>]*>.*?</section>', rendered, re.S)
             self.assertEqual(len(features),2)
+            self.assertEqual(len(re.findall(r'<h1\b',rendered)),1)
+            self.assertIn('<h1 class="lead-heading">',features[0])
+            self.assertIn('<div class="lead-heading" role="heading" aria-level="1">',features[1])
             for feature in features:
-                self.assertIn('<h1>'+daily.escape(item['headline'][:90].strip())+'</h1>',feature)
+                self.assertRegex(feature, r'class="lead-heading"[^>]*>'+re.escape(daily.escape(item['headline'][:90].strip()))+r'</(?:h1|div)>')
             self.assertEqual(rendered.count('datetime="'+item['date']+'"'), 2)
         self.assertEqual(daily.render_initial_lead(html,item,library,dict(edition,auto=False)),html)
         blank = lambda s: re.sub(r'<section class="feature"[^>]*>.*?</section>|<time class="edition-date"[^>]*>.*?</time>', '', s, flags=re.S)

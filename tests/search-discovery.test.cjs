@@ -189,3 +189,11 @@ test('preview does not opt excluded pages in when robots directives are space se
   assert.equal(seo.largePreview('<meta name="robots" content="index, max-image-preview :none">'),
     '<meta name="robots" content="index, max-image-preview:large">');
 });
+
+test('the FX chart keeps its accessible name with a single document title', () => {
+  const html = read('articles/20261225-fx-dollar-won/index.html');
+  assert.equal((html.match(/<title\b/gi) || []).length, 1);
+  const tag = html.match(/<svg\b[^>]*\baria-labelledby="dxychart"[^>]*>/)[0];
+  assert.match(tag, /role="img"/);
+  assert.ok(html.includes('<desc id="dxychart">2026년 일별 달러인덱스: 지난해 말 98.28에서 12월 24일 106.06으로 상승</desc>'));
+});

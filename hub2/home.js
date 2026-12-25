@@ -86,7 +86,7 @@ function apply(root,library,preserveInitialLead=false){
  const deck=(edition.deck||'').trim()||f[2];
  el('.feature').setAttribute('aria-label','오늘의 특집 · '+project.title);
  el('.kicker span').textContent=project.title;
- el('.feature h1').textContent=head;
+ el('.feature .lead-heading').textContent=head;
  el('.feature .deck').textContent=deck;
  el('.edition-date').textContent=edition.date||date;
  el('.edition-date').dateTime=edition.date||'';

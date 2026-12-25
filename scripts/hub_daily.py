@@ -282,7 +282,7 @@ def render_initial_lead(html, item, library, edition):
         block = replace(block,r'<img\b[^>]*class="hero-art"[^>]*>',image_tag)
         block = replace(block,r'<span class="hero-credit"[^>]*>',lambda m:hidden(m[0],not(dedicated and asset.get('ai_generated') is True)))
         block = replace(block,r'(<div class="kicker">.*?<span>).*?(</span>)',lambda m:m[1]+escape(project['title'])+m[2])
-        block = replace(block,r'(<h1>).*?(</h1>)',lambda m:m[1]+escape(headline)+m[2])
+        block = replace(block,r'(<(h1|div) class="lead-heading"[^>]*>).*?(</\2>)',lambda m:m[1]+escape(headline)+m[3])
         block = replace(block,r'(<p class="deck">).*?(</p>)',lambda m:m[1]+escape(deck)+m[2])
         block = replace(block,r'(<div class="lead-metric"[^>]*>).*?</div>',lambda m:hidden(m[1],not lead.get('metric'))+'<b>'+escape(lead.get('metric') or '')+'</b><span>'+escape(lead.get('metric_label') or '')+'</span><small>'+escape(lead.get('detail') or '')+'</small></div>')
         block = replace(block,r'<div class="split"[^>]*>',lambda m:hidden(m[0],True))

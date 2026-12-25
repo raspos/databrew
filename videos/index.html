@@ -4,6 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VIDEOS | databrew</title>
+<link rel="canonical" href="https://videos.databrew.co.kr/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script id="legacy-video-route">
+(() => {
+  // Keep the unmeasured reader for local previews and QA. Never redirect feeds or media.
+  if (!['https://databrew.co.kr', 'https://www.databrew.co.kr'].includes(location.origin) ||
+      !/^\/videos\/(?:index\.html)?$/.test(location.pathname)) return;
+  const params = new URLSearchParams(location.search);
+  for (const key of params.keys()) {
+    if (/^(?:databrew_debug|databrew_qa|qa|preview|debug|gtm_debug)$/i.test(key)) return;
+  }
+  try {
+    if (sessionStorage.getItem('databrew_analytics_debug') === '1') return;
+  } catch { return; }
+  const target = new URL('https://videos.databrew.co.kr/');
+  if (/^#(?:atlas-\d{3}-[a-z]{3}|ranked-\d{3}|all|top)$/.test(location.hash)) target.hash = location.hash;
+  for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) {
+    const value = params.get(key);
+    if (value && /^[a-zA-Z0-9_ .-]{1,100}$/.test(value)) target.searchParams.set(key, value);
+  }
+  location.replace(target.href);
+})();
+</script>
 <meta name="description" content="databrew의 짧은 데이터 이야기. 영상을 보며 대본을 읽고 더 많은 통계를 탐색하세요.">
 <meta name="theme-color" content="#D6D5D0">
 <link rel="stylesheet" href="reader.css">
