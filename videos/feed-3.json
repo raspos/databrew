@@ -3,6 +3,33 @@
     {
       "seriesId": "ranked",
       "seriesName": "국뽕의 과학",
+      "contentId": "ranked-002",
+      "episode": "002",
+      "title": "한국보다 출산율이 낮은 곳은 어디일까?",
+      "subtitle": "합계출산율",
+      "countryCode": "KOR",
+      "country": "대한민국",
+      "publishedAt": "2026-12-17",
+      "duration": 55,
+      "videoUrl": "media/ranked_002_fertility.mp4",
+      "thumbnailUrl": "media/ranked_002_fertility.jpg",
+      "captionsUrl": "media/ranked_002_fertility.vtt",
+      "allowDownload": true,
+      "relatedUrl": "https://ranked.databrew.co.kr/",
+      "relatedLabel": "국뽕의 과학 바로가기",
+      "relatedProjectId": "korea-ranked",
+      "status": "published",
+      "en": {
+        "seriesName": "Korea, Ranked. (Korean)",
+        "title": "Where is the fertility rate even lower than in South Korea?",
+        "subtitle": "Total fertility rate",
+        "country": "South Korea",
+        "relatedLabel": "Explore Korea, Ranked."
+      }
+    },
+    {
+      "seriesId": "ranked",
+      "seriesName": "국뽕의 과학",
       "contentId": "ranked-001",
       "episode": "001",
       "title": "한국 공장엔 로봇이 얼마나 많을까?",

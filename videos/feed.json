@@ -1,6 +1,33 @@
 {
   "items": [
     {
+      "seriesId": "atlas",
+      "seriesName": "어른들의 사회과부도",
+      "contentId": "atlas-013-nzl",
+      "episode": "013",
+      "title": "뉴질랜드 우유는 어떻게 바다를 건널까?",
+      "subtitle": "이 나라는 뭘로 돈 벌까?",
+      "countryCode": "NZL",
+      "country": "뉴질랜드",
+      "relatedUrl": "https://atlas.databrew.co.kr/",
+      "relatedLabel": "사회과부도 바로가기",
+      "relatedProjectId": "sahoegwabudo",
+      "en": {
+        "seriesName": "The World Atlas for Adults (Korean)",
+        "title": "How does New Zealand milk cross the ocean?",
+        "subtitle": "How does this country make money?",
+        "country": "New Zealand",
+        "relatedLabel": "Explore the atlas"
+      },
+      "duration": 64,
+      "videoUrl": "media/atlas_013_nzl.mp4",
+      "thumbnailUrl": "media/atlas_013_nzl.webp",
+      "captionsUrl": "media/atlas_013_nzl.vtt",
+      "allowDownload": true,
+      "status": "published",
+      "publishedAt": "2026-12-25"
+    },
+    {
       "seriesId": "ranked",
       "seriesName": "국뽕의 과학",
       "contentId": "ranked-009",
@@ -188,33 +215,6 @@
         "country": "South Korea",
         "relatedLabel": "Explore Korea, Ranked."
       }
-    },
-    {
-      "seriesId": "atlas",
-      "seriesName": "어른들의 사회과부도",
-      "contentId": "atlas-009-sgp",
-      "episode": "009",
-      "title": "싱가포르 수출액이 GDP보다 큰 이유는?",
-      "subtitle": "이 나라는 뭘로 돈 벌까?",
-      "countryCode": "SGP",
-      "country": "싱가포르",
-      "relatedUrl": "https://atlas.databrew.co.kr/",
-      "relatedLabel": "사회과부도 바로가기",
-      "relatedProjectId": "sahoegwabudo",
-      "en": {
-        "seriesName": "The World Atlas for Adults (Korean)",
-        "title": "How can Singapore export more than its GDP?",
-        "subtitle": "How does this country make money?",
-        "country": "Singapore",
-        "relatedLabel": "Explore the atlas"
-      },
-      "duration": 64,
-      "videoUrl": "media/atlas_009_sgp.mp4",
-      "thumbnailUrl": "media/atlas_009_sgp.webp",
-      "captionsUrl": "media/atlas_009_sgp.vtt",
-      "allowDownload": true,
-      "status": "published",
-      "publishedAt": "2026-12-21"
     }
   ],
   "older": "feed-2.json"
