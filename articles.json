@@ -16,15 +16,15 @@
       "summary": "FX Watch's verified Asian currency data and forecast range help explain the Korean won's strength despite a rising dollar."
     },
     "representative": {
-      "path": "thumbs/fx-odds.webp",
-      "width": 600,
-      "height": 270,
+      "path": "articles/20261225-fx-dollar-won/preview.png",
+      "width": 1600,
+      "height": 900,
       "credit": "databrew",
       "rights": "original",
-      "source": "FX워치 기존 프로젝트 표지",
-      "alt": "FX워치 프로젝트 표지"
+      "source": "한국은행 ECOS 731Y001 매매기준율 · FX워치 DATA TRACE",
+      "alt": "아시아 4개 통화의 달러 대비 가치 변화 · 한국 원화 +7.23%, 중국 위안화 +4.39%, 일본 엔화 −3.39%, 대만달러 −5.48%"
     },
-    "sourceNote": "로이터 2026년 12월 23·24일 보도, 산업통상부 11월 수출입 동향(12월 1일), FX워치 DATA TRACE 2026년 12월 24일 검증본(한국은행 ECOS 731Y001), ICE 달러인덱스 일별 종가(Portfolio Terminal). 서울 외환시장 주간 종가 기준 원화 +7.8%와 ECOS 매매기준율 기준 +7.23%는 산식은 같으나 기준 시세가 다릅니다. 모델 P 예측구간은 12월 24일 기준 1월 23일 목표일의 80% 구간이며 방향이나 확정 가격을 보장하지 않습니다. 키움증권 김유미 연구원 12월 24일 보고서 「외환 수급이 주도하는 환율 방향성」 및 유안타증권 12월 24일 보고서 「환율과 금리의 판도를 바꾼 Chip Dollar」도 참고했습니다.",
+    "sourceNote": "12월 10~24일 매매기준율 범위는 FX워치 DATA TRACE 공개 관측값에서 산출했습니다. 로이터 2026년 12월 23·24일 보도, 산업통상부 11월 수출입 동향(12월 1일), FX워치 DATA TRACE 2026년 12월 24일 검증본(한국은행 ECOS 731Y001), ICE 달러인덱스 일별 종가(Portfolio Terminal). 서울 외환시장 주간 종가 기준 원화 +7.8%와 ECOS 매매기준율 기준 +7.23%는 산식은 같으나 기준 시세가 다릅니다. 모델 P 예측구간은 12월 24일 기준 1월 23일 목표일의 80% 구간이며 방향이나 확정 가격을 보장하지 않습니다. 키움증권 김유미 연구원 12월 24일 보고서 「외환 수급이 주도하는 환율 방향성」 및 유안타증권 12월 24일 보고서 「환율과 금리의 판도를 바꾼 Chip Dollar」도 참고했습니다.",
     "aiNote": "AI와 함께 기존 취재 원고를 독자용으로 다듬고 FX워치의 검증값과 공개된 일별 달러인덱스를 대조해 표와 선 그래프를 제작했습니다."
   },
   {
@@ -98,13 +98,13 @@
       "outlet": "databrew"
     },
     "representative": {
-      "path": "thumbs/magazine/road-to-50k.webp",
-      "width": 720,
-      "height": 324,
+      "path": "articles/20261224-road-to-50k-defense/preview.png",
+      "width": 1600,
+      "height": 900,
       "credit": "databrew",
       "rights": "original",
-      "source": "ROAD TO $50K 기존 프로젝트 표지",
-      "alt": "항구와 도시를 배경으로 한 ROAD TO $50K 프로젝트 표지"
+      "source": "세계은행 WDI · ROAD TO $50K · 시장환율 기준 1인당 명목 GNI",
+      "alt": "5만 달러 돌파 후 다시 밑돈 7개국의 1인당 명목 GNI 최저액 · 일본 35854달러, 아일랜드 39955달러, 스위스 41631달러, 캐나다 41797달러, 네덜란드 45139달러, 독일 48599달러, 호주 49121달러"
     },
     "sourceNote": "세계은행 WDI 명목 GDP(NY.GDP.MKTP.CD), 명목 GNI(NY.GNP.MKTP.CD), 총인구(SP.POP.TOTL) 및 ROAD TO $50K 2026년 12월 21일 갱신 데이터. 기본 비교국 14개국, 2025년까지 실제 연간 관측치. 내년 GNI 기준 환율은 연합뉴스가 재정경제부 전망을 토대로 추산한 GDP 기준 1388.7원에 과거 연도별 GNI/GDP 비율의 단순 평균(2016~2025년, 2021~2025년 또는 2025년 단년)을 곱해 계산한 조건부 추산이며, 공식 GNI 전망은 아닙니다. 본문 요인별 분해는 회계적 분해이며 인과관계 추정이 아닙니다.",
     "aiNote": "AI와 함께 원고를 다듬고 ROAD TO $50K 원자료에서 GDP·GNI를 구분하여 재계산하고 표를 구성했습니다."

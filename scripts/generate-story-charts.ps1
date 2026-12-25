@@ -1,4 +1,4 @@
-# Windows PowerShell 5 or later. All graphics are drawn from story facts.
+﻿# Windows PowerShell 5 or later. All graphics are drawn from story facts.
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
 $charts = Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot 'story-charts.json') | ConvertFrom-Json
@@ -20,6 +20,8 @@ function Write-ChartLabel ($msg,$x,$y,$size,$ink,$right=$false,$strong=$false,$l
 }
 foreach ($item in $charts.PSObject.Properties) {
   $id = $item.Name
+  if ($id -eq "20261225-fx-dollar-won") { & (Join-Path $PSScriptRoot "fx-20261225-preview.ps1") -HubRoot (Split-Path $PSScriptRoot -Parent); continue }
+  if ($id -eq "20261224-road-to-50k-defense") { & (Join-Path $PSScriptRoot "road-20261224-preview.ps1") -HubRoot (Split-Path $PSScriptRoot -Parent); continue }
   if ($id -notmatch '^\d{8}-[a-z0-9-]+$') {throw "Invalid ID"}
   $chart = $item.Value
   $image = [Drawing.Bitmap]::new(1600,900)
