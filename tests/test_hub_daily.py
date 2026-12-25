@@ -137,6 +137,26 @@ class HubDailyTests(unittest.TestCase):
         links=re.findall(r'<a class="video"[^>]*href="https://videos.databrew.co.kr/#([^"]+)"',html)
         self.assertEqual(links,[v['contentId'] for v in latest]*2)
 
+    def test_home_image_labels_and_brand_icons(self):
+        for file in ('index.html', 'en/index.html'):
+            html = (ROOT / file).read_text(encoding='utf-8')
+            for ext in ('ico', 'svg'):
+                self.assertIn(f'href="/favicon.{ext}"', html)
+                self.assertTrue((ROOT / f'favicon.{ext}').is_file())
+            for tag in re.findall(r'<img\b[^>]*>', html):
+                # The English hidden placeholder has no src until the people feed loads.
+                if ' src="' in tag:
+                    self.assertRegex(tag, r' alt="[^"]+"')
+        feed = daily.read(ROOT/'videos/feed.json')
+        html = (ROOT/'index.html').read_text(encoding='utf-8')
+        for video in feed['items']:
+            video.pop('thumbnailAlt', None)
+        updated = daily.render_initial_videos(html, dt.datetime.now(daily.KST).date(), feed)
+        covers = re.findall(r'<img\b[^>]*src="videos/media/[^>]*>', updated)
+        self.assertEqual(len(covers), 8)
+        for cover in covers:
+            self.assertRegex(cover, r' alt="[^"]+"')
+
     def test_no_boost_for_future_or_stale_observations(self):
         day = dt.date(2026, 12, 18)
         project = dict(id='example', first_seen='2026-12-19')

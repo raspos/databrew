@@ -47,6 +47,7 @@
       linkText: get('relatedLabel') || label('관련 콘텐츠 보기', 'Related content'),
       series: get('seriesName') + ' · ' + String(item.episode).padStart(3, '0'),
       title: get('title'),
+      posterAlt: (en ? item.en?.thumbnailAlt : item.thumbnailAlt) || '',
       date, seriesId: item.seriesId,
       cues: preview && Array.isArray(item.cues) ? item.cues : null,
       duration: Math.floor(item.duration / 60) + ':' + pad(item.duration % 60)
@@ -253,7 +254,7 @@
     const row = element('div', 'video-open');
     const poster = element('span', 'video-poster');
     const img = element('img');
-    img.alt = '';
+    img.alt = item.posterAlt;
     img.loading = 'lazy';
     img.decoding = 'async';
     img.width = 432;

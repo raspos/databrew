@@ -17,11 +17,13 @@
         "title": "How does New Zealand milk cross the ocean?",
         "subtitle": "How does this country make money?",
         "country": "New Zealand",
-        "relatedLabel": "Explore the atlas"
+        "relatedLabel": "Explore the atlas",
+        "thumbnailAlt": "Milk and cheese beneath the flag of New Zealand"
       },
       "duration": 64,
       "videoUrl": "media/atlas_013_nzl.mp4",
       "thumbnailUrl": "media/atlas_013_nzl.webp",
+      "thumbnailAlt": "뉴질랜드 국기 아래 우유 팩과 치즈, 우유로 세계를 먹여 살릴까?",
       "captionsUrl": "media/atlas_013_nzl.vtt",
       "allowDownload": true,
       "status": "published",
@@ -40,6 +42,7 @@
       "duration": 65,
       "videoUrl": "media/ranked_009_gender_pay.mp4",
       "thumbnailUrl": "media/ranked_009_gender_pay.jpg",
+      "thumbnailAlt": "태극기 위에 표시한 백분율 기호와 남녀 임금 격차 질문",
       "captionsUrl": "media/ranked_009_gender_pay.vtt",
       "allowDownload": true,
       "relatedUrl": "https://ranked.databrew.co.kr/",
@@ -51,7 +54,8 @@
         "title": "How wide is South Korea’s gender pay gap?",
         "subtitle": "Gender pay gap",
         "country": "South Korea",
-        "relatedLabel": "Explore Korea, Ranked."
+        "relatedLabel": "Explore Korea, Ranked.",
+        "thumbnailAlt": "A percentage symbol over the Korean flag on a gender pay gap cover"
       }
     },
     {
@@ -71,11 +75,13 @@
         "title": "What connects Chile’s mines to the wires in your home?",
         "subtitle": "How does this country make money?",
         "country": "Chile",
-        "relatedLabel": "Explore the atlas"
+        "relatedLabel": "Explore the atlas",
+        "thumbnailAlt": "The Chilean flag and a lightning bolt representing the link between copper and power lines"
       },
       "duration": 65,
       "videoUrl": "media/atlas_012_chl.mp4",
       "thumbnailUrl": "media/atlas_012_chl.webp",
+      "thumbnailAlt": "칠레 국기와 번개 기호, 세계 전선의 출발점은?",
       "captionsUrl": "media/atlas_012_chl.vtt",
       "allowDownload": true,
       "status": "published",
@@ -94,6 +100,7 @@
       "duration": 65,
       "videoUrl": "media/ranked_008_gdp_per_capita.mp4",
       "thumbnailUrl": "media/ranked_008_gdp_per_capita.jpg",
+      "thumbnailAlt": "태극기를 배경으로 한국과 일본의 1인당 GDP를 비교하는 표지",
       "captionsUrl": "media/ranked_008_gdp_per_capita.vtt",
       "allowDownload": true,
       "relatedUrl": "https://ranked.databrew.co.kr/",
@@ -105,7 +112,8 @@
         "title": "How does South Korea’s GDP per capita compare with Japan’s?",
         "subtitle": "Nominal GDP per capita",
         "country": "South Korea",
-        "relatedLabel": "Explore Korea, Ranked."
+        "relatedLabel": "Explore Korea, Ranked.",
+        "thumbnailAlt": "The Korean flag on a cover comparing GDP per capita in Korea and Japan"
       }
     },
     {

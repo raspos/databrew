@@ -198,7 +198,7 @@
       poster.dataset.series = clean(v.seriesId);
       poster.querySelector('.poster-copy span').textContent = v.seriesId === 'atlas' ? '사회과부도' : v.seriesName;
       poster.querySelector('.poster-copy b').textContent = coverHook(v);
-      image.alt = ''; image.loading = 'lazy'; image.hidden = false;
+      image.alt = clean(v.thumbnailAlt) || clean(v.seriesName) + ' · ' + coverHook(v); image.loading = 'lazy'; image.hidden = false;
       image.onerror = () => { image.hidden = true; };
       image.style.objectPosition = '';
       image.src = imageURL(v.thumbnailUrl, folder);

@@ -389,7 +389,8 @@ def render_initial_videos(html, day, feed):
         text=replace(text,r'<div class="poster editorial-poster"[^>]*>',lambda m:attr(m[0],'data-series',v['seriesId']))
         text=replace(text,r'(<div class="poster-copy"[^>]*><span>).*?(</span><b>).*?(</b>)',
                      lambda m:m[1]+escape('사회과부도' if v['seriesId']=='atlas' else v['seriesName'])+m[2]+escape(video_hook(v))+m[3])
-        text=replace(text,r'<img\b[^>]*>',lambda m:attr(m[0],'src','videos/'+v['thumbnailUrl']))
+        cover_alt = ' '.join(str(v.get('thumbnailAlt') or '').split()) or v['seriesName']+' · '+video_hook(v)
+        text=replace(text,r'<img\b[^>]*>',lambda m:attr(attr(m[0],'alt',cover_alt),'src','videos/'+v['thumbnailUrl']))
         text=replace(text,r'(<div class="duration mono">).*?(</div>)',lambda m:m[1]+f"{v['duration']//60:02d}:{v['duration']%60:02d}"+m[2])
         text=replace(text,r'(<div class="cliptext"><strong>).*?(</strong><h3>).*?(</h3>)',
                      lambda m:m[1]+escape(v['seriesName'])+m[2]+escape(v['title'])+m[3])
