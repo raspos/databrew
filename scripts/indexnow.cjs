@@ -9,6 +9,7 @@ const seo = require('./search-discovery.js');
 
 const host = 'databrew.co.kr';
 const base = 'https://' + host + '/';
+const proofPath = key => 'articles/indexnow-' + key + '.txt';
 const endpoint = 'https://searchadvisor.naver.com/indexnow';
 const normalize = s => s.replace(/\r\n/g, '\n');
 const read = p => normalize(fs.readFileSync(p, 'utf8'));
@@ -65,7 +66,7 @@ async function get(path) {
   assert.ok(!path.includes('..') && /^[a-zA-Z0-9_.-][a-zA-Z0-9_./-]*$/.test(path), 'Unsafe public path');
   const res = await fetch(base + path, {redirect:'error', cache:'no-store', signal:AbortSignal.timeout(15000)});
   if (res.status !== 200) throw Object.assign(Error('Public GET HTTP ' + res.status), {code:res.status});
-  if (/\b(noindex|none)\b/i.test(res.headers.get('x-robots-tag') || '')) throw Error('Indexing blocked by header');
+  if (!/^articles\/indexnow-[0-9a-f]{48}\.txt$/.test(path) && /\b(noindex|none)\b/i.test(res.headers.get('x-robots-tag') || '')) throw Error('Indexing blocked by header');
   return normalize(await res.text());
 }
 
@@ -83,7 +84,7 @@ function validatePage(a, html, sitemap) {
 }
 
 async function verify(entries, key, request=get, expected=read) {
-  if ((await request(key + '.txt')).trim() !== key) throw Error('IndexNow proof differs');
+  if ((await request(proofPath(key))).trim() !== key) throw Error('IndexNow proof differs');
   if (!entries.length) return [];
   // A changed crawl policy requires review. The current hub explicitly allows all.
   const robots = (await request('robots.txt')).split('\n')
@@ -106,7 +107,7 @@ async function submit(urls, key, send=fetch) {
   assert.ok(urls.length <= 10000 && urls.every(url => /^https:\/\/databrew\.co\.kr\/articles\/[\w-]+\/$/.test(url)),
     'Disallowed batch');
   const res = await send(endpoint, {method:'POST', redirect:'error', signal:AbortSignal.timeout(20000),
-    headers:{'Content-Type':'application/json; charset=utf-8'}, body:JSON.stringify({host,key,urlList:urls})});
+    headers:{'Content-Type':'application/json; charset=utf-8'}, body:JSON.stringify({host,key,keyLocation:base+proofPath(key),urlList:urls})});
   if (![200,202].includes(res.status)) throw Error('IndexNow HTTP ' + res.status + ', no automatic resubmission');
   return 'IndexNow · HTTP ' + res.status + (res.status === 202 ? ' · key check pending' : ' · received') +
     ' · indexing unconfirmed\n' + urls.join('\n');
@@ -115,7 +116,6 @@ async function submit(urls, key, send=fetch) {
 // A successful Pages deployment of this commit or its successor is a
 // prerequisite. A workflow success alone says nothing about the live HTML.
 function pagesReady() {
-  const api = path => JSON.parse(execFileSync('gh', ['api', 'repos/raspos/databrew/' + path], {encoding:'utf8'}));
   const deployments = api('deployments?environment=github-pages&per_page=5');
   for (const d of deployments) {
     if (!Number.isSafeInteger(d.id) || !/^[0-9a-f]{40}$/.test(d.sha)) continue;
@@ -129,40 +129,89 @@ function pagesReady() {
   return false;
 }
 
+// A manual recovery is bound to one previously paused main push. Do not
+// accept hand-entered URLs or backfill a list from the sitemap.
+function recover(runId, runNumber, api, log, compare=missedStories) {
+  if (!/^[1-9]\d{0,18}$/.test(runId) || !/^[1-9]\d*$/.test(runNumber)) throw Error('Invalid run reference');
+  const run = api('actions/runs/' + runId);
+  if (run.event !== 'push' || run.head_branch !== 'main' || run.path !== '.github/workflows/indexnow.yml' ||
+      run.head_repository?.full_name !== 'raspos/databrew' || run.run_attempt !== 1 || run.status !== 'completed' ||
+      !/^[0-9a-f]{40}$/.test(run.head_sha)) throw Error('Expected a completed original Stories push');
+  const list = api('actions/workflows/indexnow.yml/runs?event=workflow_dispatch&per_page=100');
+  if (list.total_count > list.workflow_runs.length || list.workflow_runs.some(item =>
+    item.run_number < Number(runNumber) && item.display_title === 'Resume Stories ' + runId))
+    throw Error('Previous recovery or incomplete history. No resubmission.');
+  const lines = log(runId);
+  const counts = [...lines.matchAll(/Changed public Stories: (\d+)/g)];
+  if (counts.length !== 1 || !lines.includes('IndexNow paused. Production ownership proof not configured. No request sent.') ||
+      /IndexNow (?:· )?HTTP|IndexNow POST started/.test(lines)) throw Error('No unambiguous paused receipt');
+  const entries = compare(run.head_sha);
+  if (!entries.length || entries.length !== Number(counts[0][1])) throw Error('Paused batch and published revision differ');
+  return entries;
+}
+
+function missedStories(sha) {
+  git('merge-base','--is-ancestor',sha,'HEAD');
+  const before = git('rev-parse',sha+'^').trim();
+  const snapshot = ref => file => git('show',ref+':'+file);
+  const previous = snapshot(before), published = snapshot(sha);
+  const files = git('diff','--name-only','--no-renames','--diff-filter=AM',before,sha,'--','articles.json','articles','shots').trim().split('\n');
+  const entries = changed(JSON.parse(published('articles.json')),JSON.parse(previous('articles.json')),files,previous,published);
+  const current = seo.rows(JSON.parse(read('articles.json'))).filter(isStory);
+  for (const a of entries) {
+    const live = current.find(item => item.url === a.url);
+    if (!live || JSON.stringify(live) !== JSON.stringify(a) ||
+        git('diff','--name-only',sha,'HEAD','--',a.url,a.representative.path).trim())
+      throw Error('Publication changed after the paused notification');
+  }
+  return entries;
+}
+
+const api = route => JSON.parse(execFileSync('gh', ['api', 'repos/raspos/databrew/' + route], {encoding:'utf8'}));
+const logs = id => execFileSync('gh', ['run','view',id,'--repo','raspos/databrew','--log'],
+  {encoding:'utf8', maxBuffer:2*1024*1024});
+
 async function main() {
-  const {BEFORE, NAVER_INDEXNOW_KEY='', GITHUB_EVENT_NAME, GITHUB_REF, GITHUB_REPOSITORY} = process.env;
-  assert.ok(GITHUB_REPOSITORY === 'raspos/databrew' && GITHUB_EVENT_NAME === 'push' &&
-    GITHUB_REF === 'refs/heads/main', 'Main pushes only');
-  const entries = fromPush(BEFORE);
+  const {BEFORE, NAVER_INDEXNOW_KEY='', GITHUB_EVENT_NAME, GITHUB_REF, GITHUB_REPOSITORY,
+    GITHUB_RUN_ATTEMPT, GITHUB_RUN_NUMBER, PAUSED_RUN=''} = process.env;
+  assert.ok(GITHUB_REPOSITORY === 'raspos/databrew' &&
+    ['push','workflow_dispatch'].includes(GITHUB_EVENT_NAME) &&
+    GITHUB_REF === 'refs/heads/main', 'Main releases only');
+  if (GITHUB_RUN_ATTEMPT !== '1') throw Error('Rerun blocked to avoid repeating a POST');
+  const manual = GITHUB_EVENT_NAME === 'workflow_dispatch';
+  const entries = manual ? (PAUSED_RUN ? recover(PAUSED_RUN,GITHUB_RUN_NUMBER,api,logs) : []) : fromPush(BEFORE);
   console.log('Changed public Stories:', entries.length);
   const key = NAVER_INDEXNOW_KEY.trim();
   if (!key) {
-    console.log('::warning::IndexNow paused. Production ownership proof not configured. No request sent.');
+    const note = 'IndexNow paused. Production ownership proof not configured. No request sent.';
+    if (entries.length || manual) throw Error(note);
+    console.log('::notice::No new Stories. ' + note);
     return;
   }
   if (!/^[0-9a-f]{48}$/.test(key)) throw Error('Invalid ownership proof format');
-  if (entries.length) {
+  if (entries.length || manual) {
     assert.match(process.env.GITHUB_SHA, /^[a-f0-9]{40}$/);
     for (let i = 0; !pagesReady(); i++) {
-      if (i === 10) throw Error('Pages deployment not confirmed');
+      if (i === 16) throw Error('Pages deployment not confirmed');
       await delay(15000);
     }
   }
   let urls;
   // Legacy Pages deploys independently. Wait only for read-only site checks, never repeat a POST.
-  for (let i = 0; i <= 8; i++) {
+  for (let i = 0; i <= 6; i++) {
     try {
       urls = await verify(entries, key);
       break;
     } catch (err) {
-      if (i === 8 || [401,403,429].includes(err.code)) throw err;
+      if (i === 6 || [401,403,429].includes(err.code)) throw err;
       await delay(15000);
     }
   }
+  if (urls.length) console.log('IndexNow POST started');
   console.log(await submit(urls, key));
 }
 
-module.exports = {publicationBase, changed, fromPush, validatePage, verify, submit};
+module.exports = {publicationBase, changed, fromPush, validatePage, verify, submit, recover, missedStories};
 if (require.main === module) main().catch(err => {
   console.error('IndexNow ·', err.message.replace(/[a-f0-9]{48}/ig, '[redacted]'));
   process.exitCode = 1;

@@ -22,9 +22,9 @@ test('only published new or changed local editorial pages, never templates, exte
 });
 
 test('production proof, unchanged crawl policy, release HTML, sitemap and canonical must agree', async () => {
-  const get = async path => path === 'proof.txt' ? 'proof' : read(path.endsWith('/') ? path+'index.html' : path);
+  const get = async path => path === 'articles/indexnow-proof.txt' ? 'proof' : read(path.endsWith('/') ? path+'index.html' : path);
   assert.deepEqual(await ix.verify(articles, 'proof', get), articles.map(article=>root+article.url));
-  for (const [blocked,replacement] of [['proof.txt','wrong'],['robots.txt','User-agent: Yeti\nDisallow: /'],
+  for (const [blocked,replacement] of [['articles/indexnow-proof.txt','wrong'],['robots.txt','User-agent: Yeti\nDisallow: /'],
       ['sitemap.xml',''], [a.url,'outdated']]) {
     await assert.rejects(ix.verify([a],'proof',p=>p===blocked ? replacement : get(p)));
   }
@@ -40,7 +40,7 @@ test('no empty or third-party POST, no resubmission on 429, 202 remains pending'
     calls++;
     assert.equal(url, 'https://searchadvisor.naver.com/indexnow');
     assert.equal(options.redirect, 'error');
-    assert.deepEqual(JSON.parse(options.body), {host:'databrew.co.kr',key:'proof',urlList:[root+a.url]});
+    assert.deepEqual(JSON.parse(options.body), {host:'databrew.co.kr',key:'proof',keyLocation:root+'articles/indexnow-proof.txt',urlList:[root+a.url]});
     return {status: calls===1 ? 202 : 429};
   };
   await ix.submit([], 'proof', fake);
@@ -62,4 +62,25 @@ test('the multi-commit CMS save produces a single diff including images and HTML
   assert.equal(ix.publicationBase('CMS: search discovery rss.xml', 'c', null), null);
   assert.equal(ix.publicationBase('Publish the whole story', 'c', null), 'c');
   assert.throws(() => ix.publicationBase('CMS: 기사 추가 - A', 'c', () => []));
+});
+
+test('only a confirmed paused run can recover an unchanged batch once', () => {
+  const run = {event:'push',head_branch:'main',path:'.github/workflows/indexnow.yml',
+    head_repository:{full_name:'raspos/databrew'},run_attempt:1,status:'completed',head_sha:'a'.repeat(40)};
+  const log = 'Changed public Stories: 1\nIndexNow paused. Production ownership proof not configured. No request sent.';
+  const invoke = (patch={}, dispatches=[], text=log, count=dispatches.length) => ix.recover('42','121',
+      p=>p.includes('workflows/')?{workflow_runs:dispatches,total_count:count}:{...run,...patch},
+      ()=>text,()=>[a]);
+  assert.deepEqual(invoke(), [a]);
+  assert.throws(()=>invoke({event:'pull_request'}));
+  assert.throws(()=>invoke({head_branch:'other'}));
+  assert.throws(()=>invoke({head_repository:{full_name:'other/databrew'}}));
+  assert.throws(()=>invoke({run_attempt:2}));
+  assert.throws(()=>invoke({},[{run_number:120,display_title:'Resume Stories 42'}]));
+  assert.throws(()=>invoke({},[],log,101));
+  assert.throws(()=>invoke({},[],log.replace(': 1',': 2')));
+  assert.throws(()=>invoke({},[],log+'\nIndexNow POST started'));
+  assert.throws(()=>invoke({},[],log+'\nIndexNow · HTTP 202'));
+  assert.throws(()=>invoke({},[],''));
+  assert.throws(()=>ix.recover('../','121'));
 });
