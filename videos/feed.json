@@ -3,6 +3,33 @@
     {
       "seriesId": "atlas",
       "seriesName": "어른들의 사회과부도",
+      "contentId": "atlas-014-mys",
+      "episode": "014",
+      "title": "팜유의 나라 말레이시아가 반도체를 만든다고?",
+      "subtitle": "이 나라는 뭘로 돈 벌까?",
+      "countryCode": "MYS",
+      "country": "말레이시아",
+      "relatedUrl": "https://atlas.databrew.co.kr/",
+      "relatedLabel": "사회과부도 바로가기",
+      "relatedProjectId": "sahoegwabudo",
+      "en": {
+        "seriesName": "The World Atlas for Adults (Korean)",
+        "title": "Where does Malaysia fit into the chip supply chain?",
+        "subtitle": "How does this country make money?",
+        "country": "Malaysia",
+        "relatedLabel": "Explore the atlas"
+      },
+      "duration": 64,
+      "videoUrl": "media/atlas_014_mys.mp4",
+      "thumbnailUrl": "media/atlas_014_mys.webp",
+      "captionsUrl": "media/atlas_014_mys.vtt",
+      "allowDownload": true,
+      "status": "published",
+      "publishedAt": "2026-12-26"
+    },
+    {
+      "seriesId": "atlas",
+      "seriesName": "어른들의 사회과부도",
       "contentId": "atlas-013-nzl",
       "episode": "013",
       "title": "뉴질랜드 우유는 어떻게 바다를 건널까?",
@@ -196,33 +223,6 @@
       "allowDownload": true,
       "status": "published",
       "publishedAt": "2026-12-22"
-    },
-    {
-      "seriesId": "ranked",
-      "seriesName": "국뽕의 과학",
-      "contentId": "ranked-006",
-      "episode": "006",
-      "title": "한국은 연구개발에 얼마나 쓸까?",
-      "subtitle": "연구개발비 비중",
-      "countryCode": "KOR",
-      "country": "대한민국",
-      "publishedAt": "2026-12-21",
-      "duration": 65,
-      "videoUrl": "media/ranked_006_research.mp4",
-      "thumbnailUrl": "media/ranked_006_research.jpg",
-      "captionsUrl": "media/ranked_006_research.vtt",
-      "allowDownload": true,
-      "relatedUrl": "https://ranked.databrew.co.kr/",
-      "relatedLabel": "국뽕의 과학 바로가기",
-      "relatedProjectId": "korea-ranked",
-      "status": "published",
-      "en": {
-        "seriesName": "Korea, Ranked. (Korean)",
-        "title": "How much does South Korea spend on R&D?",
-        "subtitle": "R&D spending as a share of GDP",
-        "country": "South Korea",
-        "relatedLabel": "Explore Korea, Ranked."
-      }
     }
   ],
   "older": "feed-2.json"
