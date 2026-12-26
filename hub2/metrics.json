@@ -62,7 +62,7 @@
     "source_url": "https://raw.githubusercontent.com/raspos/bokwatch/main/site/data/awm.json",
     "status": "ok",
     "unit": "%",
-    "updated_at": "2026-12-25T14:05+09:00",
+    "updated_at": "2026-12-26T14:09+09:00",
     "value": "82.91"
   },
   "debt": {
@@ -273,26 +273,26 @@
     "value": "21.21"
   },
   "leegpt": {
-    "as_of": "2026-12-25",
-    "brief": "105건 중 16건 · 전주 대비 −15.9%p",
-    "desc": "직전 7일 31.1%, 최근 7일 15.2%",
+    "as_of": "2026-12-26",
+    "brief": "112건 중 10건 · 전주 대비 −23.0%p",
+    "desc": "직전 7일 32.0%, 최근 7일 8.9%",
     "model": "7일 공개 발언 분절 비중",
-    "note": "주간 발언 105건 중 16건 · 전주 대비 −15.9%p",
+    "note": "주간 발언 112건 중 10건 · 전주 대비 −23.0%p",
     "series": [
-      31.1,
-      15.2
+      32.0,
+      8.9
     ],
     "source_url": "https://leegpt.databrew.co.kr/data/signal.json",
-    "stamp": "12.19–12.25",
+    "stamp": "12.20–12.26",
     "status": "ok",
     "ticks": [
       "직전 7일",
       "최근 7일"
     ],
     "unit": "%",
-    "updated_at": "2026-12-26T06:55:58+09:00",
+    "updated_at": "2026-12-26T16:11:47+09:00",
     "updated_at_basis": "hub_sync",
-    "value": "15.2"
+    "value": "8.9"
   },
   "parcel": {
     "as_of": "2025-12-31",
@@ -318,25 +318,25 @@
     "value": "124.2"
   },
   "politube": {
-    "as_of": "2026-12-25",
-    "brief": "30일간 47개 매체 · 356건 중 28건",
-    "desc": "원문 확인 기사 356건 중 직접 인용 28건",
+    "as_of": "2026-12-26",
+    "brief": "30일간 47개 매체 · 369건 중 28건",
+    "desc": "원문 확인 기사 369건 중 직접 인용 28건",
     "model": "최근 30일 검색 표본",
-    "note": "최근 30일 · 47개 매체 표본 356건 중 28건",
+    "note": "최근 30일 · 47개 매체 표본 369건 중 28건",
     "series": [
       28,
-      328
+      341
     ],
     "source_url": "https://politube.databrew.co.kr/data/dashboard.json",
-    "stamp": "12.25 기준",
+    "stamp": "12.26 기준",
     "status": "ok",
     "ticks": [
       "직접 인용",
       "그 외"
     ],
     "unit": "%",
-    "updated_at": "2026-12-25T20:08:07+09:00",
-    "value": "7.9"
+    "updated_at": "2026-12-26T15:07:40+09:00",
+    "value": "7.6"
   },
   "records": {
     "as_of": "2026-12-21",
