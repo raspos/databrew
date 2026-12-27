@@ -1,29 +1,29 @@
 {
   "pick": 0,
-  "id": "lee",
-  "score": 55,
+  "id": "ranked",
+  "score": 40,
   "scores": {
     "launch": 0,
-    "timeliness": 30,
-    "update": 25,
+    "timeliness": 20,
+    "update": 15,
     "event": 0,
     "interest": 0,
-    "rotation": 0
+    "rotation": 5
   },
-  "source_url": "https://lee.databrew.co.kr/",
-  "headline": "이현중 WATCH · 시즌 투웨이 계약 확률",
-  "deck": "모형 추정 · 전일 대비 −0.52%p · 2026-12-26 기준. 독자 모형 추정치입니다.",
+  "source_url": "https://ranked.databrew.co.kr/",
+  "headline": "한국 첨단기술 수출은 몇 위일까?",
+  "deck": "국뽕의 과학 · 2026-12-27 발행 영상",
   "featured": {
-    "id": "lee",
-    "metric": "20.69%",
-    "metric_label": "시즌 투웨이 계약 확률",
-    "detail": "2026-12-26 기준 · M2"
+    "id": "ranked",
+    "metric": "",
+    "metric_label": "",
+    "detail": ""
   },
   "sources": [
     {
-      "url": "https://raw.githubusercontent.com/raspos/lee_watch/main/web/public/data/latest.json",
-      "observed_at": "2026-12-26",
-      "evidence": "시즌 투웨이 계약 확률: 20.69% · 2026-12-26 기준 · M2"
+      "url": "https://videos.databrew.co.kr/#ranked-012",
+      "observed_at": "2026-12-27",
+      "evidence": "한국 첨단기술 수출은 몇 위일까?"
     }
   ],
   "date": "2026-12-27",
@@ -159,8 +159,8 @@
         "rotation": 5
       },
       "source_url": "https://ranked.databrew.co.kr/",
-      "headline": "한국 제조업은 인도보다 클까?",
-      "deck": "국뽕의 과학 · 2026-12-26 발행 영상",
+      "headline": "한국 첨단기술 수출은 몇 위일까?",
+      "deck": "국뽕의 과학 · 2026-12-27 발행 영상",
       "featured": {
         "id": "ranked",
         "metric": "",
@@ -169,9 +169,9 @@
       },
       "sources": [
         {
-          "url": "https://videos.databrew.co.kr/#ranked-011",
-          "observed_at": "2026-12-26",
-          "evidence": "한국 제조업은 인도보다 클까?"
+          "url": "https://videos.databrew.co.kr/#ranked-012",
+          "observed_at": "2026-12-27",
+          "evidence": "한국 첨단기술 수출은 몇 위일까?"
         }
       ]
     },
@@ -188,8 +188,8 @@
         "rotation": 0
       },
       "source_url": "https://atlas.databrew.co.kr/",
-      "headline": "팜유의 나라 말레이시아가 반도체를 만든다고?",
-      "deck": "어른들의 사회과부도 · 2026-12-26 발행 영상",
+      "headline": "베트남은 왜 수출 1위 품목을 더 많이 사 올까?",
+      "deck": "어른들의 사회과부도 · 2026-12-27 발행 영상",
       "featured": {
         "id": "atlas",
         "metric": "",
@@ -198,9 +198,9 @@
       },
       "sources": [
         {
-          "url": "https://videos.databrew.co.kr/#atlas-014-mys",
-          "observed_at": "2026-12-26",
-          "evidence": "팜유의 나라 말레이시아가 반도체를 만든다고?"
+          "url": "https://videos.databrew.co.kr/#atlas-015-vnm",
+          "observed_at": "2026-12-27",
+          "evidence": "베트남은 왜 수출 1위 품목을 더 많이 사 올까?"
         }
       ]
     },
@@ -265,14 +265,14 @@
   ],
   "recommendations": [
     {
-      "id": "ranked",
-      "title": "국뽕의 과학",
+      "id": "atlas",
+      "title": "어른들의 사회과부도",
       "series": "ATLAS",
       "category": "데이터·비교",
-      "headline": "대한민국은 세계 몇 등일까.",
-      "description": "대한민국은 세계 몇 위일까. 세계은행·OECD 등 국제기구의 공식 통계로 한국의 경제·기술·사회·스포츠 순위를 비교합니다. 나라별 비교와 과거 타임라인으로 잘하는 것과 부족한 것을 함께 살펴봅니다.",
-      "url": "https://ranked.databrew.co.kr/",
-      "image": "thumbs/korea-ranked.webp"
+      "headline": "세계지도 위에서 나라를 찾고, 도감과 랭킹으로 비교하고, 게임으로 확인합니다.",
+      "description": "어린 시절 사회과 부도를 펼쳐 세계 각국의 지리와 특산물, 산업을 찾아보던 기억을 웹서비스로 되살렸습니다. 세계지도에서 195개국을 탐험하며 기후와 경제·사회통계, 수출품, 세계 랭킹을 비교하고 나라별 이야기를 읽습니다. 게임과 탐험일지는 계속 보강 중입니다.",
+      "url": "https://atlas.databrew.co.kr/",
+      "image": "thumbs/magazine/sahoegwabudo.webp"
     },
     {
       "id": "fx",
@@ -331,9 +331,9 @@
     "politube"
   ],
   "video_ids": [
-    "ranked-011",
-    "atlas-014-mys",
-    "ranked-010"
+    "ranked-012",
+    "atlas-015-vnm",
+    "ranked-011"
   ],
   "not_reviewed": [
     "bok",

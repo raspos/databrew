@@ -150,7 +150,7 @@ function apply(root,library,preserveInitialLead=false){
    }
  }
  all('.magazine',root).forEach((a,i)=>{
-  let key=cards.length===6?cards[i+3].id:edition.mags[i];
+  let key=edition.manualMags?edition.mags[i]:(cards.length===6?cards[i+3].id:edition.mags[i]);
   if(!Object.hasOwn(reg,key))return;
   const target=reg[key];a.href=target.url;
   const img=one('img',a);img.src='thumbs/magazine/'+target.img+'.webp';img.alt=target.title;
@@ -168,16 +168,19 @@ async function start(){
   }catch{one('#preview-note').textContent='저장된 초안이 없습니다. 현재 발행된 지면을 표시합니다.'}
  }
  const lead=draft.auto&&daily?daily:draft;
+ const reserved=new Set([lead.featured?.id,...(lead.recommendations||[]).slice(0,3).map(p=>p.id)]);
+ const manualMags=draft.mags_override===true&&Array.isArray(draft.mags)&&draft.mags.length===3&&new Set(draft.mags).size===3&&draft.mags.every(id=>library?.reg&&Object.hasOwn(library.reg,id)&&(!draft.auto||!reserved.has(id)));
  edition={
    first:Number.isInteger(draft.first)&&draft.first>=0&&draft.first<=3?draft.first:0,
    speed:[0,8,12,16].includes(draft.speed)?draft.speed:8,
    pick:Number.isInteger(lead.pick)&&library?.features[lead.pick]?lead.pick:0,
    headline:typeof lead.headline==='string'?lead.headline.slice(0,90):'',
    deck:typeof lead.deck==='string'?lead.deck.slice(0,240):'',
-   mags:Array.isArray(lead.mags)&&lead.mags.length===3&&new Set(lead.mags).size===3?lead.mags:(Array.isArray(draft.mags)&&new Set(draft.mags).size===3?draft.mags:[]),
-   featured:draft.auto&&lead.featured&&!preview?lead.featured:null,
-   recommendations:draft.auto&&!preview&&Array.isArray(lead.recommendations)?lead.recommendations:[],
-   date:lead.date||'',
+   manualMags,
+   mags:manualMags?draft.mags:Array.isArray(lead.mags)&&lead.mags.length===3&&new Set(lead.mags).size===3?lead.mags:(Array.isArray(draft.mags)&&new Set(draft.mags).size===3?draft.mags:[]),
+   featured:draft.auto&&lead.featured?lead.featured:(!draft.auto && library?.reg && Object.hasOwn(library.reg, draft.feature_id) ? {id:draft.feature_id} : null),
+   recommendations:draft.auto&&Array.isArray(lead.recommendations)?lead.recommendations:[],
+   date:lead.date||daily?.date||'',
    video_ids:draft.auto&&!preview?lead.video_ids:[],
    topics:order(draft.topics,6),stories:order(draft.stories,4),videos:order(draft.videos,4)
  };

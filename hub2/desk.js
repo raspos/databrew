@@ -21,8 +21,12 @@ function plain(text, max, label) {
 }
 
 function feature(data, library) {
-  check(Number.isInteger(data.pick) && library.features[data.pick], '대표 프로젝트를 선택하세요.');
-  return {pick: data.pick, headline: plain(data.headline, 60, '제목'), deck: plain(data.deck, 160, '설명')};
+  const id = data.feature_id || data.featured?.id || library.features[data.pick]?.[0];
+  check(typeof id === 'string' && Object.hasOwn(library.reg, id), '대표 프로젝트를 선택하세요.');
+  const index = library.features.findIndex(f => f[0] === id);
+  const result = {pick: Math.max(0, index), headline: plain(data.headline, 60, '제목'), deck: plain(data.deck, 160, '설명')};
+  if (data.feature_id || data.featured?.id) result.feature_id = id;
+  return result;
 }
 
 // Construct a fresh, allowlisted record for both preview and publication.
@@ -39,7 +43,7 @@ function edition(data, library) {
     data.mags.every(id => typeof id === 'string' && Object.hasOwn(library.reg, id)),
     '서로 다른 추천 프로젝트 세 개를 선택하세요.');
   check(Number.isInteger(data.first) && watch[data.first] && delays.includes(data.speed), 'WATCH 설정을 확인하세요.');
-  return {...result, mags: data.mags.slice(), first: data.first, speed: data.speed};
+  return {...result, mags: data.mags.slice(), ...(data.mags_override === true ? {mags_override:true} : {}), first: data.first, speed: data.speed};
 }
 
 const template = `<style>
@@ -86,7 +90,7 @@ const template = `<style>
   <div data-order></div>
 </section>
 <section hidden>
-  <p class="hint">추천 프로젝트 아래쪽 세 칸에 노출할 프로젝트를 고르세요.</p>
+  <p class="hint">추천 프로젝트 아래쪽 세 칸을 고르세요. 변경하면 자동 특집과 별도로 저장됩니다. 중복되는 날은 자동 추천을 표시합니다.</p>
   <div data-mag></div>
 </section>
 <section hidden>
@@ -100,15 +104,19 @@ const template = `<style>
 </div>`;
 
 export async function openDesk(saved, publish, signedIn) {
-  const [lib, articles, videos, daily] = await Promise.all([
+  const [lib, articles, videos, daily, activity] = await Promise.all([
     read('hub2/library.json'), read('articles.json').catch(() => []),
-    read('videos/feed.json').catch(() => null), read('hub2/daily.json').catch(() => null)
+    read('videos/feed.json').catch(() => null), read('hub2/daily.json').catch(() => null),
+    read('now/activity.json').catch(() => null)
   ]);
   if (!signedIn() || document.getElementById('editionDesk')) return;
   const original = edition(saved, lib);
   let automatic;
-  try { automatic = feature(daily, lib); } catch { automatic = feature(original, lib); }
-  if (original.auto) Object.assign(original, automatic);
+  try { automatic = feature({...daily, headline: daily.headline.slice(0,60), deck: daily.deck.slice(0,160)}, lib); } catch { automatic = feature(original, lib); }
+  if (original.auto) {
+    Object.assign(original, automatic);
+    if (!original.mags_override && daily?.mags?.length === 3) original.mags = daily.mags.slice();
+  }
   function latest(rows, date) {
     return [...new Map(rows.filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x[date]) && x.title)
       .sort((a,b) => b[date].localeCompare(a[date]))
@@ -142,7 +150,7 @@ export async function openDesk(saved, publish, signedIn) {
   const auto = field('auto'), pick = field('pick');
   const preview = find('[data-preview]'), apply = find('[data-apply]');
   const option = (label, value) => new Option(label, String(value));
-  lib.features.forEach(([id],i) => pick.add(option(lib.reg[id].title, i)));
+  Object.entries(lib.reg).forEach(([id,p]) => pick.add(option(p.title, id)));
   watch.forEach((label,i) => field('first').add(option(label, i)));
   delays.forEach(n => field('speed').add(option(n ? n + '초마다' : '직접 넘기기', n)));
 
@@ -152,7 +160,7 @@ export async function openDesk(saved, publish, signedIn) {
       : '이 특집은 자동 선정을 다시 켤 때까지 유지됩니다.';
   }
   function setFeature(f) {
-    pick.value = f.pick;
+    pick.value = f.feature_id || lib.features[f.pick][0];
     field('headline').value = f.headline;
     field('deck').value = f.deck;
     describe();
@@ -167,9 +175,14 @@ export async function openDesk(saved, publish, signedIn) {
     changed();
   };
   pick.onchange = () => {
-    const i = Number(pick.value);
+    const id = pick.value;
+    const item = lib.reg[id];
+    const f = lib.features.find(row => row[0] === id);
+    const active = activity?.projects?.find(p => p.id === item.img);
+    const candidate = daily?.candidates?.find(p => p.id === id);
     auto.checked = false;
-    setFeature({pick: i, headline: lib.features[i][1], deck: lib.features[i][2]});
+    setFeature({feature_id:id, headline:(candidate?.headline || f?.[1] || item.title).slice(0,60),
+      deck:(candidate?.deck || f?.[2] || active?.description || item.title).slice(0,160)});
     changed();
   };
   for (const name of ['headline','deck']) field(name).oninput = () => {
@@ -240,8 +253,13 @@ export async function openDesk(saved, publish, signedIn) {
   function draft() {
     try {
       const mags = slots.map(s => s.select.value);
-      return edition({...work, auto: auto.checked, pick: Number(pick.value),
-        headline: field('headline').value, deck: field('deck').value,
+      const override = work.mags_override === true || mags.some((id,i) => id !== original.mags[i]);
+      if (auto.checked && override) {
+        const reserved = new Set([daily?.featured?.id, ...(daily?.recommendations || []).slice(0,3).map(p=>p.id)]);
+        check(mags.every(id=>!reserved.has(id)), '추천 프로젝트는 오늘의 특집 또는 위쪽 세 칸과 중복될 수 없습니다.');
+      }
+      return edition({...work, auto: auto.checked, feature_id: pick.value,
+        headline: field('headline').value, deck: field('deck').value, mags_override: override,
         first: Number(field('first').value), speed: Number(field('speed').value), mags}, lib);
     } catch (error) {
       activate(error.message.includes('추천') ? 2 : 0);
@@ -285,7 +303,7 @@ export async function openDesk(saved, publish, signedIn) {
     } catch (error) {
       feedback([409,422].includes(error.status)
         ? '다른 편집본이 먼저 저장됐습니다. 창을 닫고 최신 지면을 다시 열어 주세요.'
-        : '지면을 저장하지 못했습니다. 연결과 쓰기 권한을 확인하세요.', 'bad');
+        : [401,403].includes(error.status) ? 'GitHub 인증 또는 저장 권한이 만료됐습니다. 관리자 연결을 다시 확인하세요.' : '지면을 저장하지 못했습니다. 연결과 쓰기 권한을 확인하세요.', 'bad');
     } finally {
       pending = false;
       dialog.querySelectorAll('[data-busy]').forEach(el => { el.disabled = false; delete el.dataset.busy; });

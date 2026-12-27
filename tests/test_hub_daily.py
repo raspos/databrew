@@ -46,8 +46,10 @@ class HubDailyTests(unittest.TestCase):
         lead = dict(id='lee', score=55, scores=dict(event=0, launch=0))
         alternative = dict(id='atlas', score=40, scores=dict(event=0, launch=0))
         self.assertEqual(daily.choose_lead([lead, alternative], ['lee','lee'])['id'], 'atlas')
-        self.assertEqual(daily.choose_lead([lead, alternative], ['atlas','lee'])['id'], 'lee')
-        self.assertEqual(daily.choose_lead([lead, dict(alternative, score=39)], ['lee','lee'])['id'], 'lee')
+        self.assertEqual(daily.choose_lead([lead, alternative], ['atlas','lee'])['id'], 'atlas')
+        self.assertEqual(daily.choose_lead([lead, dict(alternative, score=39)], ['lee','lee'])['id'], 'atlas')
+        self.assertEqual(daily.choose_lead([lead, dict(alternative, score=14)], ['lee'])['id'], 'lee')
+        self.assertEqual(daily.choose_lead([lead, alternative], ['lee'])['id'], 'atlas')
         self.assertEqual(daily.choose_lead([dict(lead, scores=dict(event=15, launch=0)), alternative], ['lee','lee'])['id'], 'lee')
 
     def test_first_render_matches_daily_and_preserves_other_markup(self):
@@ -66,7 +68,8 @@ class HubDailyTests(unittest.TestCase):
             for feature in features:
                 self.assertRegex(feature, r'class="lead-heading"[^>]*>'+re.escape(daily.escape(item['headline'][:90].strip()))+r'</(?:h1|div)>')
             self.assertEqual(rendered.count('datetime="'+item['date']+'"'), 2)
-        self.assertEqual(daily.render_initial_lead(html,item,library,dict(edition,auto=False)),html)
+        legacy = {k:v for k,v in edition.items() if k != 'feature_id'}
+        self.assertEqual(daily.render_initial_lead(html,item,library,dict(legacy,auto=False)),html)
         blank = lambda s: re.sub(r'<section class="feature"[^>]*>.*?</section>|<time class="edition-date"[^>]*>.*?</time>', '', s, flags=re.S)
         self.assertEqual(blank(html),blank(rendered))
 
@@ -86,9 +89,25 @@ class HubDailyTests(unittest.TestCase):
         self.assertEqual(html,daily.render_initial_recommendations(html,current,library,edition))
         self.assertEqual(html,daily.render_initial_recommendations(html,current,library,dict(edition,auto=False)))
         if edition.get('auto'):
+            reserved = {current['id'], *ids[:3]}
+            override = edition.get('mags') if edition.get('mags_override') else None
+            visible = ids[:3] + override if isinstance(override,list) and len(override)==3 and len(set(override))==3 and all(k in library['reg'] and k not in reserved for k in override) else ids
             for section in re.findall(r'<section class="inner projects"[^>]*>.*?</section>',html,re.S):
-                for card in cards:
-                    self.assertIn('href="'+card['url']+'"',section)
+                for key in visible:
+                    self.assertIn('href="'+library['reg'][key]['url']+'"',section)
+
+    def test_manual_project_outside_legacy_feature_list_matches_both_layouts(self):
+        html = (ROOT/'index.html').read_text(encoding='utf-8')
+        current = daily.read(daily.HUB/'daily.json')
+        lib = daily.read(daily.HUB/'library.json')
+        selected = next(k for k in lib['reg'] if k not in {f[0] for f in lib['features']})
+        manual = dict(auto=False, feature_id=selected, headline='수동 편집 검증', deck='검증 설명')
+        rendered = daily.render_initial_lead(html,current,lib,manual)
+        for section in re.findall(r'<section class="feature"[^>]*>.*?</section>', rendered,re.S):
+            self.assertIn('수동 편집 검증',section)
+            self.assertIn('href="'+lib['reg'][selected]['url']+'"',section)
+            self.assertRegex(section, r'class="split"[^>]* hidden>')
+        self.assertEqual(rendered,daily.render_initial_lead(rendered,current,lib,manual))
 
     def test_video_lead_uses_registered_episode_art(self):
         library = daily.read(daily.HUB/'library.json')

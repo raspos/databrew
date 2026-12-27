@@ -4,6 +4,9 @@ on:
     # 06:00 KST edition, then refresh indicators through the day.
     - cron: '0 21 * * *'
     - cron: '12 1,5,9,13,17 * * *'
+  push:
+    branches: [main]
+    paths: ['hub2/edition.json']
   workflow_dispatch:
 
 permissions:

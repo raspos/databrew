@@ -72,15 +72,20 @@ def select_videos(day, videos):
     return [v['contentId'] for v in [first]+([other] if other else [])+[v for v in entries[1:] if v is not other]][:3]
 
 def choose_lead(options, recent):
-    """Rotate a routine repeat when a verified alternative is competitive."""
+    """Prefer a different verified lead each day; genuine events and launches may repeat."""
     options.sort(key=lambda p:(-p['score'],p['id'] in recent[-1:],p['id']))
     best = options[0]
-    if (recent[-2:] == [best['id']] * 2
-            and not best['scores']['event'] and not best['scores']['launch']):
-        alternative = next((p for p in options[1:]
-                            if p['score'] >= max(15, best['score'] - 15)), None)
-        if alternative:
-            best = alternative
+    if best['scores']['event'] or best['scores']['launch']:
+        return best
+    # A routine data refresh should not monopolize the front page. Prefer
+    # candidates not selected in the last two editions, then a different
+    # candidate from yesterday. Keep the last checked winner only if no
+    # other verified candidate reaches the existing minimum score.
+    if best['id'] in recent[-1:] or recent[-3:].count(best['id']) >= 2:
+        alternatives = [p for p in options if p['id'] != best['id'] and
+                        p['id'] not in recent[-1:] and p['score'] >= 15]
+        return next((p for p in alternatives if p['id'] not in recent[-2:]),
+                    alternatives[0] if alternatives else best)
     return best
 
 def recommend(day, library, projects, options, lead_id, history):
@@ -248,7 +253,15 @@ def render_initial_watch(html, metrics):
 
 def render_initial_lead(html, item, library, edition):
     """Publish the same initial lead as home.js, preserving all other markup."""
-    if not edition.get('auto') or not item.get('featured'):
+    if not edition.get('auto'):
+        # New editor records identify manual projects explicitly. Legacy
+        # manual records retain their existing curated rendering.
+        manual = edition.get('feature_id')
+        if manual not in library['reg']:
+            return html
+        item = dict(headline=edition['headline'], deck=edition['deck'],
+                    date=item['date'], featured=dict(id=manual))
+    if not item.get('featured'):
         return html
     lead = item['featured']
     project = library['reg'][lead['id']]
@@ -300,6 +313,10 @@ def render_initial_recommendations(html, item, library, edition):
     cards = item.get('recommendations')
     if not edition.get('auto') or not cards:
         return html
+    manual = edition.get('mags') if edition.get('mags_override') is True else None
+    reserved = {item['id'], *(card['id'] for card in cards[:3])}
+    if isinstance(manual,list) and len(manual)==3 and len(set(manual))==3 and all(key in library['reg'] and key not in reserved for key in manual):
+        cards = cards[:3] + [dict(id=key, title=library['reg'][key]['title'], url=library['reg'][key]['url']) for key in manual]
     if len(cards) != 6 or len({card['id'] for card in cards}) != 6:
         raise ValueError('Expected six unique recommendation projects')
     def attr(tag, name, value):

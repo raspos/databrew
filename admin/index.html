@@ -472,7 +472,7 @@ td.act button{padding:5px 10px;font-size:13px}
     deskButton.disabled = true;
     say('listMsg', 'info', '지면을 불러오는 중…');
     try {
-      var desk = await import('../hub2/desk.js');
+      var desk = await import('../hub2/desk.js?v=rotation-editor-20261227');
       var file = await getFile('hub2/edition.json');
       if (!token || $('vList').hidden) return;
       await desk.openDesk(JSON.parse(file.text), function (draft) {
@@ -484,7 +484,7 @@ td.act button{padding:5px 10px;font-size:13px}
       }, function () { return !!token && !$('vList').hidden; });
       say('listMsg', '', '');
     } catch (error) {
-      say('listMsg', 'bad', '지면을 열지 못했습니다. 연결 상태와 저장소 접근 권한을 확인하세요.');
+      say('listMsg', 'bad', '지면을 열지 못했습니다. ' + (error.status ? 'GitHub HTTP ' + error.status + ' · ' : '') + (error.status === 401 || error.status === 403 ? '관리자 로그인/쓰기 권한을 확인하세요.' : '편집 데이터와 연결 상태를 확인하세요.'));
     } finally { deskButton.disabled = false; }
   };
 })();
