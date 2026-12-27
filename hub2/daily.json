@@ -12,21 +12,21 @@
   },
   "source_url": "https://lee.databrew.co.kr/",
   "headline": "이현중 WATCH · 시즌 투웨이 계약 확률",
-  "deck": "모형 추정 · 전일 대비 −0.53%p · 2026-12-25 기준. 독자 모형 추정치입니다.",
+  "deck": "모형 추정 · 전일 대비 −0.52%p · 2026-12-26 기준. 독자 모형 추정치입니다.",
   "featured": {
     "id": "lee",
-    "metric": "21.21%",
+    "metric": "20.69%",
     "metric_label": "시즌 투웨이 계약 확률",
-    "detail": "2026-12-25 기준 · M2"
+    "detail": "2026-12-26 기준 · M2"
   },
   "sources": [
     {
       "url": "https://raw.githubusercontent.com/raspos/lee_watch/main/web/public/data/latest.json",
-      "observed_at": "2026-12-25",
-      "evidence": "시즌 투웨이 계약 확률: 21.21% · 2026-12-25 기준 · M2"
+      "observed_at": "2026-12-26",
+      "evidence": "시즌 투웨이 계약 확률: 20.69% · 2026-12-26 기준 · M2"
     }
   ],
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "history": [
     {
       "date": "2026-12-18",
@@ -99,6 +99,21 @@
         "son7",
         "chip"
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "id": "lee",
+      "headline": "이현중 WATCH · 시즌 투웨이 계약 확률",
+      "score": 55,
+      "source_url": "https://lee.databrew.co.kr/",
+      "recommendations": [
+        "ranked",
+        "fx",
+        "whatif",
+        "reconstruction",
+        "ewar",
+        "politube"
+      ]
     }
   ],
   "candidates": [
@@ -116,18 +131,18 @@
       },
       "source_url": "https://lee.databrew.co.kr/",
       "headline": "이현중 WATCH · 시즌 투웨이 계약 확률",
-      "deck": "모형 추정 · 전일 대비 −0.53%p · 2026-12-25 기준. 독자 모형 추정치입니다.",
+      "deck": "모형 추정 · 전일 대비 −0.52%p · 2026-12-26 기준. 독자 모형 추정치입니다.",
       "featured": {
         "id": "lee",
-        "metric": "21.21%",
+        "metric": "20.69%",
         "metric_label": "시즌 투웨이 계약 확률",
-        "detail": "2026-12-25 기준 · M2"
+        "detail": "2026-12-26 기준 · M2"
       },
       "sources": [
         {
           "url": "https://raw.githubusercontent.com/raspos/lee_watch/main/web/public/data/latest.json",
-          "observed_at": "2026-12-25",
-          "evidence": "시즌 투웨이 계약 확률: 21.21% · 2026-12-25 기준 · M2"
+          "observed_at": "2026-12-26",
+          "evidence": "시즌 투웨이 계약 확률: 20.69% · 2026-12-26 기준 · M2"
         }
       ]
     },
@@ -144,8 +159,8 @@
         "rotation": 5
       },
       "source_url": "https://ranked.databrew.co.kr/",
-      "headline": "한국의 남녀 임금은 얼마나 차이 날까?",
-      "deck": "국뽕의 과학 · 2026-12-24 발행 영상",
+      "headline": "한국 제조업은 인도보다 클까?",
+      "deck": "국뽕의 과학 · 2026-12-26 발행 영상",
       "featured": {
         "id": "ranked",
         "metric": "",
@@ -154,38 +169,9 @@
       },
       "sources": [
         {
-          "url": "https://videos.databrew.co.kr/#ranked-009",
-          "observed_at": "2026-12-24",
-          "evidence": "한국의 남녀 임금은 얼마나 차이 날까?"
-        }
-      ]
-    },
-    {
-      "pick": 0,
-      "id": "50k",
-      "score": 35,
-      "scores": {
-        "launch": 0,
-        "timeliness": 30,
-        "update": 0,
-        "event": 0,
-        "interest": 0,
-        "rotation": 5
-      },
-      "source_url": "https://50k.databrew.co.kr/",
-      "headline": "5만 달러를 찍고 내려온 나라들…한국은 5만 달러를 지킬 수 있을까",
-      "deck": "내년 5만 달러 시대가 가시권에 들어왔다. GDP와 GNI의 차이, 환율별 달성 조건, 국민소득 5만 달러를 찍고 내려온 7개국의 사례를 비교했습니다.",
-      "featured": {
-        "id": "50k",
-        "metric": "",
-        "metric_label": "",
-        "detail": ""
-      },
-      "sources": [
-        {
-          "url": "https://databrew.co.kr/articles/20261224-road-to-50k-defense/",
-          "observed_at": "2026-12-24",
-          "evidence": "5만 달러를 찍고 내려온 나라들…한국은 5만 달러를 지킬 수 있을까"
+          "url": "https://videos.databrew.co.kr/#ranked-011",
+          "observed_at": "2026-12-26",
+          "evidence": "한국 제조업은 인도보다 클까?"
         }
       ]
     },
@@ -202,8 +188,8 @@
         "rotation": 0
       },
       "source_url": "https://atlas.databrew.co.kr/",
-      "headline": "뉴질랜드 우유는 어떻게 바다를 건널까?",
-      "deck": "어른들의 사회과부도 · 2026-12-25 발행 영상",
+      "headline": "팜유의 나라 말레이시아가 반도체를 만든다고?",
+      "deck": "어른들의 사회과부도 · 2026-12-26 발행 영상",
       "featured": {
         "id": "atlas",
         "metric": "",
@@ -212,9 +198,9 @@
       },
       "sources": [
         {
-          "url": "https://videos.databrew.co.kr/#atlas-013-nzl",
-          "observed_at": "2026-12-25",
-          "evidence": "뉴질랜드 우유는 어떻게 바다를 건널까?"
+          "url": "https://videos.databrew.co.kr/#atlas-014-mys",
+          "observed_at": "2026-12-26",
+          "evidence": "팜유의 나라 말레이시아가 반도체를 만든다고?"
         }
       ]
     },
@@ -309,24 +295,24 @@
       "image": "hub2/lead/whatif.webp"
     },
     {
-      "id": "reconstruction",
-      "title": "재건축 크래프트",
+      "id": "governor",
+      "title": "한은 총재",
       "series": "CRAFT",
       "category": "시뮬레이션",
-      "headline": "재건축 수주전에서 목표 수주액을 채울 수 있을까?",
-      "description": "재건축 시공권을 따내려면 어느 단지에 집중해야 할까. 건설사 영업본부장이 되어 15개 가상 단지의 수주전을 벌이는 게임입니다. 한정된 예산과 시공 능력 속에서 조합원 표심과 경쟁사의 움직임을 읽어야 합니다.",
-      "url": "https://reconstruction.databrew.co.kr/",
-      "image": "thumbs/reconstruction-craft.webp"
+      "headline": "금리는 당신이 결정한다.",
+      "description": "기준금리를 결정하는 자리에 앉으면 무엇을 선택할까. ‘한은 총재’는 2027년 여덟 차례 금통위에서 물가·성장·환율·부채 사이의 균형을 잡는 게임입니다. 위원 표결과 기자회견, 이후 경제의 반응까지 이어집니다.",
+      "url": "https://governor.databrew.co.kr/",
+      "image": "thumbs/magazine/bok-governor.webp"
     },
     {
-      "id": "ewar",
-      "title": "E-WAR",
+      "id": "seyoung",
+      "title": "안세영 아카이브",
       "series": "SPORTS",
       "category": "스포츠 기록",
-      "headline": "기대를 뛰어넘은 선수는 누구인가?",
-      "description": "가장 잘한 선수와 기대보다 잘한 선수는 다를 수 있습니다. E-WAR는 과거 성적과 나이로 계산한 기대 WAR에서 실제 성과가 얼마나 벗어났는지 보여줍니다. 선수별·구단별 기대 초과 성적을 비교할 수 있습니다.",
-      "url": "https://ewar.databrew.co.kr/",
-      "image": "thumbs/e-war.webp"
+      "headline": "안세영은 역대 최고인가?",
+      "description": "안세영은 역대 최고의 여자 배드민턴 선수일까. 경기와 세계랭킹, 타이틀 기록을 모아 역대 전설들과 비교하는 아카이브입니다. GOAT LAB에서는 평가 기준을 직접 골라 나만의 역대 최고를 정할 수 있습니다.",
+      "url": "https://seyoung.databrew.co.kr/",
+      "image": "thumbs/se-young-archive.webp"
     },
     {
       "id": "politube",
@@ -340,14 +326,14 @@
     }
   ],
   "mags": [
-    "reconstruction",
-    "ewar",
+    "governor",
+    "seyoung",
     "politube"
   ],
   "video_ids": [
-    "atlas-013-nzl",
-    "ranked-009",
-    "atlas-012-chl"
+    "ranked-011",
+    "atlas-014-mys",
+    "ranked-010"
   ],
   "not_reviewed": [
     "bok",
@@ -372,6 +358,7 @@
     "construction",
     "ramen",
     "parcel",
+    "50k",
     "univ-atlas",
     "nobel",
     "honmaek",
