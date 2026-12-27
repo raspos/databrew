@@ -10,6 +10,7 @@ import datetime as dt
 from html import escape
 import json
 import re
+import hashlib
 
 ROOT = Path(__file__).resolve().parents[1]
 HUB = ROOT / 'hub2'
@@ -71,70 +72,53 @@ def select_videos(day, videos):
     other = next((v for v in entries[1:] if v['seriesId'] != first['seriesId']),None)
     return [v['contentId'] for v in [first]+([other] if other else [])+[v for v in entries[1:] if v is not other]][:3]
 
-def choose_lead(options, recent):
-    """Prefer a different verified lead each day; genuine events and launches may repeat."""
-    options.sort(key=lambda p:(-p['score'],p['id'] in recent[-1:],p['id']))
-    best = options[0]
-    if best['scores']['event'] or best['scores']['launch']:
-        return best
-    # A routine data refresh should not monopolize the front page. Prefer
-    # candidates not selected in the last two editions, then a different
-    # candidate from yesterday. Keep the last checked winner only if no
-    # other verified candidate reaches the existing minimum score.
-    if best['id'] in recent[-1:] or recent[-3:].count(best['id']) >= 2:
-        alternatives = [p for p in options if p['id'] != best['id'] and
-                        p['id'] not in recent[-1:] and p['score'] >= 15]
-        return next((p for p in alternatives if p['id'] not in recent[-2:]),
-                    alternatives[0] if alternatives else best)
-    return best
+def seeded_order(day, key, salt):
+    # Stable for a full Korean newsroom day, not a per-visitor shuffle.
+    return hashlib.sha256(f"{day.isoformat()}|{salt}|{key}".encode()).hexdigest()
 
-def recommend(day, library, projects, options, lead_id, history):
-    """Six live, distinct project cards; daily news first, then catalogue rotation."""
+def choose_lead(options, recent, day, exclude=()):
+    """Shuffle without replacement: unshown projects first, then oldest exposure."""
+    if not options:
+        raise ValueError('No eligible public project')
+    last = {key:i for i,key in enumerate(recent)}
+    pool = [p for p in options if p['id'] not in exclude] or list(options)
+    return min(pool,key=lambda p:(last.get(p['id'],-1),seeded_order(day,p['id'],'lead')))
+
+def thumb_for(meta, key):
+    art = meta.get('lead_art') or {}
+    choices = [art.get('src'),'hub2/park.webp' if key=='mlb' else None,
+               'thumbs/magazine/'+meta['img']+'.webp','thumbs/'+meta['img']+'.webp']
+    return next((path for path in choices if path and (ROOT/path).is_file()),None)
+
+def recommend(day, library, projects, options, lead_id, history, exclude=()):
+    """Rotate six distinct catalogue projects by exposure, not update frequency."""
     reg = library['reg']
     active = {key: projects[meta['img']] for key, meta in reg.items()
               if key != lead_id and meta['img'] in projects
               and not projects[meta['img']].get('paused')
-              and projects[meta['img']].get('description')}
-    recent_leads = [h['id'] for h in history[-3:]]
-    recent_cards = {key for h in history[-3:] for key in h.get('recommendations', [])}
-    suppressed = {key for key in active if recent_leads.count(key) >= 2}
-    news = {p['id']: p['score'] for p in options if p['id'] in active}
-    keys = list(active)
-    def priority(key):
-        raw = age(day, active[key].get('first_seen'))
-        new = raw if raw is not None and 0 <= raw < 14 else 999
-        # On ties, rotate by publication day; do not rely on hash randomization.
-        rotation = (keys.index(key) - day.toordinal()) % max(1,len(keys))
-        return (key in suppressed, key not in news, -news.get(key,0),
-                key in recent_cards, new, rotation)
-    pool = sorted(keys, key=priority)
-    chosen = []
-    series = set()
-    # Prioritize different project series, but keep two current-news choices
-    # competitive; recently repeated feature leads are deferred.
-    for key in pool:
-        if key in suppressed or reg[key]['series'] in series:
-            continue
-        chosen.append(key); series.add(reg[key]['series'])
-        if len(chosen) == 6: break
-    for key in pool:
-        if len(chosen) == 6: break
-        if key not in chosen: chosen.append(key)
-    if len(chosen) != 6:
+              and projects[meta['img']].get('description') and thumb_for(meta,key)}
+    last = {}
+    for i,h in enumerate(history):
+        for key in h.get('recommendations', []):
+            last[key] = i
+    pool = sorted(active,key=lambda key:(key in exclude,last.get(key,-1),
+                                         seeded_order(day,key,'recommend')))
+    chosen=[];series=set()
+    # Start with the least-exposed cohort, preferring varied categories on ties.
+    # A large category never loses its turn merely because a small one repeats.
+    while pool and len(chosen)<6:
+        oldest=(pool[0] in exclude,last.get(pool[0],-1))
+        peers=[k for k in pool if (k in exclude,last.get(k,-1))==oldest]
+        key=next((k for k in peers if reg[k]['series'] not in series),peers[0])
+        chosen.append(key);series.add(reg[key]['series']);pool.remove(key)
+    if len(chosen)!=6:
         raise ValueError('Insufficient registered recommendation projects')
     result = []
     categories = {'ATLAS':'데이터·비교','WATCH':'데이터 추적','SPORTS':'스포츠 기록',
                   'CRAFT':'시뮬레이션','WATCHDOG':'검증·기록','LAB':'데이터 실험'}
     for key in chosen:
         meta, project = reg[key], active[key]
-        thumb = 'thumbs/' + meta['img'] + '.webp'
-        art = meta.get('lead_art') or {}
-        if art.get('src') and (ROOT/art['src']).is_file():
-            thumb = art['src']
-        elif key == 'mlb' and (ROOT/'hub2/park.webp').is_file():
-            thumb = 'hub2/park.webp'
-        elif not (ROOT/thumb).is_file():
-            thumb = 'thumbs/magazine/' + meta['img'] + '.webp'
+        thumb = thumb_for(meta,key)
         result.append(dict(id=key,title=meta['title'],series=meta['series'],
                            category=categories.get(meta['series'],'데이터 프로젝트'),
                            headline=re.split(r'(?<=[.!?])\s+',project['description'],maxsplit=1)[0],
@@ -156,19 +140,26 @@ def make(day, reselect=False):
         archived = {k:previous[k] for k in ('date','id','headline','score','source_url')}
         if previous.get('recommendations'):
             archived['recommendations'] = [p['id'] for p in previous['recommendations']]
-        history = (history + [archived])[-30:]
-    recent = [h['id'] for h in history[-3:]]
+        history = (history + [archived])[-90:]
+    recent = [h['id'] for h in history]
+    replacing = previous.get('date') == day.isoformat() and reselect
+    excluded_leads = {previous['id']} if replacing and previous.get('id') else set()
+    excluded_cards = {p['id'] for p in previous.get('recommendations',[])} if replacing else set()
     options = []
     for pid, meta in lib['reg'].items():
         project = projects.get(meta['img'])
-        if not project or project.get('paused'): continue
+        if not project or project.get('paused') or not project.get('description') or not thumb_for(meta,pid): continue
         related = [a for a in stories if a.get('project') in (pid,meta['img']) and fresh(day,a.get('date'),3)]
         clips = [v for v in videos if v.get('status')=='published' and v.get('relatedProjectId') in (pid,meta['img'])
                  and fresh(day,v.get('publishedAt'),3)]
         meter = metrics.get(pid,{})
         values = score(day,project,meter,related,pid in recent,clips,pid)
         total = sum(values.values())
-        if total <= 0: continue
+        # A registered public project is eligible even without a fresh event.
+        # Rotation points describe editorial eligibility, not new observations.
+        if total <= 0:
+            values['rotation'] = 15
+            total = 15
         matching = next((i for i,f in enumerate(lib['features']) if f[0]==pid),None)
         confirmed = meter.get('status')=='ok' and fresh(day,meter.get('as_of'),2) and meter.get('value') and meter.get('label')
         evidence = []
@@ -196,7 +187,11 @@ def make(day, reselect=False):
             headline=meta['title'];deck=project['description'];metric=label=detail=''
             evidence.append(dict(url=project['url'],observed_at=project['first_seen'],evidence='허브에서 신규 등록 확인'))
         else:
-            continue
+            headline = re.split(r'(?<=[.!?])\s+',project['description'],maxsplit=1)[0] if project.get('story') else meta['title']
+            deck = project.get('story') or project['description']
+            metric=label=detail=''
+            evidence.append(dict(url=project.get('project_url') or meta['url'],
+                                 evidence='등록된 공개 프로젝트 소개 · '+project['description']))
         if values['event']:
             evidence.append(dict(url=meter.get('source_url') or meta['url'],observed_at=meter['as_of'],evidence=' / '.join(events(day,pid,meter))))
         feature=dict(id=pid,metric=metric,metric_label=label,detail=detail)
@@ -206,8 +201,8 @@ def make(day, reselect=False):
     if len(options)<3 or max((p['score'] for p in options),default=0)<15:
         if previous: return previous
         raise ValueError('Insufficient verified candidates; keep previous edition')
-    best=choose_lead(options, recent)
-    recommendations = recommend(day, lib, projects, options, best['id'], history)
+    best=choose_lead(options, recent, day, excluded_leads)
+    recommendations = recommend(day, lib, projects, options, best['id'], history, excluded_cards)
     return dict(best,date=day.isoformat(),history=history,candidates=options,
                 recommendations=recommendations,mags=[p['id'] for p in recommendations[3:]],
                 video_ids=select_videos(day,videos),

@@ -42,15 +42,35 @@ class HubDailyTests(unittest.TestCase):
             self.assertGreaterEqual(result['score'], 15)
         self.assertEqual(sum(result['scores'].values()), result['score'])
 
-    def test_repeated_routine_lead_rotates_without_overriding_major_event(self):
-        lead = dict(id='lee', score=55, scores=dict(event=0, launch=0))
-        alternative = dict(id='atlas', score=40, scores=dict(event=0, launch=0))
-        self.assertEqual(daily.choose_lead([lead, alternative], ['lee','lee'])['id'], 'atlas')
-        self.assertEqual(daily.choose_lead([lead, alternative], ['atlas','lee'])['id'], 'atlas')
-        self.assertEqual(daily.choose_lead([lead, dict(alternative, score=39)], ['lee','lee'])['id'], 'atlas')
-        self.assertEqual(daily.choose_lead([lead, dict(alternative, score=14)], ['lee'])['id'], 'lee')
-        self.assertEqual(daily.choose_lead([lead, alternative], ['lee'])['id'], 'atlas')
-        self.assertEqual(daily.choose_lead([dict(lead, scores=dict(event=15, launch=0)), alternative], ['lee','lee'])['id'], 'lee')
+    def test_daily_shuffle_covers_all_projects_before_repeating(self):
+        current = daily.read(daily.HUB/'daily.json')
+        options = current['candidates']
+        self.assertGreaterEqual(len(options), 30)
+        day = dt.date.fromisoformat(current['date'])
+        history=[]
+        for i in range(len(options)):
+            selected=daily.choose_lead(options,history,day+dt.timedelta(days=i))
+            self.assertNotIn(selected['id'],history)
+            self.assertEqual(selected,daily.choose_lead(list(reversed(options)),history,day+dt.timedelta(days=i)))
+            history.append(selected['id'])
+        self.assertEqual(set(history),{p['id'] for p in options})
+        self.assertEqual(daily.choose_lead(options,history,day+dt.timedelta(days=len(options)))['id'],history[0])
+        self.assertNotEqual(daily.choose_lead(options,[],day,exclude={history[0]})['id'],history[0])
+
+    def test_recommendation_rotation_covers_catalogue(self):
+        lib=daily.read(daily.HUB/'library.json')
+        projects={p['id']:p for p in daily.read(ROOT/'now/activity.json')['projects']}
+        current=daily.read(daily.HUB/'daily.json');history=[];seen=set()
+        options=current['candidates'];day=dt.date.fromisoformat(current['date'])
+        for i in range(8):
+            lead=daily.choose_lead(options,[h['id'] for h in history],day+dt.timedelta(days=i))
+            cards=daily.recommend(day+dt.timedelta(days=i),lib,projects,options,lead['id'],history)
+            ids=[p['id'] for p in cards]
+            self.assertEqual(len(set(ids)),6);self.assertNotIn(lead['id'],ids)
+            if i:
+                self.assertFalse(set(history[-1]['recommendations']) & set(ids))
+            seen.update(ids);history.append(dict(id=lead['id'],recommendations=ids))
+        self.assertEqual(seen,{p['id'] for p in options})
 
     def test_first_render_matches_daily_and_preserves_other_markup(self):
         html = (ROOT/'index.html').read_text(encoding='utf-8')
@@ -188,9 +208,9 @@ class HubDailyTests(unittest.TestCase):
 
     def test_dedicated_lead_art(self):
         library = daily.read(daily.HUB / 'library.json')
-        for key in ('lee', 'bok', 'fx'):
+        for key in ('lee', 'bok', 'fx', 'ramen'):
             asset = library['reg'][key]['lead_art']
-            self.assertEqual((asset['width'],asset['height']), (1280,720))
+            self.assertEqual((asset['width'],asset['height']), (1536,1024) if key=='ramen' else (1280,720))
             self.assertTrue(asset['ai_generated'])
             self.assertTrue(asset['alt'])
             raw = (ROOT / asset['src']).read_bytes()

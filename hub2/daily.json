@@ -1,29 +1,28 @@
 {
   "pick": 0,
-  "id": "ranked",
-  "score": 40,
+  "id": "ramen",
+  "score": 15,
   "scores": {
     "launch": 0,
-    "timeliness": 20,
-    "update": 15,
+    "timeliness": 0,
+    "update": 0,
     "event": 0,
     "interest": 0,
-    "rotation": 5
+    "rotation": 15
   },
-  "source_url": "https://ranked.databrew.co.kr/",
-  "headline": "한국 첨단기술 수출은 몇 위일까?",
-  "deck": "국뽕의 과학 · 2026-12-27 발행 영상",
+  "source_url": "https://ramen.databrew.co.kr/#/",
+  "headline": "1963년부터 오늘까지, 한국 라면은 어떻게 갈라졌을까?",
+  "deck": "한국 라면 60년에도 계파와 라이벌, 유행의 반란이 있습니다. 1963년 삼양라면부터 불닭볶음면까지 맛의 계보를 정당 계보도처럼 그렸습니다. 제품 도감과 매운맛·영양성분 랭킹, 라면 조합 연구소도 제공합니다.",
   "featured": {
-    "id": "ranked",
+    "id": "ramen",
     "metric": "",
     "metric_label": "",
     "detail": ""
   },
   "sources": [
     {
-      "url": "https://videos.databrew.co.kr/#ranked-012",
-      "observed_at": "2026-12-27",
-      "evidence": "한국 첨단기술 수출은 몇 위일까?"
+      "url": "https://databrew.co.kr/projects/ramen-genealogy/",
+      "evidence": "등록된 공개 프로젝트 소개 · 1963년부터 오늘까지, 한국 라면은 어떻게 갈라졌을까? 정당 계보도처럼 그린 라면 60년입니다."
     }
   ],
   "date": "2026-12-27",
@@ -119,6 +118,371 @@
   "candidates": [
     {
       "pick": 0,
+      "id": "bok",
+      "score": 15,
+      "scores": {
+        "launch": 0,
+        "timeliness": 0,
+        "update": 0,
+        "event": 0,
+        "interest": 0,
+        "rotation": 15
+      },
+      "source_url": "https://bok.databrew.co.kr/",
+      "headline": "다음 금통위에서 금리는 어떻게 결정될까?",
+      "deck": "다음 금통위에서 기준금리는 오를까, 동결될까. BOK워치는 시장금리에서 통화정책 기대를 확률로 읽고, 날짜별 변화를 추적합니다. 총재 발언과 의사록, 점도표도 함께 살펴볼 수 있습니다.",
+      "featured": {
+        "id": "bok",
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
+      },
+      "sources": [
+        {
+          "url": "https://databrew.co.kr/projects/bokwatch/",
+          "evidence": "등록된 공개 프로젝트 소개 · 다음 금통위에서 금리는 어떻게 결정될까?"
+        }
+      ]
+    },
+    {
+      "pick": 0,
+      "id": "fx",
+      "score": 35,
+      "scores": {
+        "launch": 0,
+        "timeliness": 30,
+        "update": 0,
+        "event": 0,
+        "interest": 0,
+        "rotation": 5
+      },
+      "source_url": "https://fx.databrew.co.kr/",
+      "headline": "달러 7.9% 뛸 때 원화도 7.8% 올랐다…AI 호황의 힘",
+      "deck": "달러가 4년 만의 연간 최대 상승률을 향하는 사이 원화는 강세를 보였습니다. FX워치의 아시아 4개 통화 비교와 30일 예측 구간으로 배경과 내년 변수를 살펴봅니다.",
+      "featured": {
+        "id": "fx",
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
+      },
+      "sources": [
+        {
+          "url": "https://databrew.co.kr/articles/20261225-fx-dollar-won/",
+          "observed_at": "2026-12-25",
+          "evidence": "달러 7.9% 뛸 때 원화도 7.8% 올랐다…AI 호황의 힘"
+        }
+      ]
+    },
+    {
+      "pick": 0,
+      "id": "debt",
+      "score": 15,
+      "scores": {
+        "launch": 0,
+        "timeliness": 0,
+        "update": 0,
+        "event": 0,
+        "interest": 0,
+        "rotation": 15
+      },
+      "source_url": "https://debt.databrew.co.kr/",
+      "headline": "돌아오는 빚, 감당할 수 있을까?",
+      "deck": "국가부채 총액보다 중요한 건 언제 갚고 얼마의 이자를 새로 내느냐입니다. DEBT워치는 미국 국채 만기와 차환비용을 계산하고, 금리 변동 시나리오를 비교합니다. 한국과 미국 국채금리의 예상 구간도 확인할 수 있습니다.",
+      "featured": {
+        "id": "debt",
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
+      },
+      "sources": [
+        {
+          "url": "https://databrew.co.kr/projects/debt-watch/",
+          "evidence": "등록된 공개 프로젝트 소개 · 돌아오는 빚, 감당할 수 있을까?"
+        }
+      ]
+    },
+    {
+      "pick": 0,
+      "id": "pay",
+      "score": 15,
+      "scores": {
+        "launch": 0,
+        "timeliness": 0,
+        "update": 0,
+        "event": 0,
+        "interest": 0,
+        "rotation": 15
+      },
+      "source_url": "https://pay.databrew.co.kr/",
+      "headline": "내 친구는 얼마 벌까?",
+      "deck": "내 친구가 다니는 회사의 평균연봉은 얼마일까. PAY워치는 기업 공시 급여를 검색하고 회사끼리 연봉 순위를 비교합니다. 근속 구간별 추정도 제공하지만 회사 평균을 개인 연봉으로 혼동하지 않도록 구분합니다.",
+      "featured": {
+        "id": "pay",
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
+      },
+      "sources": [
+        {
+          "url": "https://databrew.co.kr/projects/pay-watch/",
+          "evidence": "등록된 공개 프로젝트 소개 · 내 친구는 얼마 벌까?"
+        }
+      ]
+    },
+    {
+      "pick": 0,
+      "id": "gaemi",
+      "score": 15,
+      "scores": {
+        "launch": 0,
+        "timeliness": 0,
+        "update": 0,
+        "event": 0,
+        "interest": 0,
+        "rotation": 15
+      },
+      "source_url": "https://gaemi.databrew.co.kr/",
+      "headline": "개미가 사면 정말 하락 신호일까?",
+      "deck": "개미가 사면 정말 내릴까. 개미 지수는 2010년 이후 코스피·코스닥 전 종목의 개인 순매수와 이후 주가를 검증합니다. 개인과 외국인·기관의 수급 대결, 매매 패턴별 과거 성과도 볼 수 있습니다.",
+      "featured": {
+        "id": "gaemi",
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
+      },
+      "sources": [
+        {
+          "url": "https://databrew.co.kr/projects/gaemi-signal/",
+          "evidence": "등록된 공개 프로젝트 소개 · 개미가 사면 정말 하락 신호일까?"
+        }
+      ]
+    },
+    {
+      "pick": 0,
+      "id": "hacking",
+      "score": 15,
+      "scores": {
+        "launch": 0,
+        "timeliness": 0,
+        "update": 0,
+        "event": 0,
+        "interest": 0,
+        "rotation": 15
+      },
+      "source_url": "https://hacking.databrew.co.kr/",
+      "headline": "금융권은 얼마나, 어떻게 뚫렸나?",
+      "deck": "금융권 해킹은 몇 건이고 피해는 얼마나 될까. Hacking워치는 2025년 이후 국내 금융회사 해킹·정보유출 사고를 하나의 DB로 모아 유출 인원과 건수, 피해 규모가 바뀐 이력을 보여줍니다. 당국 조치와 관련 보도도 사고별로 묶어 볼 수 있습니다.",
+      "featured": {
+        "id": "hacking",
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
+      },
+      "sources": [
+        {
+          "url": "https://databrew.co.kr/projects/hacking-watch/",
+          "evidence": "등록된 공개 프로젝트 소개 · 금융권은 얼마나, 어떻게 뚫렸나?"
+        }
+      ]
+    },
+    {
+      "pick": 5,
+      "id": "politube",
+      "score": 30,
+      "scores": {
+        "launch": 0,
+        "timeliness": 0,
+        "update": 25,
+        "event": 0,
+        "interest": 0,
+        "rotation": 5
+      },
+      "source_url": "https://politube.databrew.co.kr/",
+      "headline": "폴리튜브100 WATCH",
+      "deck": "숫자로 보는 대한민국 정치 유튜브",
+      "featured": {
+        "id": "politube",
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
+      },
+      "sources": [
+        {
+          "url": "https://databrew.co.kr/projects/politube/",
+          "evidence": "등록된 공개 프로젝트 소개 · 숫자로 보는 대한민국 정치 유튜브"
+        }
+      ]
+    },
+    {
+      "pick": 0,
+      "id": "leegpt",
+      "score": 30,
+      "scores": {
+        "launch": 0,
+        "timeliness": 0,
+        "update": 25,
+        "event": 0,
+        "interest": 0,
+        "rotation": 5
+      },
+      "source_url": "https://leegpt.databrew.co.kr/",
+      "headline": "대통령의 말은 취임 이후 어떻게 이어지고 달라졌을까?",
+      "deck": "대통령의 말은 취임 이후 어떻게 이어지고 달라졌을까. 이재명GPT는 공개 발언을 주제별 타임라인으로 모으고 원문을 연결합니다. 말의 변화와 일관성, 말과 행동도 함께 살펴봅니다.",
+      "featured": {
+        "id": "leegpt",
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
+      },
+      "sources": [
+        {
+          "url": "https://databrew.co.kr/projects/lee-gpt/",
+          "evidence": "등록된 공개 프로젝트 소개 · 대통령의 말은 취임 이후 어떻게 이어지고 달라졌을까?"
+        }
+      ]
+    },
+    {
+      "pick": 0,
+      "id": "personnel",
+      "score": 15,
+      "scores": {
+        "launch": 0,
+        "timeliness": 0,
+        "update": 0,
+        "event": 0,
+        "interest": 0,
+        "rotation": 15
+      },
+      "source_url": "https://personnel.databrew.co.kr/",
+      "headline": "이번 인사에서 원하는 부서로 갈 수 있을까?",
+      "deck": "이번 인사에서 원하는 부서로 갈 수 있을까. 기자 캐릭터를 만들고 경력과 희망 부서를 정한 뒤, 4주간 인사판을 헤쳐 나가는 게임입니다. 부서장 면담과 인사 농사, 경쟁자와 빈자리가 발령 결과에 영향을 줍니다.",
+      "featured": {
+        "id": "personnel",
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
+      },
+      "sources": [
+        {
+          "url": "https://databrew.co.kr/projects/personnel-craft/",
+          "evidence": "등록된 공개 프로젝트 소개 · 이번 인사에서 원하는 부서로 갈 수 있을까?"
+        }
+      ]
+    },
+    {
+      "pick": 0,
+      "id": "hongdam",
+      "score": 15,
+      "scores": {
+        "launch": 0,
+        "timeliness": 0,
+        "update": 0,
+        "event": 0,
+        "interest": 0,
+        "rotation": 15
+      },
+      "source_url": "https://hongdam.databrew.co.kr/",
+      "headline": "홍보팀장이 되어 6번의 위기 취재를 막아낼 수 있을까?",
+      "deck": "단독 질문지를 받은 기업 홍보팀장의 하루는 어떨까. 여섯 번의 위기를 넘기며 기자의 질문에 대응하는 전략 게임입니다. 한정된 홍보예산과 체력, 평판을 관리해야 하고 기자 성향에 따라 같은 대응도 결과가 달라집니다.",
+      "featured": {
+        "id": "hongdam",
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
+      },
+      "sources": [
+        {
+          "url": "https://databrew.co.kr/projects/hongdam-craft/",
+          "evidence": "등록된 공개 프로젝트 소개 · 홍보팀장이 되어 6번의 위기 취재를 막아낼 수 있을까?"
+        }
+      ]
+    },
+    {
+      "pick": 0,
+      "id": "reconstruction",
+      "score": 15,
+      "scores": {
+        "launch": 0,
+        "timeliness": 0,
+        "update": 0,
+        "event": 0,
+        "interest": 0,
+        "rotation": 15
+      },
+      "source_url": "https://reconstruction.databrew.co.kr/",
+      "headline": "재건축 수주전에서 목표 수주액을 채울 수 있을까?",
+      "deck": "재건축 시공권을 따내려면 어느 단지에 집중해야 할까. 건설사 영업본부장이 되어 15개 가상 단지의 수주전을 벌이는 게임입니다. 한정된 예산과 시공 능력 속에서 조합원 표심과 경쟁사의 움직임을 읽어야 합니다.",
+      "featured": {
+        "id": "reconstruction",
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
+      },
+      "sources": [
+        {
+          "url": "https://databrew.co.kr/projects/reconstruction-craft/",
+          "evidence": "등록된 공개 프로젝트 소개 · 재건축 수주전에서 목표 수주액을 채울 수 있을까?"
+        }
+      ]
+    },
+    {
+      "pick": 0,
+      "id": "governor",
+      "score": 15,
+      "scores": {
+        "launch": 0,
+        "timeliness": 0,
+        "update": 0,
+        "event": 0,
+        "interest": 0,
+        "rotation": 15
+      },
+      "source_url": "https://governor.databrew.co.kr/",
+      "headline": "금리는 당신이 결정한다.",
+      "deck": "기준금리를 결정하는 자리에 앉으면 무엇을 선택할까. ‘한은 총재’는 2027년 여덟 차례 금통위에서 물가·성장·환율·부채 사이의 균형을 잡는 게임입니다. 위원 표결과 기자회견, 이후 경제의 반응까지 이어집니다.",
+      "featured": {
+        "id": "governor",
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
+      },
+      "sources": [
+        {
+          "url": "https://databrew.co.kr/projects/bok-governor/",
+          "evidence": "등록된 공개 프로젝트 소개 · 금리는 당신이 결정한다. 그 대가는 경제가 치른다."
+        }
+      ]
+    },
+    {
+      "pick": 0,
+      "id": "mlb",
+      "score": 15,
+      "scores": {
+        "launch": 0,
+        "timeliness": 0,
+        "update": 0,
+        "event": 0,
+        "interest": 0,
+        "rotation": 15
+      },
+      "source_url": "https://mlb.databrew.co.kr/",
+      "headline": "빅리그 아카이브",
+      "deck": "한국 야구에서 미국 무대로, 95명의 발자취.",
+      "featured": {
+        "id": "mlb",
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
+      },
+      "sources": [
+        {
+          "url": "https://databrew.co.kr/projects/big-league-archive/",
+          "evidence": "등록된 공개 프로젝트 소개 · 한국 야구에서 미국 무대로, 95명의 발자취."
+        }
+      ]
+    },
+    {
+      "pick": 0,
       "id": "lee",
       "score": 55,
       "scores": {
@@ -143,6 +507,174 @@
           "url": "https://raw.githubusercontent.com/raspos/lee_watch/main/web/public/data/latest.json",
           "observed_at": "2026-12-26",
           "evidence": "시즌 투웨이 계약 확률: 20.69% · 2026-12-26 기준 · M2"
+        }
+      ]
+    },
+    {
+      "pick": 1,
+      "id": "son7",
+      "score": 15,
+      "scores": {
+        "launch": 0,
+        "timeliness": 0,
+        "update": 0,
+        "event": 0,
+        "interest": 0,
+        "rotation": 15
+      },
+      "source_url": "https://son7.databrew.co.kr/",
+      "headline": "손흥민의 모든 골을 기록하다.",
+      "deck": "손흥민의 통산 득점은 숫자 하나로 끝나지 않습니다. 프로 1군 공식 경기와 A매치 득점을 날짜·상대·시간대·방식별로 모은 디지털 기념관입니다. 팀과 시즌을 넘나들며 골의 기록과 확인 가능한 영상 자료를 찾아볼 수 있습니다.",
+      "featured": {
+        "id": "son7",
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
+      },
+      "sources": [
+        {
+          "url": "https://databrew.co.kr/projects/son-goal-museum/",
+          "evidence": "등록된 공개 프로젝트 소개 · 손흥민의 모든 골을 기록하다."
+        }
+      ]
+    },
+    {
+      "pick": 0,
+      "id": "ewar",
+      "score": 15,
+      "scores": {
+        "launch": 0,
+        "timeliness": 0,
+        "update": 0,
+        "event": 0,
+        "interest": 0,
+        "rotation": 15
+      },
+      "source_url": "https://ewar.databrew.co.kr/",
+      "headline": "기대를 뛰어넘은 선수는 누구인가?",
+      "deck": "가장 잘한 선수와 기대보다 잘한 선수는 다를 수 있습니다. E-WAR는 과거 성적과 나이로 계산한 기대 WAR에서 실제 성과가 얼마나 벗어났는지 보여줍니다. 선수별·구단별 기대 초과 성적을 비교할 수 있습니다.",
+      "featured": {
+        "id": "ewar",
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
+      },
+      "sources": [
+        {
+          "url": "https://databrew.co.kr/projects/e-war/",
+          "evidence": "등록된 공개 프로젝트 소개 · 기대를 뛰어넘은 선수는 누구인가?"
+        }
+      ]
+    },
+    {
+      "pick": 2,
+      "id": "seyoung",
+      "score": 15,
+      "scores": {
+        "launch": 0,
+        "timeliness": 0,
+        "update": 0,
+        "event": 0,
+        "interest": 0,
+        "rotation": 15
+      },
+      "source_url": "https://seyoung.databrew.co.kr/",
+      "headline": "안세영은 역대 최고인가?",
+      "deck": "안세영은 역대 최고의 여자 배드민턴 선수일까. 경기와 세계랭킹, 타이틀 기록을 모아 역대 전설들과 비교하는 아카이브입니다. GOAT LAB에서는 평가 기준을 직접 골라 나만의 역대 최고를 정할 수 있습니다.",
+      "featured": {
+        "id": "seyoung",
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
+      },
+      "sources": [
+        {
+          "url": "https://databrew.co.kr/projects/se-young-archive/",
+          "evidence": "등록된 공개 프로젝트 소개 · 안세영은 역대 최고인가?"
+        }
+      ]
+    },
+    {
+      "pick": 0,
+      "id": "xi",
+      "score": 15,
+      "scores": {
+        "launch": 0,
+        "timeliness": 0,
+        "update": 0,
+        "event": 0,
+        "interest": 0,
+        "rotation": 15
+      },
+      "source_url": "https://xi.databrew.co.kr/",
+      "headline": "역대 최강의 베스트 11을 만들어라.",
+      "deck": "펠레와 메시를 같은 팀에 세운다면 어떤 전술이 어울릴까. 국가대표 A매치 기록을 바탕으로 나라와 포메이션을 고르고 역대 베스트 11을 만드는 전술판입니다. 완성한 팀은 이미지와 링크로 공유할 수 있습니다.",
+      "featured": {
+        "id": "xi",
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
+      },
+      "sources": [
+        {
+          "url": "https://databrew.co.kr/projects/all-time-xi/",
+          "evidence": "등록된 공개 프로젝트 소개 · 역대 최강의 베스트 11을 만들어라."
+        }
+      ]
+    },
+    {
+      "pick": 0,
+      "id": "baseball",
+      "score": 15,
+      "scores": {
+        "launch": 0,
+        "timeliness": 0,
+        "update": 0,
+        "event": 0,
+        "interest": 0,
+        "rotation": 15
+      },
+      "source_url": "https://baseball.databrew.co.kr/",
+      "headline": "한국 야구 최고의 타자는 누구인가?",
+      "deck": "추신수·강정호·이대호·이승엽·김도영을 같은 기준으로 비교할 수 있을까. 다섯 타자의 기록을 데뷔 연차와 전성기별로 나란히 보여줍니다. MLB·NPB 기록은 KBO 환산치와 원 기록을 바꿔 보며 비교합니다.",
+      "featured": {
+        "id": "baseball",
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
+      },
+      "sources": [
+        {
+          "url": "https://databrew.co.kr/projects/baseball-legends/",
+          "evidence": "등록된 공개 프로젝트 소개 · 한국 야구 최고의 타자는 누구인가?"
+        }
+      ]
+    },
+    {
+      "pick": 0,
+      "id": "major",
+      "score": 15,
+      "scores": {
+        "launch": 0,
+        "timeliness": 0,
+        "update": 0,
+        "event": 0,
+        "interest": 0,
+        "rotation": 15
+      },
+      "source_url": "https://major.databrew.co.kr/",
+      "headline": "메이저의 공식",
+      "deck": "우승에는 공식이 있는가?",
+      "featured": {
+        "id": "major",
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
+      },
+      "sources": [
+        {
+          "url": "https://databrew.co.kr/projects/major-formula/",
+          "evidence": "등록된 공개 프로젝트 소개 · 우승에는 공식이 있는가?"
         }
       ]
     },
@@ -206,30 +738,393 @@
     },
     {
       "pick": 0,
-      "id": "fx",
-      "score": 35,
+      "id": "construction",
+      "score": 15,
       "scores": {
         "launch": 0,
-        "timeliness": 30,
+        "timeliness": 0,
         "update": 0,
         "event": 0,
         "interest": 0,
-        "rotation": 5
+        "rotation": 15
       },
-      "source_url": "https://fx.databrew.co.kr/",
-      "headline": "달러 7.9% 뛸 때 원화도 7.8% 올랐다…AI 호황의 힘",
-      "deck": "달러가 4년 만의 연간 최대 상승률을 향하는 사이 원화는 강세를 보였습니다. FX워치의 아시아 4개 통화 비교와 30일 예측 구간으로 배경과 내년 변수를 살펴봅니다.",
+      "source_url": "https://construction.databrew.co.kr/",
+      "headline": "우리 동네 아파트를 가장 많이 지은 건설사는 어디일까?",
+      "deck": "우리 동네 아파트를 가장 많이 지은 건설사는 어디일까. 건설삼국지는 수도권 9,634개 단지, 약 606만 가구를 시공사별로 지도에 표시합니다. 전체 준공 실적과 최근 10년을 비교하고 두 건설사의 지역별 맞대결도 살펴봅니다.",
       "featured": {
-        "id": "fx",
+        "id": "construction",
         "metric": "",
         "metric_label": "",
         "detail": ""
       },
       "sources": [
         {
-          "url": "https://databrew.co.kr/articles/20261225-fx-dollar-won/",
-          "observed_at": "2026-12-25",
-          "evidence": "달러 7.9% 뛸 때 원화도 7.8% 올랐다…AI 호황의 힘"
+          "url": "https://databrew.co.kr/projects/construction-wars/",
+          "evidence": "등록된 공개 프로젝트 소개 · 우리 동네 아파트를 가장 많이 지은 건설사는 어디일까?"
+        }
+      ]
+    },
+    {
+      "pick": 0,
+      "id": "ramen",
+      "score": 15,
+      "scores": {
+        "launch": 0,
+        "timeliness": 0,
+        "update": 0,
+        "event": 0,
+        "interest": 0,
+        "rotation": 15
+      },
+      "source_url": "https://ramen.databrew.co.kr/#/",
+      "headline": "1963년부터 오늘까지, 한국 라면은 어떻게 갈라졌을까?",
+      "deck": "한국 라면 60년에도 계파와 라이벌, 유행의 반란이 있습니다. 1963년 삼양라면부터 불닭볶음면까지 맛의 계보를 정당 계보도처럼 그렸습니다. 제품 도감과 매운맛·영양성분 랭킹, 라면 조합 연구소도 제공합니다.",
+      "featured": {
+        "id": "ramen",
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
+      },
+      "sources": [
+        {
+          "url": "https://databrew.co.kr/projects/ramen-genealogy/",
+          "evidence": "등록된 공개 프로젝트 소개 · 1963년부터 오늘까지, 한국 라면은 어떻게 갈라졌을까? 정당 계보도처럼 그린 라면 60년입니다."
+        }
+      ]
+    },
+    {
+      "pick": 4,
+      "id": "parcel",
+      "score": 15,
+      "scores": {
+        "launch": 0,
+        "timeliness": 0,
+        "update": 0,
+        "event": 0,
+        "interest": 0,
+        "rotation": 15
+      },
+      "source_url": "https://parcel.databrew.co.kr/",
+      "headline": "대한민국은 어떻게 택배 강국이 되었을까?",
+      "deck": "대한민국은 어떻게 택배 강국이 되었을까. 택배의 민족은 국민 1인당 물동량과 육지 1㎢당 택배 밀도를 나라별로 비교합니다. 아파트, 온라인 쇼핑, 물류 허브까지 따라갑니다.",
+      "featured": {
+        "id": "parcel",
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
+      },
+      "sources": [
+        {
+          "url": "https://databrew.co.kr/projects/parcel-nation/",
+          "evidence": "등록된 공개 프로젝트 소개 · 대한민국은 어떻게 택배 강국이 되었을까?"
+        }
+      ]
+    },
+    {
+      "pick": 0,
+      "id": "50k",
+      "score": 15,
+      "scores": {
+        "launch": 0,
+        "timeliness": 0,
+        "update": 0,
+        "event": 0,
+        "interest": 0,
+        "rotation": 15
+      },
+      "source_url": "https://50k.databrew.co.kr/",
+      "headline": "한국은 무엇으로 다음 1만 달러를 벌 것인가?",
+      "deck": "한국은 무엇으로 다음 1만 달러를 벌 것인가. ROAD TO $50K는 14개국 소득 비교와 산업 구조, 성장 요인 분해를 거쳐 5만 달러 도달 시점을 시뮬레이터로 살펴봅니다.",
+      "featured": {
+        "id": "50k",
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
+      },
+      "sources": [
+        {
+          "url": "https://databrew.co.kr/projects/road-to-50k/",
+          "evidence": "등록된 공개 프로젝트 소개 · 한국은 무엇으로 다음 1만 달러를 벌 것인가?"
+        }
+      ]
+    },
+    {
+      "pick": 0,
+      "id": "univ-atlas",
+      "score": 15,
+      "scores": {
+        "launch": 0,
+        "timeliness": 0,
+        "update": 0,
+        "event": 0,
+        "interest": 0,
+        "rotation": 15
+      },
+      "source_url": "https://univ-atlas.databrew.co.kr/",
+      "headline": "다섯 개의 평가체계, 새로운 대학 순위.",
+      "deck": "같은 대학도 평가기관마다 순위가 다릅니다. 대학의 좌표는 공시와 논문 자료로 국내 153개 대학을 평가한 베타 지수입니다. 가중치를 바꿔 보고 기존 대학평가 6종과 비교합니다.",
+      "featured": {
+        "id": "univ-atlas",
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
+      },
+      "sources": [
+        {
+          "url": "https://databrew.co.kr/projects/university-atlas/",
+          "evidence": "등록된 공개 프로젝트 소개 · 다섯 개의 평가체계, 새로운 대학 순위. 공시·논문으로 153개 대학을 평가한 ATLAS INDEX 베타입니다."
+        }
+      ]
+    },
+    {
+      "pick": 0,
+      "id": "nobel",
+      "score": 15,
+      "scores": {
+        "launch": 0,
+        "timeliness": 0,
+        "update": 0,
+        "event": 0,
+        "interest": 0,
+        "rotation": 15
+      },
+      "source_url": "https://nobel.databrew.co.kr/",
+      "headline": "노벨 경제학상 수상자 101명의 연구와 대표 저작으로 세계경제를 설명해 온 이론과 방법을 살펴봅니다.",
+      "deck": "노벨경제학상 수상자의 연구는 오늘 경제를 어떻게 설명할까. 1969년부터 이어진 수상자들의 이론과 대표 저작을 주제별로 탐색하는 아카이브입니다. 쉬운 설명에서 논문의 가정과 분석 방법까지 이어집니다.",
+      "featured": {
+        "id": "nobel",
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
+      },
+      "sources": [
+        {
+          "url": "https://databrew.co.kr/projects/economist-toolkit/",
+          "evidence": "등록된 공개 프로젝트 소개 · 노벨 경제학상 수상자 101명의 연구와 대표 저작으로 세계경제를 설명해 온 이론과 방법을 살펴봅니다."
+        }
+      ]
+    },
+    {
+      "pick": 0,
+      "id": "honmaek",
+      "score": 15,
+      "scores": {
+        "launch": 0,
+        "timeliness": 0,
+        "update": 0,
+        "event": 0,
+        "interest": 0,
+        "rotation": 15
+      },
+      "source_url": "https://honmaek.databrew.co.kr/",
+      "headline": "대한민국 기업 가문 연결망.",
+      "deck": "재벌가는 혼인과 계열분리를 거치며 어떻게 연결됐을까. 기업 가문과 인물의 관계를 점과 선으로 그린 혼맥 네트워크입니다. 공개 자료로 확인된 관계를 따라 기업집단 사이의 연결과 분화 과정을 탐색합니다.",
+      "featured": {
+        "id": "honmaek",
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
+      },
+      "sources": [
+        {
+          "url": "https://databrew.co.kr/projects/honmaek-map/",
+          "evidence": "등록된 공개 프로젝트 소개 · 대한민국 기업 가문 연결망. 재벌가의 혼맥과 계열분리 계보를 한 장의 지도로 봅니다."
+        }
+      ]
+    },
+    {
+      "pick": 0,
+      "id": "balchik",
+      "score": 15,
+      "scores": {
+        "launch": 0,
+        "timeliness": 0,
+        "update": 0,
+        "event": 0,
+        "interest": 0,
+        "rotation": 15
+      },
+      "source_url": "https://balchik.databrew.co.kr/",
+      "headline": "한국과 일본이 하나의 나라가 된다면?",
+      "deck": "한국과 일본이 하나의 나라가 된다면 어떤 변화가 생길까. 두 나라의 경제·인구·생활비를 비교하고 가상 공동 통화와 제도를 설계해 보는 사고실험입니다. 단순 합계와 실제 통합의 차이를 숫자로 따져봅니다.",
+      "featured": {
+        "id": "balchik",
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
+      },
+      "sources": [
+        {
+          "url": "https://databrew.co.kr/projects/balchik-imagination/",
+          "evidence": "등록된 공개 프로젝트 소개 · 한국과 일본이 하나의 나라가 된다면? 두 나라를 더하는 일과 하나가 되는 일 사이를 따져 봅니다."
+        }
+      ]
+    },
+    {
+      "pick": 0,
+      "id": "chip",
+      "score": 15,
+      "scores": {
+        "launch": 0,
+        "timeliness": 0,
+        "update": 0,
+        "event": 0,
+        "interest": 0,
+        "rotation": 15
+      },
+      "source_url": "https://chip.databrew.co.kr/",
+      "headline": "반도체 수출액은 폭증했는데 판매 개수는 줄었다.",
+      "deck": "반도체 수출액이 늘었다면 물량이 늘어난 걸까, 가격이 오른 걸까. D램·플래시·복합구조칩의 20년 통관자료로 수출액과 수량, 단가를 비교합니다. 수출 증가를 가격 효과와 물량 효과로 나눠 보여줍니다.",
+      "featured": {
+        "id": "chip",
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
+      },
+      "sources": [
+        {
+          "url": "https://databrew.co.kr/projects/chip-cycle/",
+          "evidence": "등록된 공개 프로젝트 소개 · 반도체 수출액은 폭증했는데 판매 개수는 줄었다. 한국 반도체 수출 20년을 통관데이터로 추적합니다."
+        }
+      ]
+    },
+    {
+      "pick": 0,
+      "id": "bibigo",
+      "score": 15,
+      "scores": {
+        "launch": 0,
+        "timeliness": 0,
+        "update": 0,
+        "event": 0,
+        "interest": 0,
+        "rotation": 15
+      },
+      "source_url": "https://bibigo.databrew.co.kr/",
+      "headline": "비비고 만두 100g의 나라별 판매가격을 빅맥과 함께 비교해 세계 물가와 환율을 읽습니다.",
+      "deck": "비비고 왕교자 가격으로 세계 물가를 비교하면 어떤 결과가 나올까. 각국 판매가격을 100g 기준으로 맞추고 한국을 100으로 놓아 비교합니다. 빅맥지수와 나란히 보며 상품마다 다른 가격 구조를 살펴봅니다.",
+      "featured": {
+        "id": "bibigo",
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
+      },
+      "sources": [
+        {
+          "url": "https://databrew.co.kr/projects/bibigo-index/",
+          "evidence": "등록된 공개 프로젝트 소개 · 비비고 만두 100g의 나라별 판매가격을 빅맥과 함께 비교해 세계 물가와 환율을 읽습니다."
+        }
+      ]
+    },
+    {
+      "pick": 3,
+      "id": "records",
+      "score": 15,
+      "scores": {
+        "launch": 0,
+        "timeliness": 0,
+        "update": 0,
+        "event": 0,
+        "interest": 0,
+        "rotation": 15
+      },
+      "source_url": "https://records.databrew.co.kr/",
+      "headline": "서울 아파트, 최고가에서 얼마나 멀어졌을까?",
+      "deck": "서울 아파트는 하루에 몇 건이나 신고가를 기록할까. 국토교통부 실거래가를 단지·면적별로 비교해 최고가 경신 거래를 추적합니다. 우리 아파트가 과거 고점에서 얼마나 떨어져 있는지도 찾아볼 수 있습니다.",
+      "featured": {
+        "id": "records",
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
+      },
+      "sources": [
+        {
+          "url": "https://databrew.co.kr/projects/seoul-apartment-tracker/",
+          "evidence": "등록된 공개 프로젝트 소개 · 서울 아파트, 최고가에서 얼마나 멀어졌을까? 신고가 거래를 매일 추적합니다."
+        }
+      ]
+    },
+    {
+      "pick": 0,
+      "id": "scorecard",
+      "score": 15,
+      "scores": {
+        "launch": 0,
+        "timeliness": 0,
+        "update": 0,
+        "event": 0,
+        "interest": 0,
+        "rotation": 15
+      },
+      "source_url": "https://scorecard.databrew.co.kr/",
+      "headline": "지난 3년, 가장 좋아진 기업은?",
+      "deck": "가장 큰 기업보다 가장 빠르게 좋아진 기업은 어디일까. OpenDART 재무제표로 상장기업의 성장·수익성·재무건전성 변화를 비교합니다. 현재 재무 체력과 개선 속도를 나눠 보여주는 잠정 랭킹입니다.",
+      "featured": {
+        "id": "scorecard",
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
+      },
+      "sources": [
+        {
+          "url": "https://databrew.co.kr/projects/corporate-scorecard/",
+          "evidence": "등록된 공개 프로젝트 소개 · 지난 3년, 가장 좋아진 기업은? 가장 큰 기업이 아니라 가장 크게 달라진 기업을 찾습니다."
+        }
+      ]
+    },
+    {
+      "pick": 0,
+      "id": "survival",
+      "score": 15,
+      "scores": {
+        "launch": 0,
+        "timeliness": 0,
+        "update": 0,
+        "event": 0,
+        "interest": 0,
+        "rotation": 15
+      },
+      "source_url": "https://survival.databrew.co.kr/",
+      "headline": "한국 자영업자의 창업과 경영을 체험하는 35개월 시뮬레이션.",
+      "deck": "창업하기 전에 데이터로 한 번 실패해 볼 수 있다면. 업종과 지역, 자본금을 고르는 자영업 생존 시뮬레이터입니다. 공개 폐업·생존 통계와 상권 경쟁 밀도를 통해 선택한 창업 조건의 위험을 살펴봅니다.",
+      "featured": {
+        "id": "survival",
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
+      },
+      "sources": [
+        {
+          "url": "https://databrew.co.kr/projects/self-employed/",
+          "evidence": "등록된 공개 프로젝트 소개 · 한국 자영업자의 창업과 경영을 체험하는 35개월 시뮬레이션."
+        }
+      ]
+    },
+    {
+      "pick": 0,
+      "id": "newsroom",
+      "score": 15,
+      "scores": {
+        "launch": 0,
+        "timeliness": 0,
+        "update": 0,
+        "event": 0,
+        "interest": 0,
+        "rotation": 15
+      },
+      "source_url": "https://newsroom.databrew.co.kr/",
+      "headline": "공식 데이터로 묻고, 근거로 확인하다.",
+      "deck": "ChatGPT가 답한 경제 통계의 출처와 단위는 정확할까. 한국은행 ECOS·KOSIS·OpenDART 공식 API를 연결하는 기자용 MCP 안내 사이트입니다. 숫자의 기준시점과 원문을 확인하는 취재 지원 도구를 소개합니다.",
+      "featured": {
+        "id": "newsroom",
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
+      },
+      "sources": [
+        {
+          "url": "https://databrew.co.kr/projects/korean-newsroom-hub/",
+          "evidence": "등록된 공개 프로젝트 소개 · 공식 데이터로 묻고, 근거로 확인하다. 기자를 위한 ChatGPT 공식 통계 조회 도구입니다."
         }
       ]
     },
@@ -265,70 +1160,70 @@
   ],
   "recommendations": [
     {
-      "id": "atlas",
-      "title": "어른들의 사회과부도",
-      "series": "ATLAS",
-      "category": "데이터·비교",
-      "headline": "세계지도 위에서 나라를 찾고, 도감과 랭킹으로 비교하고, 게임으로 확인합니다.",
-      "description": "어린 시절 사회과 부도를 펼쳐 세계 각국의 지리와 특산물, 산업을 찾아보던 기억을 웹서비스로 되살렸습니다. 세계지도에서 195개국을 탐험하며 기후와 경제·사회통계, 수출품, 세계 랭킹을 비교하고 나라별 이야기를 읽습니다. 게임과 탐험일지는 계속 보강 중입니다.",
-      "url": "https://atlas.databrew.co.kr/",
-      "image": "thumbs/magazine/sahoegwabudo.webp"
-    },
-    {
-      "id": "fx",
-      "title": "FX워치",
-      "series": "WATCH",
-      "category": "데이터 추적",
-      "headline": "원/달러 환율은 앞으로 어디까지 움직일 수 있을까?",
-      "description": "환율은 어느 방향으로, 어디까지 움직일 수 있을까. FX워치는 달러당 원화값의 7일·30일 예상 구간과 특정 환율 도달 확률을 보여줍니다. 뉴스와 금융시장 압력지수로 움직임의 배경도 살펴봅니다.",
-      "url": "https://fx.databrew.co.kr/",
-      "image": "hub2/lead/fx.webp"
-    },
-    {
-      "id": "whatif",
-      "title": "만약에. WHAT IF?",
-      "series": "LAB",
-      "category": "데이터 실험",
-      "headline": "그날, 다른 선택을 했다면 세상은 어떻게 달라졌을까?",
-      "description": "그날, 다른 선택을 했다면 세상은 어떻게 달라졌을까. WHAT IF?는 실제 사건의 조건 하나만 바꾸고 그 뒤를 데이터로 계산합니다. 손흥민의 금메달부터 한국은행 금리, 삼성물산 합병까지 세 갈래 시나리오를 실제 역사와 비교합니다.",
-      "url": "https://whatif.databrew.co.kr/",
-      "image": "hub2/lead/whatif.webp"
-    },
-    {
-      "id": "governor",
-      "title": "한은 총재",
-      "series": "CRAFT",
-      "category": "시뮬레이션",
-      "headline": "금리는 당신이 결정한다.",
-      "description": "기준금리를 결정하는 자리에 앉으면 무엇을 선택할까. ‘한은 총재’는 2027년 여덟 차례 금통위에서 물가·성장·환율·부채 사이의 균형을 잡는 게임입니다. 위원 표결과 기자회견, 이후 경제의 반응까지 이어집니다.",
-      "url": "https://governor.databrew.co.kr/",
-      "image": "thumbs/magazine/bok-governor.webp"
-    },
-    {
-      "id": "seyoung",
-      "title": "안세영 아카이브",
+      "id": "major",
+      "title": "메이저의 공식",
       "series": "SPORTS",
       "category": "스포츠 기록",
-      "headline": "안세영은 역대 최고인가?",
-      "description": "안세영은 역대 최고의 여자 배드민턴 선수일까. 경기와 세계랭킹, 타이틀 기록을 모아 역대 전설들과 비교하는 아카이브입니다. GOAT LAB에서는 평가 기준을 직접 골라 나만의 역대 최고를 정할 수 있습니다.",
-      "url": "https://seyoung.databrew.co.kr/",
-      "image": "thumbs/se-young-archive.webp"
+      "headline": "우승에는 공식이 있는가?",
+      "description": "우승에는 공식이 있는가?",
+      "url": "https://major.databrew.co.kr/",
+      "image": "thumbs/magazine/major-formula.webp"
     },
     {
-      "id": "politube",
-      "title": "폴리튜브100 WATCH",
-      "series": "WATCHDOG",
-      "category": "검증·기록",
-      "headline": "숫자로 보는 대한민국 정치 유튜브",
-      "description": "숫자로 보는 대한민국 정치 유튜브",
-      "url": "https://politube.databrew.co.kr/",
-      "image": "thumbs/magazine/politube.webp"
+      "id": "50k",
+      "title": "ROAD TO $50K",
+      "series": "ATLAS",
+      "category": "데이터·비교",
+      "headline": "한국은 무엇으로 다음 1만 달러를 벌 것인가?",
+      "description": "한국은 무엇으로 다음 1만 달러를 벌 것인가. ROAD TO $50K는 14개국 소득 비교와 산업 구조, 성장 요인 분해를 거쳐 5만 달러 도달 시점을 시뮬레이터로 살펴봅니다.",
+      "url": "https://50k.databrew.co.kr/",
+      "image": "thumbs/magazine/road-to-50k.webp"
+    },
+    {
+      "id": "gaemi",
+      "title": "개미 지수",
+      "series": "WATCH",
+      "category": "데이터 추적",
+      "headline": "개미가 사면 정말 하락 신호일까?",
+      "description": "개미가 사면 정말 내릴까. 개미 지수는 2010년 이후 코스피·코스닥 전 종목의 개인 순매수와 이후 주가를 검증합니다. 개인과 외국인·기관의 수급 대결, 매매 패턴별 과거 성과도 볼 수 있습니다.",
+      "url": "https://gaemi.databrew.co.kr/",
+      "image": "thumbs/magazine/gaemi-signal.webp"
+    },
+    {
+      "id": "scorecard",
+      "title": "기업 모멘텀 랭킹",
+      "series": "LAB",
+      "category": "데이터 실험",
+      "headline": "지난 3년, 가장 좋아진 기업은?",
+      "description": "가장 큰 기업보다 가장 빠르게 좋아진 기업은 어디일까. OpenDART 재무제표로 상장기업의 성장·수익성·재무건전성 변화를 비교합니다. 현재 재무 체력과 개선 속도를 나눠 보여주는 잠정 랭킹입니다.",
+      "url": "https://scorecard.databrew.co.kr/",
+      "image": "thumbs/magazine/corporate-scorecard.webp"
+    },
+    {
+      "id": "balchik",
+      "title": "발칙한 상상",
+      "series": "ATLAS",
+      "category": "데이터·비교",
+      "headline": "한국과 일본이 하나의 나라가 된다면?",
+      "description": "한국과 일본이 하나의 나라가 된다면 어떤 변화가 생길까. 두 나라의 경제·인구·생활비를 비교하고 가상 공동 통화와 제도를 설계해 보는 사고실험입니다. 단순 합계와 실제 통합의 차이를 숫자로 따져봅니다.",
+      "url": "https://balchik.databrew.co.kr/",
+      "image": "thumbs/magazine/balchik-imagination.webp"
+    },
+    {
+      "id": "construction",
+      "title": "건설삼국지",
+      "series": "ATLAS",
+      "category": "데이터·비교",
+      "headline": "우리 동네 아파트를 가장 많이 지은 건설사는 어디일까?",
+      "description": "우리 동네 아파트를 가장 많이 지은 건설사는 어디일까. 건설삼국지는 수도권 9,634개 단지, 약 606만 가구를 시공사별로 지도에 표시합니다. 전체 준공 실적과 최근 10년을 비교하고 두 건설사의 지역별 맞대결도 살펴봅니다.",
+      "url": "https://construction.databrew.co.kr/",
+      "image": "thumbs/magazine/construction-wars.webp"
     }
   ],
   "mags": [
-    "governor",
-    "seyoung",
-    "politube"
+    "scorecard",
+    "balchik",
+    "construction"
   ],
   "video_ids": [
     "ranked-012",
@@ -336,38 +1231,6 @@
     "ranked-011"
   ],
   "not_reviewed": [
-    "bok",
-    "debt",
-    "pay",
-    "gaemi",
-    "hacking",
-    "politube",
-    "leegpt",
-    "leex",
-    "personnel",
-    "hongdam",
-    "reconstruction",
-    "governor",
-    "mlb",
-    "son7",
-    "ewar",
-    "seyoung",
-    "xi",
-    "baseball",
-    "major",
-    "construction",
-    "ramen",
-    "parcel",
-    "50k",
-    "univ-atlas",
-    "nobel",
-    "honmaek",
-    "balchik",
-    "chip",
-    "bibigo",
-    "records",
-    "scorecard",
-    "survival",
-    "newsroom"
+    "leex"
   ]
 }

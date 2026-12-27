@@ -194,7 +194,14 @@
       "title": "라면의 계보",
       "id": "ramen",
       "url": "https://ramen.databrew.co.kr/#/",
-      "img": "ramen-genealogy"
+      "img": "ramen-genealogy",
+      "lead_art": {
+        "src": "hub2/lead/ramen.webp",
+        "alt": "한 가닥의 면발이 세 가지 라면 그릇으로 갈라지는 라면 계보 특집 일러스트",
+        "ai_generated": true,
+        "width": 1536,
+        "height": 1024
+      }
     },
     "parcel": {
       "series": "ATLAS",
@@ -285,8 +292,15 @@
       "title": "만약에. WHAT IF?",
       "id": "whatif",
       "url": "https://whatif.databrew.co.kr/",
-      "img": "whatif"
-    , "lead_art": {"src":"hub2/lead/whatif.webp","alt":"갈림길에서 축구 경기장과 금융가로 이어지는 두 경로를 표현한 가상의 서울 풍경 일러스트","ai_generated":true,"width":1380,"height":888}}
+      "img": "whatif",
+      "lead_art": {
+        "src": "hub2/lead/whatif.webp",
+        "alt": "갈림길에서 축구 경기장과 금융가로 이어지는 두 경로를 표현한 가상의 서울 풍경 일러스트",
+        "ai_generated": true,
+        "width": 1380,
+        "height": 888
+      }
+    }
   },
   "topics": [
     [
