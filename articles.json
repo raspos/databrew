@@ -1,5 +1,32 @@
 [
   {
+    "id": "20261224-whatif-nps-merger",
+    "title": "국민연금이 손들지 않았다면…다시 세어 본 삼성물산 합병 표결",
+    "url": "articles/20261224-whatif-nps-merger/",
+    "outlet": "프로딴짓러",
+    "date": "2026-12-27",
+    "image": "articles/20261224-whatif-nps-merger/cover.png",
+    "summary": "2015년 삼성물산 합병안 찬성률은 69.53%였습니다. 국민연금 표를 반대로 옮기면 56.3%로 떨어져 부결됩니다. 기권이나 불참이어도 결과는 같습니다.",
+    "tag": "WHAT IF?",
+    "tagAuto": false,
+    "en": {
+      "title": "Recounting the Samsung C&T merger vote without the National Pension Service",
+      "outlet": "databrew",
+      "summary": "Move the pension fund's shares from yes to no and approval falls from 69.53% to 56.3%, below the two-thirds needed."
+    },
+    "representative": {
+      "path": "articles/20261224-whatif-nps-merger/cover.png",
+      "width": 1600,
+      "height": 900,
+      "credit": "databrew",
+      "rights": "original",
+      "source": "만약에. WHAT IF? 에피소드 자료로 제작한 자체 차트",
+      "alt": "합병안 찬성률 막대. 실제 69.53%, 국민연금 반대 시 56.3%, 불참 시 64.9%, 통과선 66.7%"
+    },
+    "sourceNote": "전자공시(삼성물산 임시주주총회결과, 증권발행실적보고서, 주요사항보고서, 주식매수청구권 행사결과), 경향신문 2015년 7월 17일 주총 집계, 지디넷코리아 2016년 12월 5일, 법률신문 판결 기사, Elliott v. Korea 환송 중재 판정문(2026년 9월 30일). SK이노베이션·현대모비스 사례는 뉴시스 등 당시 보도. 국민연금 표 외에 다른 주주의 투표는 바뀌지 않는다고 가정했습니다.",
+    "aiNote": "AI와 함께 자료를 찾고 계산과 원고, 도표를 만들었습니다."
+  },
+  {
     "id": "20261224-whatif-bok-six-months",
     "title": "6개월 일찍 올렸어도 집값은 올랐다…한국은행 추정치로 다시 쓴 2021년",
     "url": "articles/20261224-whatif-bok-six-months/",
