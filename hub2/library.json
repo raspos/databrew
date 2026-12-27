@@ -12,6 +12,17 @@
         "ai_generated": true,
         "width": 1280,
         "height": 720
+      },
+      "cover_source": {
+        "art": "hub2/lead/bok.webp",
+        "banner": "thumbs/magazine/bokwatch.webp"
+      },
+      "covers": {
+        "hero": "hub2/covers/bok/hero.webp",
+        "main": "hub2/covers/bok/main.webp",
+        "wide": "hub2/covers/bok/wide.webp",
+        "compact": "hub2/covers/bok/compact.webp",
+        "banner": "hub2/covers/bok/banner.webp"
       }
     },
     "fx": {
@@ -26,6 +37,17 @@
         "ai_generated": true,
         "width": 1280,
         "height": 720
+      },
+      "cover_source": {
+        "art": "hub2/lead/fx.webp",
+        "banner": "thumbs/magazine/fx-odds.webp"
+      },
+      "covers": {
+        "hero": "hub2/covers/fx/hero.webp",
+        "main": "hub2/covers/fx/main.webp",
+        "wide": "hub2/covers/fx/wide.webp",
+        "compact": "hub2/covers/fx/compact.webp",
+        "banner": "hub2/covers/fx/banner.webp"
       }
     },
     "debt": {
@@ -33,84 +55,221 @@
       "title": "DEBT워치",
       "id": "debt",
       "url": "https://debt.databrew.co.kr/",
-      "img": "debt-watch"
+      "img": "debt-watch",
+      "cover_source": {
+        "art": "thumbs/debt-watch.webp",
+        "banner": "thumbs/magazine/debt-watch.webp"
+      },
+      "covers": {
+        "hero": "hub2/covers/debt/hero.webp",
+        "main": "hub2/covers/debt/main.webp",
+        "wide": "hub2/covers/debt/wide.webp",
+        "compact": "hub2/covers/debt/compact.webp",
+        "banner": "hub2/covers/debt/banner.webp"
+      }
     },
     "pay": {
       "series": "WATCH",
       "title": "PAY워치",
       "id": "pay",
       "url": "https://pay.databrew.co.kr/",
-      "img": "pay-watch"
+      "img": "pay-watch",
+      "cover_source": {
+        "art": "thumbs/pay-watch.webp",
+        "banner": "thumbs/magazine/pay-watch.webp"
+      },
+      "covers": {
+        "hero": "hub2/covers/pay/hero.webp",
+        "main": "hub2/covers/pay/main.webp",
+        "wide": "hub2/covers/pay/wide.webp",
+        "compact": "hub2/covers/pay/compact.webp",
+        "banner": "hub2/covers/pay/banner.webp"
+      }
     },
     "gaemi": {
       "series": "WATCH",
       "title": "개미 지수",
       "id": "gaemi",
       "url": "https://gaemi.databrew.co.kr/",
-      "img": "gaemi-signal"
+      "img": "gaemi-signal",
+      "cover_source": {
+        "art": "thumbs/magazine/gaemi-signal.webp",
+        "banner": "thumbs/magazine/gaemi-signal.webp",
+        "art_panel": 0.48
+      },
+      "covers": {
+        "hero": "hub2/covers/gaemi/hero.webp",
+        "main": "hub2/covers/gaemi/main.webp",
+        "wide": "hub2/covers/gaemi/wide.webp",
+        "compact": "hub2/covers/gaemi/compact.webp",
+        "banner": "hub2/covers/gaemi/banner.webp"
+      }
     },
     "hacking": {
       "series": "WATCH",
       "title": "Hacking워치",
       "id": "hacking",
       "url": "https://hacking.databrew.co.kr/",
-      "img": "hacking-watch"
+      "img": "hacking-watch",
+      "cover_source": {
+        "art": "thumbs/magazine/hacking-watch.webp",
+        "banner": "thumbs/magazine/hacking-watch.webp",
+        "art_panel": 0.56
+      },
+      "covers": {
+        "hero": "hub2/covers/hacking/hero.webp",
+        "main": "hub2/covers/hacking/main.webp",
+        "wide": "hub2/covers/hacking/wide.webp",
+        "compact": "hub2/covers/hacking/compact.webp",
+        "banner": "hub2/covers/hacking/banner.webp"
+      }
     },
     "politube": {
       "series": "WATCHDOG",
       "title": "폴리튜브100 WATCH",
       "id": "politube",
       "url": "https://politube.databrew.co.kr/",
-      "img": "politube"
+      "img": "politube",
+      "cover_source": {
+        "art": "thumbs/magazine/politube.webp",
+        "banner": "thumbs/magazine/politube.webp",
+        "art_panel": 0.64
+      },
+      "covers": {
+        "hero": "hub2/covers/politube/hero.webp",
+        "main": "hub2/covers/politube/main.webp",
+        "wide": "hub2/covers/politube/wide.webp",
+        "compact": "hub2/covers/politube/compact.webp",
+        "banner": "hub2/covers/politube/banner.webp"
+      }
     },
     "leegpt": {
       "series": "WATCHDOG",
       "title": "이재명GPT",
       "id": "leegpt",
       "url": "https://leegpt.databrew.co.kr/",
-      "img": "lee-gpt"
+      "img": "lee-gpt",
+      "cover_source": {
+        "art": "thumbs/magazine/lee-gpt.webp",
+        "banner": "thumbs/magazine/lee-gpt.webp",
+        "art_panel": 0.48
+      },
+      "covers": {
+        "hero": "hub2/covers/leegpt/hero.webp",
+        "main": "hub2/covers/leegpt/main.webp",
+        "wide": "hub2/covers/leegpt/wide.webp",
+        "compact": "hub2/covers/leegpt/compact.webp",
+        "banner": "hub2/covers/leegpt/banner.webp"
+      }
     },
     "leex": {
       "series": "WATCHDOG",
       "title": "이재명 X 트래커",
       "id": "leex",
       "url": "https://leex.databrew.co.kr/",
-      "img": "lee-x-tracker"
+      "img": "lee-x-tracker",
+      "cover_source": {
+        "art": "thumbs/lee-x-tracker.webp",
+        "banner": "thumbs/magazine/lee-x-tracker.webp"
+      },
+      "covers": {
+        "hero": "hub2/covers/leex/hero.webp",
+        "main": "hub2/covers/leex/main.webp",
+        "wide": "hub2/covers/leex/wide.webp",
+        "compact": "hub2/covers/leex/compact.webp",
+        "banner": "hub2/covers/leex/banner.webp"
+      }
     },
     "personnel": {
       "series": "CRAFT",
       "title": "인사 크래프트",
       "id": "personnel",
       "url": "https://personnel.databrew.co.kr/",
-      "img": "personnel-craft"
+      "img": "personnel-craft",
+      "cover_source": {
+        "art": "thumbs/personnel-craft.webp",
+        "banner": "thumbs/magazine/personnel-craft.webp"
+      },
+      "covers": {
+        "hero": "hub2/covers/personnel/hero.webp",
+        "main": "hub2/covers/personnel/main.webp",
+        "wide": "hub2/covers/personnel/wide.webp",
+        "compact": "hub2/covers/personnel/compact.webp",
+        "banner": "hub2/covers/personnel/banner.webp"
+      }
     },
     "hongdam": {
       "series": "CRAFT",
       "title": "홍담 크래프트",
       "id": "hongdam",
       "url": "https://hongdam.databrew.co.kr/",
-      "img": "hongdam-craft"
+      "img": "hongdam-craft",
+      "cover_source": {
+        "art": "thumbs/hongdam-craft.webp",
+        "banner": "thumbs/magazine/hongdam-craft.webp"
+      },
+      "covers": {
+        "hero": "hub2/covers/hongdam/hero.webp",
+        "main": "hub2/covers/hongdam/main.webp",
+        "wide": "hub2/covers/hongdam/wide.webp",
+        "compact": "hub2/covers/hongdam/compact.webp",
+        "banner": "hub2/covers/hongdam/banner.webp"
+      }
     },
     "reconstruction": {
       "series": "CRAFT",
       "title": "재건축 크래프트",
       "id": "reconstruction",
       "url": "https://reconstruction.databrew.co.kr/",
-      "img": "reconstruction-craft"
+      "img": "reconstruction-craft",
+      "cover_source": {
+        "art": "thumbs/reconstruction-craft.webp",
+        "banner": "thumbs/magazine/reconstruction-craft.webp"
+      },
+      "covers": {
+        "hero": "hub2/covers/reconstruction/hero.webp",
+        "main": "hub2/covers/reconstruction/main.webp",
+        "wide": "hub2/covers/reconstruction/wide.webp",
+        "compact": "hub2/covers/reconstruction/compact.webp",
+        "banner": "hub2/covers/reconstruction/banner.webp"
+      }
     },
     "governor": {
       "series": "CRAFT",
       "title": "한은 총재",
       "id": "governor",
       "url": "https://governor.databrew.co.kr/",
-      "img": "bok-governor"
+      "img": "bok-governor",
+      "cover_source": {
+        "art": "thumbs/magazine/bok-governor.webp",
+        "banner": "thumbs/magazine/bok-governor.webp",
+        "art_panel": 0.5
+      },
+      "covers": {
+        "hero": "hub2/covers/governor/hero.webp",
+        "main": "hub2/covers/governor/main.webp",
+        "wide": "hub2/covers/governor/wide.webp",
+        "compact": "hub2/covers/governor/compact.webp",
+        "banner": "hub2/covers/governor/banner.webp"
+      }
     },
     "mlb": {
       "series": "SPORTS",
       "title": "빅리그 아카이브",
       "id": "mlb",
       "url": "https://mlb.databrew.co.kr/",
-      "img": "big-league-archive"
+      "img": "big-league-archive",
+      "cover_source": {
+        "art": "hub2/park.webp",
+        "banner": "thumbs/magazine/big-league-archive.webp"
+      },
+      "covers": {
+        "hero": "hub2/covers/mlb/hero.webp",
+        "main": "hub2/covers/mlb/main.webp",
+        "wide": "hub2/covers/mlb/wide.webp",
+        "compact": "hub2/covers/mlb/compact.webp",
+        "banner": "hub2/covers/mlb/banner.webp"
+      }
     },
     "lee": {
       "series": "SPORTS",
@@ -124,6 +283,17 @@
         "ai_generated": true,
         "width": 1280,
         "height": 720
+      },
+      "cover_source": {
+        "art": "hub2/lead/lee.webp",
+        "banner": "thumbs/magazine/lee-watch.webp"
+      },
+      "covers": {
+        "hero": "hub2/covers/lee/hero.webp",
+        "main": "hub2/covers/lee/main.webp",
+        "wide": "hub2/covers/lee/wide.webp",
+        "compact": "hub2/covers/lee/compact.webp",
+        "banner": "hub2/covers/lee/banner.webp"
       }
     },
     "son7": {
@@ -131,63 +301,174 @@
       "title": "손흥민 골 기념관",
       "id": "son7",
       "url": "https://son7.databrew.co.kr/",
-      "img": "son-goal-museum"
+      "img": "son-goal-museum",
+      "cover_source": {
+        "art": "thumbs/son-goal-museum.webp",
+        "banner": "thumbs/magazine/son-goal-museum.webp",
+        "gravity": "East"
+      },
+      "covers": {
+        "hero": "hub2/covers/son7/hero.webp",
+        "main": "hub2/covers/son7/main.webp",
+        "wide": "hub2/covers/son7/wide.webp",
+        "compact": "hub2/covers/son7/compact.webp",
+        "banner": "hub2/covers/son7/banner.webp"
+      }
     },
     "ewar": {
       "series": "SPORTS",
       "title": "E-WAR",
       "id": "ewar",
       "url": "https://ewar.databrew.co.kr/",
-      "img": "e-war"
+      "img": "e-war",
+      "cover_source": {
+        "art": "thumbs/e-war.webp",
+        "banner": "thumbs/magazine/e-war.webp"
+      },
+      "covers": {
+        "hero": "hub2/covers/ewar/hero.webp",
+        "main": "hub2/covers/ewar/main.webp",
+        "wide": "hub2/covers/ewar/wide.webp",
+        "compact": "hub2/covers/ewar/compact.webp",
+        "banner": "hub2/covers/ewar/banner.webp"
+      }
     },
     "seyoung": {
       "series": "SPORTS",
       "title": "안세영 아카이브",
       "id": "seyoung",
       "url": "https://seyoung.databrew.co.kr/",
-      "img": "se-young-archive"
+      "img": "se-young-archive",
+      "cover_source": {
+        "art": "thumbs/se-young-archive.webp",
+        "banner": "thumbs/magazine/se-young-archive.webp",
+        "gravity": "East"
+      },
+      "covers": {
+        "hero": "hub2/covers/seyoung/hero.webp",
+        "main": "hub2/covers/seyoung/main.webp",
+        "wide": "hub2/covers/seyoung/wide.webp",
+        "compact": "hub2/covers/seyoung/compact.webp",
+        "banner": "hub2/covers/seyoung/banner.webp"
+      }
     },
     "xi": {
       "series": "SPORTS",
       "title": "올타임 베스트 11",
       "id": "xi",
       "url": "https://xi.databrew.co.kr/",
-      "img": "all-time-xi"
+      "img": "all-time-xi",
+      "cover_source": {
+        "art": "thumbs/all-time-xi.webp",
+        "banner": "thumbs/magazine/all-time-xi.webp",
+        "keep_wide": true
+      },
+      "covers": {
+        "hero": "hub2/covers/xi/hero.webp",
+        "main": "hub2/covers/xi/main.webp",
+        "wide": "hub2/covers/xi/wide.webp",
+        "compact": "hub2/covers/xi/compact.webp",
+        "banner": "hub2/covers/xi/banner.webp"
+      }
     },
     "baseball": {
       "series": "SPORTS",
       "title": "추강대엽+김",
       "id": "baseball",
       "url": "https://baseball.databrew.co.kr/",
-      "img": "baseball-legends"
+      "img": "baseball-legends",
+      "cover_source": {
+        "art": "thumbs/baseball-legends.webp",
+        "banner": "thumbs/magazine/baseball-legends.webp"
+      },
+      "covers": {
+        "hero": "hub2/covers/baseball/hero.webp",
+        "main": "hub2/covers/baseball/main.webp",
+        "wide": "hub2/covers/baseball/wide.webp",
+        "compact": "hub2/covers/baseball/compact.webp",
+        "banner": "hub2/covers/baseball/banner.webp"
+      }
     },
     "major": {
       "series": "SPORTS",
       "title": "메이저의 공식",
       "id": "major",
       "url": "https://major.databrew.co.kr/",
-      "img": "major-formula"
+      "img": "major-formula",
+      "lead_art": {
+        "src": "hub2/lead/major.webp",
+        "alt": "그린 위 골프공과 홀컵을 담은 골프 일러스트",
+        "ai_generated": true,
+        "width": 1536,
+        "height": 1024
+      },
+      "cover_source": {
+        "art": "hub2/lead/major.webp",
+        "banner": "thumbs/magazine/major-formula.webp",
+        "new_banner": true
+      },
+      "covers": {
+        "hero": "hub2/covers/major/hero.webp",
+        "main": "hub2/covers/major/main.webp",
+        "wide": "hub2/covers/major/wide.webp",
+        "compact": "hub2/covers/major/compact.webp",
+        "banner": "hub2/covers/major/banner.webp"
+      }
     },
     "ranked": {
       "series": "ATLAS",
       "title": "국뽕의 과학",
       "id": "ranked",
       "url": "https://ranked.databrew.co.kr/",
-      "img": "korea-ranked"
+      "img": "korea-ranked",
+      "cover_source": {
+        "art": "thumbs/korea-ranked.webp",
+        "banner": "thumbs/magazine/korea-ranked.webp"
+      },
+      "covers": {
+        "hero": "hub2/covers/ranked/hero.webp",
+        "main": "hub2/covers/ranked/main.webp",
+        "wide": "hub2/covers/ranked/wide.webp",
+        "compact": "hub2/covers/ranked/compact.webp",
+        "banner": "hub2/covers/ranked/banner.webp"
+      }
     },
     "atlas": {
       "series": "ATLAS",
       "title": "어른들의 사회과부도",
       "id": "atlas",
       "url": "https://atlas.databrew.co.kr/",
-      "img": "sahoegwabudo"
+      "img": "sahoegwabudo",
+      "cover_source": {
+        "art": "thumbs/magazine/sahoegwabudo.webp",
+        "banner": "thumbs/magazine/sahoegwabudo.webp",
+        "art_panel": 0.5
+      },
+      "covers": {
+        "hero": "hub2/covers/atlas/hero.webp",
+        "main": "hub2/covers/atlas/main.webp",
+        "wide": "hub2/covers/atlas/wide.webp",
+        "compact": "hub2/covers/atlas/compact.webp",
+        "banner": "hub2/covers/atlas/banner.webp"
+      }
     },
     "construction": {
       "series": "ATLAS",
       "title": "건설삼국지",
       "id": "construction",
       "url": "https://construction.databrew.co.kr/",
-      "img": "construction-wars"
+      "img": "construction-wars",
+      "cover_source": {
+        "art": "thumbs/construction-wars.webp",
+        "banner": "thumbs/magazine/construction-wars.webp"
+      },
+      "covers": {
+        "hero": "hub2/covers/construction/hero.webp",
+        "main": "hub2/covers/construction/main.webp",
+        "wide": "hub2/covers/construction/wide.webp",
+        "compact": "hub2/covers/construction/compact.webp",
+        "banner": "hub2/covers/construction/banner.webp"
+      }
     },
     "ramen": {
       "series": "ATLAS",
@@ -201,6 +482,18 @@
         "ai_generated": true,
         "width": 1536,
         "height": 1024
+      },
+      "cover_source": {
+        "art": "hub2/lead/ramen.webp",
+        "banner": "thumbs/magazine/ramen-genealogy.webp",
+        "keep_wide": true
+      },
+      "covers": {
+        "hero": "hub2/covers/ramen/hero.webp",
+        "main": "hub2/covers/ramen/main.webp",
+        "wide": "hub2/covers/ramen/wide.webp",
+        "compact": "hub2/covers/ramen/compact.webp",
+        "banner": "hub2/covers/ramen/banner.webp"
       }
     },
     "parcel": {
@@ -208,84 +501,222 @@
       "title": "택배의 민족",
       "id": "parcel",
       "url": "https://parcel.databrew.co.kr/",
-      "img": "parcel-nation"
+      "img": "parcel-nation",
+      "cover_source": {
+        "art": "thumbs/magazine/parcel-nation.webp",
+        "banner": "thumbs/magazine/parcel-nation.webp",
+        "art_panel": 0.5
+      },
+      "covers": {
+        "hero": "hub2/covers/parcel/hero.webp",
+        "main": "hub2/covers/parcel/main.webp",
+        "wide": "hub2/covers/parcel/wide.webp",
+        "compact": "hub2/covers/parcel/compact.webp",
+        "banner": "hub2/covers/parcel/banner.webp"
+      }
     },
     "50k": {
       "series": "ATLAS",
       "title": "ROAD TO $50K",
       "id": "50k",
       "url": "https://50k.databrew.co.kr/",
-      "img": "road-to-50k"
+      "img": "road-to-50k",
+      "cover_source": {
+        "art": "thumbs/magazine/road-to-50k.webp",
+        "banner": "thumbs/magazine/road-to-50k.webp",
+        "art_panel": 0.55
+      },
+      "covers": {
+        "hero": "hub2/covers/50k/hero.webp",
+        "main": "hub2/covers/50k/main.webp",
+        "wide": "hub2/covers/50k/wide.webp",
+        "compact": "hub2/covers/50k/compact.webp",
+        "banner": "hub2/covers/50k/banner.webp"
+      }
     },
     "univ-atlas": {
       "series": "ATLAS",
       "title": "대학의 좌표",
       "id": "univ-atlas",
       "url": "https://univ-atlas.databrew.co.kr/",
-      "img": "university-atlas"
+      "img": "university-atlas",
+      "cover_source": {
+        "art": "thumbs/magazine/university-atlas.webp",
+        "banner": "thumbs/magazine/university-atlas.webp",
+        "art_panel": 0.5
+      },
+      "covers": {
+        "hero": "hub2/covers/univ-atlas/hero.webp",
+        "main": "hub2/covers/univ-atlas/main.webp",
+        "wide": "hub2/covers/univ-atlas/wide.webp",
+        "compact": "hub2/covers/univ-atlas/compact.webp",
+        "banner": "hub2/covers/univ-atlas/banner.webp"
+      }
     },
     "nobel": {
       "series": "ATLAS",
       "title": "경제학자의 도구상자",
       "id": "nobel",
       "url": "https://nobel.databrew.co.kr/",
-      "img": "economist-toolkit"
+      "img": "economist-toolkit",
+      "cover_source": {
+        "art": "thumbs/economist-toolkit.webp",
+        "banner": "thumbs/magazine/economist-toolkit.webp"
+      },
+      "covers": {
+        "hero": "hub2/covers/nobel/hero.webp",
+        "main": "hub2/covers/nobel/main.webp",
+        "wide": "hub2/covers/nobel/wide.webp",
+        "compact": "hub2/covers/nobel/compact.webp",
+        "banner": "hub2/covers/nobel/banner.webp"
+      }
     },
     "honmaek": {
       "series": "ATLAS",
       "title": "혼맥의 지도",
       "id": "honmaek",
       "url": "https://honmaek.databrew.co.kr/",
-      "img": "honmaek-map"
+      "img": "honmaek-map",
+      "cover_source": {
+        "art": "thumbs/honmaek-map.webp",
+        "banner": "thumbs/magazine/honmaek-map.webp"
+      },
+      "covers": {
+        "hero": "hub2/covers/honmaek/hero.webp",
+        "main": "hub2/covers/honmaek/main.webp",
+        "wide": "hub2/covers/honmaek/wide.webp",
+        "compact": "hub2/covers/honmaek/compact.webp",
+        "banner": "hub2/covers/honmaek/banner.webp"
+      }
     },
     "balchik": {
       "series": "ATLAS",
       "title": "발칙한 상상",
       "id": "balchik",
       "url": "https://balchik.databrew.co.kr/",
-      "img": "balchik-imagination"
+      "img": "balchik-imagination",
+      "cover_source": {
+        "art": "thumbs/balchik-imagination.webp",
+        "banner": "thumbs/magazine/balchik-imagination.webp",
+        "keep_wide": true
+      },
+      "covers": {
+        "hero": "hub2/covers/balchik/hero.webp",
+        "main": "hub2/covers/balchik/main.webp",
+        "wide": "hub2/covers/balchik/wide.webp",
+        "compact": "hub2/covers/balchik/compact.webp",
+        "banner": "hub2/covers/balchik/banner.webp"
+      }
     },
     "chip": {
       "series": "LAB",
       "title": "CHIP CYCLE",
       "id": "chip",
       "url": "https://chip.databrew.co.kr/",
-      "img": "chip-cycle"
+      "img": "chip-cycle",
+      "cover_source": {
+        "art": "thumbs/chip-cycle.webp",
+        "banner": "thumbs/magazine/chip-cycle.webp"
+      },
+      "covers": {
+        "hero": "hub2/covers/chip/hero.webp",
+        "main": "hub2/covers/chip/main.webp",
+        "wide": "hub2/covers/chip/wide.webp",
+        "compact": "hub2/covers/chip/compact.webp",
+        "banner": "hub2/covers/chip/banner.webp"
+      }
     },
     "bibigo": {
       "series": "LAB",
       "title": "비비고지수",
       "id": "bibigo",
       "url": "https://bibigo.databrew.co.kr/",
-      "img": "bibigo-index"
+      "img": "bibigo-index",
+      "cover_source": {
+        "art": "thumbs/bibigo-index.webp",
+        "banner": "thumbs/magazine/bibigo-index.webp"
+      },
+      "covers": {
+        "hero": "hub2/covers/bibigo/hero.webp",
+        "main": "hub2/covers/bibigo/main.webp",
+        "wide": "hub2/covers/bibigo/wide.webp",
+        "compact": "hub2/covers/bibigo/compact.webp",
+        "banner": "hub2/covers/bibigo/banner.webp"
+      }
     },
     "records": {
       "series": "LAB",
       "title": "서울 아파트 신고가 트래커",
       "id": "records",
       "url": "https://records.databrew.co.kr/",
-      "img": "seoul-apartment-tracker"
+      "img": "seoul-apartment-tracker",
+      "cover_source": {
+        "art": "thumbs/seoul-apartment-tracker.webp",
+        "banner": "thumbs/magazine/seoul-apartment-tracker.webp"
+      },
+      "covers": {
+        "hero": "hub2/covers/records/hero.webp",
+        "main": "hub2/covers/records/main.webp",
+        "wide": "hub2/covers/records/wide.webp",
+        "compact": "hub2/covers/records/compact.webp",
+        "banner": "hub2/covers/records/banner.webp"
+      }
     },
     "scorecard": {
       "series": "LAB",
       "title": "기업 모멘텀 랭킹",
       "id": "scorecard",
       "url": "https://scorecard.databrew.co.kr/",
-      "img": "corporate-scorecard"
+      "img": "corporate-scorecard",
+      "cover_source": {
+        "art": "thumbs/corporate-scorecard.webp",
+        "banner": "thumbs/magazine/corporate-scorecard.webp",
+        "gravity": "East"
+      },
+      "covers": {
+        "hero": "hub2/covers/scorecard/hero.webp",
+        "main": "hub2/covers/scorecard/main.webp",
+        "wide": "hub2/covers/scorecard/wide.webp",
+        "compact": "hub2/covers/scorecard/compact.webp",
+        "banner": "hub2/covers/scorecard/banner.webp"
+      }
     },
     "survival": {
       "series": "LAB",
       "title": "대한민국 자영업자로 살아남기",
       "id": "survival",
       "url": "https://survival.databrew.co.kr/",
-      "img": "self-employed"
+      "img": "self-employed",
+      "cover_source": {
+        "art": "thumbs/self-employed.webp",
+        "banner": "thumbs/magazine/self-employed.webp",
+        "gravity": "East"
+      },
+      "covers": {
+        "hero": "hub2/covers/survival/hero.webp",
+        "main": "hub2/covers/survival/main.webp",
+        "wide": "hub2/covers/survival/wide.webp",
+        "compact": "hub2/covers/survival/compact.webp",
+        "banner": "hub2/covers/survival/banner.webp"
+      }
     },
     "newsroom": {
       "series": "LAB",
       "title": "KOREAN NEWSROOM HUB",
       "id": "newsroom",
       "url": "https://newsroom.databrew.co.kr/",
-      "img": "korean-newsroom-hub"
+      "img": "korean-newsroom-hub",
+      "cover_source": {
+        "art": "thumbs/korean-newsroom-hub.webp",
+        "banner": "thumbs/magazine/korean-newsroom-hub.webp"
+      },
+      "covers": {
+        "hero": "hub2/covers/newsroom/hero.webp",
+        "main": "hub2/covers/newsroom/main.webp",
+        "wide": "hub2/covers/newsroom/wide.webp",
+        "compact": "hub2/covers/newsroom/compact.webp",
+        "banner": "hub2/covers/newsroom/banner.webp"
+      }
     },
     "whatif": {
       "series": "LAB",
@@ -299,6 +730,17 @@
         "ai_generated": true,
         "width": 1380,
         "height": 888
+      },
+      "cover_source": {
+        "art": "hub2/lead/whatif.webp",
+        "banner": "thumbs/magazine/whatif.webp"
+      },
+      "covers": {
+        "hero": "hub2/covers/whatif/hero.webp",
+        "main": "hub2/covers/whatif/main.webp",
+        "wide": "hub2/covers/whatif/wide.webp",
+        "compact": "hub2/covers/whatif/compact.webp",
+        "banner": "hub2/covers/whatif/banner.webp"
       }
     }
   },

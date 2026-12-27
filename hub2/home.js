@@ -92,6 +92,7 @@ function apply(root,library,preserveInitialLead=false){
  el('.edition-date').dateTime=edition.date||'';
  const art=el('.hero-art'), credit=el('.hero-credit'), asset=dynamic?.lead_art||project.lead_art;
  const existing=id==='mlb'?'hub2/park.webp':('thumbs/magazine/'+project.img+'.webp');
+ const heroCover=!dynamic?.lead_art&&project.covers?.hero;
  const hasLead=asset && typeof asset.src==='string' && /^hub2\/lead\/[a-z0-9_-]+\.webp$/.test(asset.src);
  function useExisting(){
    art.onerror=null;
@@ -100,7 +101,12 @@ function apply(root,library,preserveInitialLead=false){
    art.src=existing;
    if(credit)credit.hidden=true;
  }
- if(hasLead){
+ if(heroCover){
+   art.alt=asset?.alt||project.title+' 프로젝트 대표 이미지';
+   art.width=1035;art.height=666;
+   if(credit)credit.hidden=asset?.ai_generated!==true;
+   art.onerror=useExisting;art.src=heroCover;
+ }else if(hasLead){
    art.alt=asset.alt||project.title+' 특집 일러스트';
    if(Number.isInteger(asset.width)&&Number.isInteger(asset.height)&&asset.width>0&&asset.height>0){
      art.width=asset.width;art.height=asset.height;
@@ -134,7 +140,10 @@ function apply(root,library,preserveInitialLead=false){
    const updateCard=(element,card,main)=>{
      const registered=reg[card.id], link=main?one('.long-main',element):element;
      element.setAttribute('aria-label',registered.title);link.href=registered.url;
-     const image=one('img',element);image.src=card.image;image.alt=registered.title+' 프로젝트 대표 이미지';
+     const image=one('img',element), slot=main?(root.classList.contains('mobile')?'wide':'main'):'compact';
+     image.onerror=()=>{image.onerror=null;image.src='thumbs/magazine/'+registered.img+'.webp';};
+     image.src=registered.covers?.[slot]||(slot==='wide'?card.image_mobile:card.image)||card.image;
+     image.alt=registered.title+' 프로젝트 대표 이미지';
      one('.series-line b',element).textContent=registered.series;
      one('.series-line span',element).textContent=card.category;
      one('h3',element).textContent=registered.title;
@@ -153,7 +162,7 @@ function apply(root,library,preserveInitialLead=false){
   let key=edition.manualMags?edition.mags[i]:(cards.length===6?cards[i+3].id:edition.mags[i]);
   if(!Object.hasOwn(reg,key))return;
   const target=reg[key];a.href=target.url;
-  const img=one('img',a);img.src='thumbs/magazine/'+target.img+'.webp';img.alt=target.title;
+  const img=one('img',a);img.onerror=()=>{img.onerror=null;img.src='thumbs/magazine/'+target.img+'.webp';};img.src=target.covers?.banner||'thumbs/magazine/'+target.img+'.webp';img.alt=target.title;
  });
 }
 async function start(){

@@ -84,9 +84,9 @@ def choose_lead(options, recent, day, exclude=()):
     pool = [p for p in options if p['id'] not in exclude] or list(options)
     return min(pool,key=lambda p:(last.get(p['id'],-1),seeded_order(day,p['id'],'lead')))
 
-def thumb_for(meta, key):
+def thumb_for(meta, key, slot="hero"):
     art = meta.get('lead_art') or {}
-    choices = [art.get('src'),'hub2/park.webp' if key=='mlb' else None,
+    choices = [(meta.get('covers') or {}).get(slot),art.get('src'),'hub2/park.webp' if key=='mlb' else None,
                'thumbs/magazine/'+meta['img']+'.webp','thumbs/'+meta['img']+'.webp']
     return next((path for path in choices if path and (ROOT/path).is_file()),None)
 
@@ -116,14 +116,15 @@ def recommend(day, library, projects, options, lead_id, history, exclude=()):
     result = []
     categories = {'ATLAS':'데이터·비교','WATCH':'데이터 추적','SPORTS':'스포츠 기록',
                   'CRAFT':'시뮬레이션','WATCHDOG':'검증·기록','LAB':'데이터 실험'}
-    for key in chosen:
+    for i,key in enumerate(chosen):
         meta, project = reg[key], active[key]
-        thumb = thumb_for(meta,key)
+        thumb = thumb_for(meta,key,"main" if i==0 else ("compact" if i<3 else "banner"))
         result.append(dict(id=key,title=meta['title'],series=meta['series'],
                            category=categories.get(meta['series'],'데이터 프로젝트'),
                            headline=re.split(r'(?<=[.!?])\s+',project['description'],maxsplit=1)[0],
                            description=project.get('story') or project['description'],
                            url=meta['url'],image=thumb))
+        if i==0: result[-1]['image_mobile']=thumb_for(meta,key,'wide')
     return result
 
 def make(day, reselect=False):
@@ -266,6 +267,10 @@ def render_initial_lead(html, item, library, edition):
     dedicated = bool(re.fullmatch(r'hub2/lead/[a-z0-9_-]+\.webp', asset.get('src', '')))
     art = asset['src'] if dedicated else ('hub2/park.webp' if lead['id'] == 'mlb' else 'thumbs/magazine/' + project['img'] + '.webp')
     alt = (asset.get('alt') or project['title']+' 특집 일러스트') if dedicated else ('다저스 유니폼을 입은 박찬호와 야구장 일러스트' if lead['id'] == 'mlb' else project['title']+' 프로젝트 대표 이미지')
+    cover = (project.get('covers') or {}).get('hero') if not lead.get('lead_art') else None
+    if cover and (ROOT/cover).is_file():
+        art = cover
+        asset = dict(asset, width=1035, height=666)
     def attr(tag, name, value):
         tag = re.sub(r' '+name+r'="[^"]*"', '', tag)
         return tag[:-1] + ' '+name+'="'+escape(str(value), quote=True)+'">'
@@ -284,7 +289,7 @@ def render_initial_lead(html, item, library, edition):
         def image_tag(m):
             tag = attr(attr(m[0], 'src', art), 'alt', alt)
             tag = re.sub(r' (?:width|height)="[^"]*"', '', tag)
-            if dedicated and all(type(asset.get(k)) is int and asset[k]>0 for k in ('width','height')):
+            if (dedicated or cover) and all(type(asset.get(k)) is int and asset[k]>0 for k in ('width','height')):
                 tag = attr(attr(tag,'width',asset['width']),'height',asset['height'])
             return tag
         block = replace(block,r'<img\b[^>]*class="hero-art"[^>]*>',image_tag)
@@ -317,7 +322,9 @@ def render_initial_recommendations(html, item, library, edition):
     def attr(tag, name, value):
         tag = re.sub(r' '+name+r'="[^"]*"', '', tag)
         return tag[:-1]+' '+name+'="'+escape(str(value),quote=True)+'">'
+    layouts = iter((False, True))
     def update(match):
+        mobile = next(layouts)
         block = match[0]
         def swap_text(text, tag, value):
             text, n = re.subn(r'(<'+tag+r'(?=[\s>])[^>]*>).*?(</'+tag+r'>)', lambda m:m[1]+escape(value)+m[2], text,count=1,flags=re.S)
@@ -334,7 +341,9 @@ def render_initial_recommendations(html, item, library, edition):
                 text=replace(text,r'<a\b[^>]*class="long-main"[^>]*>',lambda m:attr(m[0],'href',data['url']))
             else:
                 text=replace(text,r'<a class="compact-pick"[^>]*>',lambda m:attr(attr(m[0],'href',data['url']),'aria-label',data['title']))
-            text=replace(text,r'<img\b[^>]*>',lambda m:attr(attr(m[0],'src',data['image']),'alt',data['title']+' 프로젝트 대표 이미지'))
+            slot = ('wide' if mobile else 'main') if main else 'compact'
+            src = thumb_for(library['reg'][data['id']],data['id'],slot) or data['image']
+            text=replace(text,r'<img\b[^>]*>',lambda m:attr(attr(m[0],'src',src),'alt',data['title']+' 프로젝트 대표 이미지'))
             text=replace(text,r'<div class="series-line">.*?</div>',lambda m:swap_text(swap_text(m[0],'b',data['series']),'span',data['category']))
             text=swap_text(text,'h3',data['title'])
             if main:
@@ -352,7 +361,7 @@ def render_initial_recommendations(html, item, library, edition):
         def magazine(m,data):
             meta=library['reg'][data['id']]
             text=replace(m[0],r'<a class="magazine"[^>]*>',lambda m:attr(m[0],'href',data['url']))
-            return replace(text,r'<img\b[^>]*>',lambda m:attr(attr(m[0],'src','thumbs/magazine/'+meta['img']+'.webp'),'alt',data['title']))
+            return replace(text,r'<img\b[^>]*>',lambda m:attr(attr(m[0],'src',thumb_for(meta,data['id'],'banner') or 'thumbs/magazine/'+meta['img']+'.webp'),'alt',data['title']))
         i=iter(cards[3:])
         block,n=re.subn(r'<a class="magazine"[^>]*>.*?</a>',lambda m:magazine(m,next(i)),block,flags=re.S)
         if n!=3:raise ValueError('Expected three magazine recommendations')

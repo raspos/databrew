@@ -13,6 +13,48 @@ spec.loader.exec_module(daily)
 
 
 class HubDailyTests(unittest.TestCase):
+    def test_position_specific_cover_registry(self):
+        from struct import unpack
+        lib=daily.read(daily.HUB/'library.json')
+        sizes={'hero':(1035,666),'main':(530,546),'wide':(672,300),
+               'compact':(522,300),'banner':(720,324)}
+        def dimensions(data):
+            self.assertEqual(data[:4],b'RIFF')
+            self.assertEqual(data[8:12],b'WEBP')
+            kind=data[12:16]
+            if kind==b'VP8X':
+                return (int.from_bytes(data[24:27],'little')+1,
+                        int.from_bytes(data[27:30],'little')+1)
+            if kind==b'VP8 ':
+                self.assertEqual(data[23:26],b'\x9d\x01\x2a')
+                return tuple(x&0x3fff for x in unpack('<HH',data[26:30]))
+            if kind==b'VP8L':
+                value=int.from_bytes(data[21:25],'little')
+                return ((value&0x3fff)+1,((value>>14)&0x3fff)+1)
+            self.fail('Unexpected WebP header')
+        for key,meta in lib['reg'].items():
+            self.assertEqual(set(meta['covers']),set(sizes))
+            for slot,size in sizes.items():
+                path=meta['covers'][slot]
+                self.assertEqual(path,f'hub2/covers/{key}/{slot}.webp')
+                self.assertEqual(dimensions((ROOT/path).read_bytes()),size,path)
+                self.assertEqual(daily.thumb_for(meta,key,slot),path)
+
+    def test_position_specific_current_cards_match_desktop_and_mobile(self):
+        lib=daily.read(daily.HUB/'library.json')
+        current=daily.read(daily.HUB/'daily.json')
+        ed=daily.read(daily.HUB/'edition.json')
+        if not ed.get('auto'):return
+        html=(ROOT/'index.html').read_text(encoding='utf-8')
+        cards=current['recommendations']
+        for mobile,block in zip((False,True),re.findall(r'<section class="inner projects"[^>]*>.*?</section>',html,re.S)):
+            for i,card in enumerate(cards[:3]):
+                slot=('wide' if mobile else 'main') if i==0 else 'compact'
+                self.assertIn('src="'+lib['reg'][card['id']]['covers'][slot]+'"',block)
+        lead=lib['reg'][current['featured']['id']]
+        if not current['featured'].get('lead_art'):
+            self.assertEqual(html.count('src="'+lead['covers']['hero']+'"'),2)
+
     def test_initial_masthead_matches_verified_observations(self):
         page = (ROOT/'index.html').read_text(encoding='utf-8')
         metrics = daily.read(daily.HUB/'metrics.json')

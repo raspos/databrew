@@ -1167,7 +1167,8 @@
       "headline": "우승에는 공식이 있는가?",
       "description": "우승에는 공식이 있는가?",
       "url": "https://major.databrew.co.kr/",
-      "image": "thumbs/magazine/major-formula.webp"
+      "image": "hub2/covers/major/main.webp",
+      "image_mobile": "hub2/covers/major/wide.webp"
     },
     {
       "id": "50k",
@@ -1177,7 +1178,7 @@
       "headline": "한국은 무엇으로 다음 1만 달러를 벌 것인가?",
       "description": "한국은 무엇으로 다음 1만 달러를 벌 것인가. ROAD TO $50K는 14개국 소득 비교와 산업 구조, 성장 요인 분해를 거쳐 5만 달러 도달 시점을 시뮬레이터로 살펴봅니다.",
       "url": "https://50k.databrew.co.kr/",
-      "image": "thumbs/magazine/road-to-50k.webp"
+      "image": "hub2/covers/50k/compact.webp"
     },
     {
       "id": "gaemi",
@@ -1187,7 +1188,7 @@
       "headline": "개미가 사면 정말 하락 신호일까?",
       "description": "개미가 사면 정말 내릴까. 개미 지수는 2010년 이후 코스피·코스닥 전 종목의 개인 순매수와 이후 주가를 검증합니다. 개인과 외국인·기관의 수급 대결, 매매 패턴별 과거 성과도 볼 수 있습니다.",
       "url": "https://gaemi.databrew.co.kr/",
-      "image": "thumbs/magazine/gaemi-signal.webp"
+      "image": "hub2/covers/gaemi/compact.webp"
     },
     {
       "id": "scorecard",
@@ -1197,7 +1198,7 @@
       "headline": "지난 3년, 가장 좋아진 기업은?",
       "description": "가장 큰 기업보다 가장 빠르게 좋아진 기업은 어디일까. OpenDART 재무제표로 상장기업의 성장·수익성·재무건전성 변화를 비교합니다. 현재 재무 체력과 개선 속도를 나눠 보여주는 잠정 랭킹입니다.",
       "url": "https://scorecard.databrew.co.kr/",
-      "image": "thumbs/magazine/corporate-scorecard.webp"
+      "image": "hub2/covers/scorecard/banner.webp"
     },
     {
       "id": "balchik",
@@ -1207,7 +1208,7 @@
       "headline": "한국과 일본이 하나의 나라가 된다면?",
       "description": "한국과 일본이 하나의 나라가 된다면 어떤 변화가 생길까. 두 나라의 경제·인구·생활비를 비교하고 가상 공동 통화와 제도를 설계해 보는 사고실험입니다. 단순 합계와 실제 통합의 차이를 숫자로 따져봅니다.",
       "url": "https://balchik.databrew.co.kr/",
-      "image": "thumbs/magazine/balchik-imagination.webp"
+      "image": "hub2/covers/balchik/banner.webp"
     },
     {
       "id": "construction",
@@ -1217,7 +1218,7 @@
       "headline": "우리 동네 아파트를 가장 많이 지은 건설사는 어디일까?",
       "description": "우리 동네 아파트를 가장 많이 지은 건설사는 어디일까. 건설삼국지는 수도권 9,634개 단지, 약 606만 가구를 시공사별로 지도에 표시합니다. 전체 준공 실적과 최근 10년을 비교하고 두 건설사의 지역별 맞대결도 살펴봅니다.",
       "url": "https://construction.databrew.co.kr/",
-      "image": "thumbs/magazine/construction-wars.webp"
+      "image": "hub2/covers/construction/banner.webp"
     }
   ],
   "mags": [

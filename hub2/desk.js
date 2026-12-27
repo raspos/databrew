@@ -206,7 +206,7 @@ export async function openDesk(saved, publish, signedIn) {
     find('[data-mag]').append(row);
     function draw() {
       const p = lib.reg[select.value];
-      image.src = '../thumbs/magazine/' + p.img + '.webp';
+      image.src = '../' + (p.covers?.banner || 'thumbs/magazine/' + p.img + '.webp');
       image.alt = p.title;
     }
     select.onchange = () => { draw(); changed(); };
