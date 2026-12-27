@@ -3,6 +3,33 @@
     {
       "seriesId": "atlas",
       "seriesName": "어른들의 사회과부도",
+      "contentId": "atlas-003-isl",
+      "episode": "003",
+      "title": "화산섬 아이슬란드는 어떻게 알루미늄 강국이 됐을까?",
+      "subtitle": "이 나라는 뭘로 돈 벌까?",
+      "countryCode": "ISL",
+      "country": "아이슬란드",
+      "relatedUrl": "https://atlas.databrew.co.kr/",
+      "relatedLabel": "사회과부도 바로가기",
+      "relatedProjectId": "sahoegwabudo",
+      "en": {
+        "seriesName": "The World Atlas for Adults (Korean)",
+        "title": "How did volcanic Iceland become an aluminium powerhouse?",
+        "subtitle": "How does this country make money?",
+        "country": "Iceland",
+        "relatedLabel": "Explore the atlas"
+      },
+      "duration": 80,
+      "videoUrl": "media/atlas_003_iceland.mp4",
+      "thumbnailUrl": "media/atlas_003_iceland.webp",
+      "captionsUrl": "media/atlas_003_iceland.vtt",
+      "allowDownload": true,
+      "status": "published",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "seriesId": "atlas",
+      "seriesName": "어른들의 사회과부도",
       "contentId": "atlas-002-irl",
       "episode": "002",
       "title": "맥주의 나라 아일랜드, 진짜 돈벌이는 약과 소프트웨어",
