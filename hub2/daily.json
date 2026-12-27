@@ -1,6 +1,6 @@
 {
   "pick": 0,
-  "id": "ramen",
+  "id": "fx",
   "score": 15,
   "scores": {
     "launch": 0,
@@ -10,22 +10,22 @@
     "interest": 0,
     "rotation": 15
   },
-  "source_url": "https://ramen.databrew.co.kr/#/",
-  "headline": "1963년부터 오늘까지, 한국 라면은 어떻게 갈라졌을까?",
-  "deck": "한국 라면 60년에도 계파와 라이벌, 유행의 반란이 있습니다. 1963년 삼양라면부터 불닭볶음면까지 맛의 계보를 정당 계보도처럼 그렸습니다. 제품 도감과 매운맛·영양성분 랭킹, 라면 조합 연구소도 제공합니다.",
+  "source_url": "https://fx.databrew.co.kr/",
+  "headline": "원/달러 환율은 앞으로 어디까지 움직일 수 있을까?",
+  "deck": "환율은 어느 방향으로, 어디까지 움직일 수 있을까. FX워치는 달러당 원화값의 7일·30일 예상 구간과 특정 환율 도달 확률을 보여줍니다. 뉴스와 금융시장 압력지수로 움직임의 배경도 살펴봅니다.",
   "featured": {
-    "id": "ramen",
+    "id": "fx",
     "metric": "",
     "metric_label": "",
     "detail": ""
   },
   "sources": [
     {
-      "url": "https://databrew.co.kr/projects/ramen-genealogy/",
-      "evidence": "등록된 공개 프로젝트 소개 · 1963년부터 오늘까지, 한국 라면은 어떻게 갈라졌을까? 정당 계보도처럼 그린 라면 60년입니다."
+      "url": "https://databrew.co.kr/projects/fx-odds/",
+      "evidence": "등록된 공개 프로젝트 소개 · 원/달러 환율은 앞으로 어디까지 움직일 수 있을까?"
     }
   ],
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "history": [
     {
       "date": "2026-12-18",
@@ -113,6 +113,21 @@
         "ewar",
         "politube"
       ]
+    },
+    {
+      "date": "2026-12-27",
+      "id": "ramen",
+      "headline": "1963년부터 오늘까지, 한국 라면은 어떻게 갈라졌을까?",
+      "score": 15,
+      "source_url": "https://ramen.databrew.co.kr/#/",
+      "recommendations": [
+        "major",
+        "50k",
+        "gaemi",
+        "scorecard",
+        "balchik",
+        "construction"
+      ]
     }
   ],
   "candidates": [
@@ -147,18 +162,18 @@
     {
       "pick": 0,
       "id": "fx",
-      "score": 35,
+      "score": 15,
       "scores": {
         "launch": 0,
-        "timeliness": 30,
+        "timeliness": 0,
         "update": 0,
         "event": 0,
         "interest": 0,
-        "rotation": 5
+        "rotation": 15
       },
       "source_url": "https://fx.databrew.co.kr/",
-      "headline": "달러 7.9% 뛸 때 원화도 7.8% 올랐다…AI 호황의 힘",
-      "deck": "달러가 4년 만의 연간 최대 상승률을 향하는 사이 원화는 강세를 보였습니다. FX워치의 아시아 4개 통화 비교와 30일 예측 구간으로 배경과 내년 변수를 살펴봅니다.",
+      "headline": "원/달러 환율은 앞으로 어디까지 움직일 수 있을까?",
+      "deck": "환율은 어느 방향으로, 어디까지 움직일 수 있을까. FX워치는 달러당 원화값의 7일·30일 예상 구간과 특정 환율 도달 확률을 보여줍니다. 뉴스와 금융시장 압력지수로 움직임의 배경도 살펴봅니다.",
       "featured": {
         "id": "fx",
         "metric": "",
@@ -167,9 +182,8 @@
       },
       "sources": [
         {
-          "url": "https://databrew.co.kr/articles/20261225-fx-dollar-won/",
-          "observed_at": "2026-12-25",
-          "evidence": "달러 7.9% 뛸 때 원화도 7.8% 올랐다…AI 호황의 힘"
+          "url": "https://databrew.co.kr/projects/fx-odds/",
+          "evidence": "등록된 공개 프로젝트 소개 · 원/달러 환율은 앞으로 어디까지 움직일 수 있을까?"
         }
       ]
     },
@@ -495,18 +509,18 @@
       },
       "source_url": "https://lee.databrew.co.kr/",
       "headline": "이현중 WATCH · 시즌 투웨이 계약 확률",
-      "deck": "모형 추정 · 전일 대비 −0.52%p · 2026-12-26 기준. 독자 모형 추정치입니다.",
+      "deck": "모형 추정 · 전일 대비 −0.67%p · 2026-12-27 기준. 독자 모형 추정치입니다.",
       "featured": {
         "id": "lee",
-        "metric": "20.69%",
+        "metric": "20.18%",
         "metric_label": "시즌 투웨이 계약 확률",
-        "detail": "2026-12-26 기준 · M2"
+        "detail": "2026-12-27 기준 · M2"
       },
       "sources": [
         {
           "url": "https://raw.githubusercontent.com/raspos/lee_watch/main/web/public/data/latest.json",
-          "observed_at": "2026-12-26",
-          "evidence": "시즌 투웨이 계약 확률: 20.69% · 2026-12-26 기준 · M2"
+          "observed_at": "2026-12-27",
+          "evidence": "시즌 투웨이 계약 확률: 20.18% · 2026-12-27 기준 · M2"
         }
       ]
     },
@@ -1131,18 +1145,18 @@
     {
       "pick": 0,
       "id": "whatif",
-      "score": 20,
+      "score": 15,
       "scores": {
-        "launch": 20,
+        "launch": 0,
         "timeliness": 0,
         "update": 0,
         "event": 0,
         "interest": 0,
-        "rotation": 0
+        "rotation": 15
       },
       "source_url": "https://whatif.databrew.co.kr/",
-      "headline": "만약에. WHAT IF?",
-      "deck": "그날, 다른 선택을 했다면 세상은 어떻게 달라졌을까?",
+      "headline": "그날, 다른 선택을 했다면 세상은 어떻게 달라졌을까?",
+      "deck": "그날, 다른 선택을 했다면 세상은 어떻게 달라졌을까. WHAT IF?는 실제 사건의 조건 하나만 바꾸고 그 뒤를 데이터로 계산합니다. 손흥민의 금메달부터 한국은행 금리, 삼성물산 합병까지 세 갈래 시나리오를 실제 역사와 비교합니다.",
       "featured": {
         "id": "whatif",
         "metric": "",
@@ -1152,79 +1166,78 @@
       "sources": [
         {
           "url": "https://databrew.co.kr/projects/whatif/",
-          "observed_at": "2026-12-25T11:29:54+09:00",
-          "evidence": "허브에서 신규 등록 확인"
+          "evidence": "등록된 공개 프로젝트 소개 · 그날, 다른 선택을 했다면 세상은 어떻게 달라졌을까?"
         }
       ]
     }
   ],
   "recommendations": [
     {
-      "id": "major",
-      "title": "메이저의 공식",
-      "series": "SPORTS",
-      "category": "스포츠 기록",
-      "headline": "우승에는 공식이 있는가?",
-      "description": "우승에는 공식이 있는가?",
-      "url": "https://major.databrew.co.kr/",
-      "image": "hub2/covers/major/main.webp",
-      "image_mobile": "hub2/covers/major/wide.webp"
-    },
-    {
-      "id": "50k",
-      "title": "ROAD TO $50K",
-      "series": "ATLAS",
-      "category": "데이터·비교",
-      "headline": "한국은 무엇으로 다음 1만 달러를 벌 것인가?",
-      "description": "한국은 무엇으로 다음 1만 달러를 벌 것인가. ROAD TO $50K는 14개국 소득 비교와 산업 구조, 성장 요인 분해를 거쳐 5만 달러 도달 시점을 시뮬레이터로 살펴봅니다.",
-      "url": "https://50k.databrew.co.kr/",
-      "image": "hub2/covers/50k/compact.webp"
-    },
-    {
-      "id": "gaemi",
-      "title": "개미 지수",
+      "id": "bok",
+      "title": "BOK워치",
       "series": "WATCH",
       "category": "데이터 추적",
-      "headline": "개미가 사면 정말 하락 신호일까?",
-      "description": "개미가 사면 정말 내릴까. 개미 지수는 2010년 이후 코스피·코스닥 전 종목의 개인 순매수와 이후 주가를 검증합니다. 개인과 외국인·기관의 수급 대결, 매매 패턴별 과거 성과도 볼 수 있습니다.",
-      "url": "https://gaemi.databrew.co.kr/",
-      "image": "hub2/covers/gaemi/compact.webp"
+      "headline": "다음 금통위에서 금리는 어떻게 결정될까?",
+      "description": "다음 금통위에서 기준금리는 오를까, 동결될까. BOK워치는 시장금리에서 통화정책 기대를 확률로 읽고, 날짜별 변화를 추적합니다. 총재 발언과 의사록, 점도표도 함께 살펴볼 수 있습니다.",
+      "url": "https://bok.databrew.co.kr/",
+      "image": "hub2/covers/bok/main.webp",
+      "image_mobile": "hub2/covers/bok/wide.webp"
     },
     {
-      "id": "scorecard",
-      "title": "기업 모멘텀 랭킹",
+      "id": "baseball",
+      "title": "추강대엽+김",
+      "series": "SPORTS",
+      "category": "스포츠 기록",
+      "headline": "한국 야구 최고의 타자는 누구인가?",
+      "description": "추신수·강정호·이대호·이승엽·김도영을 같은 기준으로 비교할 수 있을까. 다섯 타자의 기록을 데뷔 연차와 전성기별로 나란히 보여줍니다. MLB·NPB 기록은 KBO 환산치와 원 기록을 바꿔 보며 비교합니다.",
+      "url": "https://baseball.databrew.co.kr/",
+      "image": "hub2/covers/baseball/compact.webp"
+    },
+    {
+      "id": "bibigo",
+      "title": "비비고지수",
       "series": "LAB",
       "category": "데이터 실험",
-      "headline": "지난 3년, 가장 좋아진 기업은?",
-      "description": "가장 큰 기업보다 가장 빠르게 좋아진 기업은 어디일까. OpenDART 재무제표로 상장기업의 성장·수익성·재무건전성 변화를 비교합니다. 현재 재무 체력과 개선 속도를 나눠 보여주는 잠정 랭킹입니다.",
-      "url": "https://scorecard.databrew.co.kr/",
-      "image": "hub2/covers/scorecard/banner.webp"
+      "headline": "비비고 만두 100g의 나라별 판매가격을 빅맥과 함께 비교해 세계 물가와 환율을 읽습니다.",
+      "description": "비비고 왕교자 가격으로 세계 물가를 비교하면 어떤 결과가 나올까. 각국 판매가격을 100g 기준으로 맞추고 한국을 100으로 놓아 비교합니다. 빅맥지수와 나란히 보며 상품마다 다른 가격 구조를 살펴봅니다.",
+      "url": "https://bibigo.databrew.co.kr/",
+      "image": "hub2/covers/bibigo/compact.webp"
     },
     {
-      "id": "balchik",
-      "title": "발칙한 상상",
+      "id": "univ-atlas",
+      "title": "대학의 좌표",
       "series": "ATLAS",
       "category": "데이터·비교",
-      "headline": "한국과 일본이 하나의 나라가 된다면?",
-      "description": "한국과 일본이 하나의 나라가 된다면 어떤 변화가 생길까. 두 나라의 경제·인구·생활비를 비교하고 가상 공동 통화와 제도를 설계해 보는 사고실험입니다. 단순 합계와 실제 통합의 차이를 숫자로 따져봅니다.",
-      "url": "https://balchik.databrew.co.kr/",
-      "image": "hub2/covers/balchik/banner.webp"
+      "headline": "다섯 개의 평가체계, 새로운 대학 순위.",
+      "description": "같은 대학도 평가기관마다 순위가 다릅니다. 대학의 좌표는 공시와 논문 자료로 국내 153개 대학을 평가한 베타 지수입니다. 가중치를 바꿔 보고 기존 대학평가 6종과 비교합니다.",
+      "url": "https://univ-atlas.databrew.co.kr/",
+      "image": "hub2/covers/univ-atlas/banner.webp"
     },
     {
-      "id": "construction",
-      "title": "건설삼국지",
-      "series": "ATLAS",
-      "category": "데이터·비교",
-      "headline": "우리 동네 아파트를 가장 많이 지은 건설사는 어디일까?",
-      "description": "우리 동네 아파트를 가장 많이 지은 건설사는 어디일까. 건설삼국지는 수도권 9,634개 단지, 약 606만 가구를 시공사별로 지도에 표시합니다. 전체 준공 실적과 최근 10년을 비교하고 두 건설사의 지역별 맞대결도 살펴봅니다.",
-      "url": "https://construction.databrew.co.kr/",
-      "image": "hub2/covers/construction/banner.webp"
+      "id": "governor",
+      "title": "한은 총재",
+      "series": "CRAFT",
+      "category": "시뮬레이션",
+      "headline": "금리는 당신이 결정한다.",
+      "description": "기준금리를 결정하는 자리에 앉으면 무엇을 선택할까. ‘한은 총재’는 2027년 여덟 차례 금통위에서 물가·성장·환율·부채 사이의 균형을 잡는 게임입니다. 위원 표결과 기자회견, 이후 경제의 반응까지 이어집니다.",
+      "url": "https://governor.databrew.co.kr/",
+      "image": "hub2/covers/governor/banner.webp"
+    },
+    {
+      "id": "pay",
+      "title": "PAY워치",
+      "series": "WATCH",
+      "category": "데이터 추적",
+      "headline": "내 친구는 얼마 벌까?",
+      "description": "내 친구가 다니는 회사의 평균연봉은 얼마일까. PAY워치는 기업 공시 급여를 검색하고 회사끼리 연봉 순위를 비교합니다. 근속 구간별 추정도 제공하지만 회사 평균을 개인 연봉으로 혼동하지 않도록 구분합니다.",
+      "url": "https://pay.databrew.co.kr/",
+      "image": "hub2/covers/pay/banner.webp"
     }
   ],
   "mags": [
-    "scorecard",
-    "balchik",
-    "construction"
+    "univ-atlas",
+    "governor",
+    "pay"
   ],
   "video_ids": [
     "ranked-012",
