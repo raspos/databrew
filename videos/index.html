@@ -13,7 +13,7 @@
       !/^\/videos\/(?:index\.html)?$/.test(location.pathname)) return;
   const params = new URLSearchParams(location.search);
   for (const key of params.keys()) {
-    if (/^(?:databrew_debug|databrew_qa|qa|preview|debug|gtm_debug)$/i.test(key)) return;
+    if (/^(?:databrew_debug|databrew_qa|qa|preview|debug|gtm_debug|debug_mode|admin)$/i.test(key)) return;
   }
   try {
     if (sessionStorage.getItem('databrew_analytics_debug') === '1') return;

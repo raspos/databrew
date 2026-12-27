@@ -167,7 +167,7 @@ test('legacy video entry preserves episode links and safe campaign tags without 
       if (item.status === 'published') assert.equal(destination('#' + item.contentId), target + '#' + item.contentId);
     }
   }
-  for (const uri of ['?qa=1','?databrew_debug=1','?preview','feed.json','media/demo.mp4','http://localhost/videos/',target]) {
+  for (const uri of ['?qa=1','?databrew_debug=1','?preview','?databrew_qa=1','?debug_mode=1','?admin=1','?debug=1','?gtm_debug=1','?utm_source=web&DEBUG_MODE=1','feed.json','media/demo.mp4','http://localhost/videos/',target]) {
     assert.equal(destination(uri), undefined);
   }
   assert.equal(destination(base, true), undefined);
