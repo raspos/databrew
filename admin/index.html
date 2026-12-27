@@ -472,7 +472,7 @@ td.act button{padding:5px 10px;font-size:13px}
     deskButton.disabled = true;
     say('listMsg', 'info', '지면을 불러오는 중…');
     try {
-      var desk = await import('../hub2/desk.js?v=rotation-editor-20261227');
+      var desk = await import('../hub2/desk.js?v=rotation-editor-20261227-3');
       var file = await getFile('hub2/edition.json');
       if (!token || $('vList').hidden) return;
       await desk.openDesk(JSON.parse(file.text), function (draft) {

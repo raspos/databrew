@@ -8,7 +8,7 @@ const boards=all('main.artboard'),catalog=one('#catalog5');
 const preview=new URLSearchParams(location.search).get('preview')==='desk';
 const source=async file=>{
  try{
-  const res=await fetch('hub2/'+file+'.json',{cache:'no-cache',signal:AbortSignal.timeout(5500)});
+  const res=await fetch('hub2/'+file+'.json?edition='+Math.floor(Date.now()/60000),{cache:'no-store',signal:AbortSignal.timeout(5500)});
   if(!res.ok)throw Error('Unavailable: '+file);
   return await res.json();
  }catch{return null}

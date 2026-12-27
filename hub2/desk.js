@@ -4,7 +4,7 @@ const delays = [8, 12, 16, 0];
 const orderSizes = {topics: 6, stories: 4, videos: 4};
 
 async function read(path) {
-  const res = await fetch('../' + path, {cache: 'no-store', mode: 'same-origin'});
+  const res = await fetch('../' + path + '?edition=' + Math.floor(Date.now()/60000), {cache: 'no-store', mode: 'same-origin'});
   if (!res.ok) throw Error('자료를 불러오지 못했습니다.');
   return res.json();
 }
