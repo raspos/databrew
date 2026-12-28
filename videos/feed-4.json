@@ -3,6 +3,33 @@
     {
       "seriesId": "atlas",
       "seriesName": "어른들의 사회과부도",
+      "contentId": "atlas-004-pan",
+      "episode": "004",
+      "title": "80㎞짜리 물길로 돈을 버는 나라",
+      "subtitle": "이 나라는 뭘로 돈 벌까?",
+      "countryCode": "PAN",
+      "country": "파나마",
+      "relatedUrl": "https://atlas.databrew.co.kr/",
+      "relatedLabel": "사회과부도 바로가기",
+      "relatedProjectId": "sahoegwabudo",
+      "en": {
+        "seriesName": "The World Atlas for Adults (Korean)",
+        "title": "The country that earns from an 80 km waterway",
+        "subtitle": "How does this country make money?",
+        "country": "Panama",
+        "relatedLabel": "Explore the atlas"
+      },
+      "duration": 76,
+      "videoUrl": "media/atlas_004_panama.mp4",
+      "thumbnailUrl": "media/atlas_004_panama.webp",
+      "captionsUrl": "media/atlas_004_panama.vtt",
+      "allowDownload": true,
+      "status": "published",
+      "publishedAt": "2026-12-16"
+    },
+    {
+      "seriesId": "atlas",
+      "seriesName": "어른들의 사회과부도",
       "contentId": "atlas-003-isl",
       "episode": "003",
       "title": "화산섬 아이슬란드는 어떻게 알루미늄 강국이 됐을까?",
