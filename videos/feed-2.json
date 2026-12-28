@@ -1,6 +1,35 @@
 {
   "items": [
     {
+      "seriesId": "ranked",
+      "seriesName": "국뽕의 과학",
+      "contentId": "ranked-009",
+      "episode": "009",
+      "title": "한국의 남녀 임금은 얼마나 차이 날까?",
+      "subtitle": "남녀 임금 격차",
+      "countryCode": "KOR",
+      "country": "대한민국",
+      "publishedAt": "2026-12-24",
+      "duration": 65,
+      "videoUrl": "media/ranked_009_gender_pay.mp4",
+      "thumbnailUrl": "media/ranked_009_gender_pay.jpg",
+      "thumbnailAlt": "태극기 위에 표시한 백분율 기호와 남녀 임금 격차 질문",
+      "captionsUrl": "media/ranked_009_gender_pay.vtt",
+      "allowDownload": true,
+      "relatedUrl": "https://ranked.databrew.co.kr/",
+      "relatedLabel": "국뽕의 과학 바로가기",
+      "relatedProjectId": "korea-ranked",
+      "status": "published",
+      "en": {
+        "seriesName": "Korea, Ranked. (Korean)",
+        "title": "How wide is South Korea’s gender pay gap?",
+        "subtitle": "Gender pay gap",
+        "country": "South Korea",
+        "relatedLabel": "Explore Korea, Ranked.",
+        "thumbnailAlt": "A percentage symbol over the Korean flag on a gender pay gap cover"
+      }
+    },
+    {
       "seriesId": "atlas",
       "seriesName": "어른들의 사회과부도",
       "contentId": "atlas-012-chl",
@@ -192,33 +221,6 @@
       "allowDownload": true,
       "status": "published",
       "publishedAt": "2026-12-21"
-    },
-    {
-      "seriesId": "ranked",
-      "seriesName": "국뽕의 과학",
-      "contentId": "ranked-005",
-      "episode": "005",
-      "title": "한국은 아직도 오래 일하는 나라일까?",
-      "subtitle": "연간 노동시간",
-      "countryCode": "KOR",
-      "country": "대한민국",
-      "publishedAt": "2026-12-20",
-      "duration": 66,
-      "videoUrl": "media/ranked_005_working_hours.mp4",
-      "thumbnailUrl": "media/ranked_005_working_hours.jpg",
-      "captionsUrl": "media/ranked_005_working_hours.vtt",
-      "allowDownload": true,
-      "relatedUrl": "https://ranked.databrew.co.kr/",
-      "relatedLabel": "국뽕의 과학 바로가기",
-      "relatedProjectId": "korea-ranked",
-      "status": "published",
-      "en": {
-        "seriesName": "Korea, Ranked. (Korean)",
-        "title": "Do South Koreans still work long hours?",
-        "subtitle": "Annual hours worked",
-        "country": "South Korea",
-        "relatedLabel": "Explore Korea, Ranked."
-      }
     }
   ],
   "older": "feed-3.json"
