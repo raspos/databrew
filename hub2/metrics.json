@@ -60,9 +60,9 @@
       "2026-12-24"
     ],
     "source_url": "https://raw.githubusercontent.com/raspos/bokwatch/main/site/data/awm.json",
-    "status": "delayed",
+    "status": "ok",
     "unit": "%",
-    "updated_at": "2026-12-27T13:52+09:00",
+    "updated_at": "2026-12-28T14:20+09:00",
     "value": "82.91"
   },
   "debt": {
@@ -269,18 +269,18 @@
     "source_url": "https://raw.githubusercontent.com/raspos/lee_watch/main/web/public/data/latest.json",
     "status": "ok",
     "unit": "%",
-    "updated_at": "2026-12-27T22:39:47.362653+00:00",
+    "updated_at": "2026-12-29T02:10:27.838922+00:00",
     "value": "19.68"
   },
   "leegpt": {
     "as_of": "2026-12-28",
-    "brief": "157건 중 12건 · 전주 대비 −25.6%p",
-    "desc": "직전 7일 33.2%, 최근 7일 7.6%",
+    "brief": "159건 중 12건 · 전주 대비 −25.7%p",
+    "desc": "직전 7일 33.2%, 최근 7일 7.5%",
     "model": "7일 공개 발언 분절 비중",
-    "note": "주간 발언 157건 중 12건 · 전주 대비 −25.6%p",
+    "note": "주간 발언 159건 중 12건 · 전주 대비 −25.7%p",
     "series": [
       33.2,
-      7.6
+      7.5
     ],
     "source_url": "https://leegpt.databrew.co.kr/data/signal.json",
     "stamp": "12.22–12.28",
@@ -290,9 +290,9 @@
       "최근 7일"
     ],
     "unit": "%",
-    "updated_at": "2026-12-28T16:58:50+09:00",
+    "updated_at": "2026-12-29T11:21:39+09:00",
     "updated_at_basis": "hub_sync",
-    "value": "7.6"
+    "value": "7.5"
   },
   "parcel": {
     "as_of": "2025-12-31",

@@ -1,6 +1,6 @@
 {
   "pick": 0,
-  "id": "fx",
+  "id": "construction",
   "score": 15,
   "scores": {
     "launch": 0,
@@ -10,22 +10,22 @@
     "interest": 0,
     "rotation": 15
   },
-  "source_url": "https://fx.databrew.co.kr/",
-  "headline": "원/달러 환율은 앞으로 어디까지 움직일 수 있을까?",
-  "deck": "환율은 어느 방향으로, 어디까지 움직일 수 있을까. FX워치는 달러당 원화값의 7일·30일 예상 구간과 특정 환율 도달 확률을 보여줍니다. 뉴스와 금융시장 압력지수로 움직임의 배경도 살펴봅니다.",
+  "source_url": "https://construction.databrew.co.kr/",
+  "headline": "우리 동네 아파트를 가장 많이 지은 건설사는 어디일까?",
+  "deck": "우리 동네 아파트를 가장 많이 지은 건설사는 어디일까. 건설삼국지는 수도권 9,634개 단지, 약 606만 가구를 시공사별로 지도에 표시합니다. 전체 준공 실적과 최근 10년을 비교하고 두 건설사의 지역별 맞대결도 살펴봅니다.",
   "featured": {
-    "id": "fx",
+    "id": "construction",
     "metric": "",
     "metric_label": "",
     "detail": ""
   },
   "sources": [
     {
-      "url": "https://databrew.co.kr/projects/fx-odds/",
-      "evidence": "등록된 공개 프로젝트 소개 · 원/달러 환율은 앞으로 어디까지 움직일 수 있을까?"
+      "url": "https://databrew.co.kr/projects/construction-wars/",
+      "evidence": "등록된 공개 프로젝트 소개 · 우리 동네 아파트를 가장 많이 지은 건설사는 어디일까?"
     }
   ],
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "history": [
     {
       "date": "2026-12-18",
@@ -127,6 +127,21 @@
         "scorecard",
         "balchik",
         "construction"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "id": "fx",
+      "headline": "원/달러 환율은 앞으로 어디까지 움직일 수 있을까?",
+      "score": 15,
+      "source_url": "https://fx.databrew.co.kr/",
+      "recommendations": [
+        "bok",
+        "baseball",
+        "bibigo",
+        "univ-atlas",
+        "governor",
+        "pay"
       ]
     }
   ],
@@ -498,29 +513,34 @@
     {
       "pick": 0,
       "id": "lee",
-      "score": 55,
+      "score": 70,
       "scores": {
         "launch": 0,
         "timeliness": 30,
         "update": 25,
-        "event": 0,
+        "event": 15,
         "interest": 0,
         "rotation": 0
       },
       "source_url": "https://lee.databrew.co.kr/",
       "headline": "이현중 WATCH · 시즌 투웨이 계약 확률",
-      "deck": "모형 추정 · 전일 대비 −0.67%p · 2026-12-27 기준. 독자 모형 추정치입니다.",
+      "deck": "모형 추정 · 전일 대비 −0.50%p · 2026-12-28 기준. 12.30 08:00 KST · Sioux Falls Skyforce vs Rip City Remix 예정 독자 모형 추정치입니다.",
       "featured": {
         "id": "lee",
-        "metric": "20.18%",
+        "metric": "19.68%",
         "metric_label": "시즌 투웨이 계약 확률",
-        "detail": "2026-12-27 기준 · M2"
+        "detail": "2026-12-28 기준 · M2"
       },
       "sources": [
         {
           "url": "https://raw.githubusercontent.com/raspos/lee_watch/main/web/public/data/latest.json",
-          "observed_at": "2026-12-27",
-          "evidence": "시즌 투웨이 계약 확률: 20.18% · 2026-12-27 기준 · M2"
+          "observed_at": "2026-12-28",
+          "evidence": "시즌 투웨이 계약 확률: 19.68% · 2026-12-28 기준 · M2"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/raspos/lee_watch/main/web/public/data/latest.json",
+          "observed_at": "2026-12-28",
+          "evidence": "12.30 08:00 KST · Sioux Falls Skyforce vs Rip City Remix 예정"
         }
       ]
     },
@@ -705,8 +725,8 @@
         "rotation": 5
       },
       "source_url": "https://ranked.databrew.co.kr/",
-      "headline": "한국 첨단기술 수출은 몇 위일까?",
-      "deck": "국뽕의 과학 · 2026-12-27 발행 영상",
+      "headline": "한국 학생들, 수학은 얼마나 잘할까?",
+      "deck": "국뽕의 과학 · 2026-12-29 발행 영상",
       "featured": {
         "id": "ranked",
         "metric": "",
@@ -715,9 +735,9 @@
       },
       "sources": [
         {
-          "url": "https://videos.databrew.co.kr/#ranked-012",
-          "observed_at": "2026-12-27",
-          "evidence": "한국 첨단기술 수출은 몇 위일까?"
+          "url": "https://videos.databrew.co.kr/#ranked-014",
+          "observed_at": "2026-12-29",
+          "evidence": "한국 학생들, 수학은 얼마나 잘할까?"
         }
       ]
     },
@@ -734,8 +754,8 @@
         "rotation": 0
       },
       "source_url": "https://atlas.databrew.co.kr/",
-      "headline": "베트남은 왜 수출 1위 품목을 더 많이 사 올까?",
-      "deck": "어른들의 사회과부도 · 2026-12-27 발행 영상",
+      "headline": "인도네시아는 왜 니켈 광석 수출을 막았을까?",
+      "deck": "어른들의 사회과부도 · 2026-12-29 발행 영상",
       "featured": {
         "id": "atlas",
         "metric": "",
@@ -744,9 +764,9 @@
       },
       "sources": [
         {
-          "url": "https://videos.databrew.co.kr/#atlas-015-vnm",
-          "observed_at": "2026-12-27",
-          "evidence": "베트남은 왜 수출 1위 품목을 더 많이 사 올까?"
+          "url": "https://videos.databrew.co.kr/#atlas-017-idn",
+          "observed_at": "2026-12-29",
+          "evidence": "인도네시아는 왜 니켈 광석 수출을 막았을까?"
         }
       ]
     },
@@ -1173,76 +1193,76 @@
   ],
   "recommendations": [
     {
-      "id": "bok",
-      "title": "BOK워치",
-      "series": "WATCH",
-      "category": "데이터 추적",
-      "headline": "다음 금통위에서 금리는 어떻게 결정될까?",
-      "description": "다음 금통위에서 기준금리는 오를까, 동결될까. BOK워치는 시장금리에서 통화정책 기대를 확률로 읽고, 날짜별 변화를 추적합니다. 총재 발언과 의사록, 점도표도 함께 살펴볼 수 있습니다.",
-      "url": "https://bok.databrew.co.kr/",
-      "image": "hub2/covers/bok/main.webp",
-      "image_mobile": "hub2/covers/bok/wide.webp"
-    },
-    {
-      "id": "baseball",
-      "title": "추강대엽+김",
-      "series": "SPORTS",
-      "category": "스포츠 기록",
-      "headline": "한국 야구 최고의 타자는 누구인가?",
-      "description": "추신수·강정호·이대호·이승엽·김도영을 같은 기준으로 비교할 수 있을까. 다섯 타자의 기록을 데뷔 연차와 전성기별로 나란히 보여줍니다. MLB·NPB 기록은 KBO 환산치와 원 기록을 바꿔 보며 비교합니다.",
-      "url": "https://baseball.databrew.co.kr/",
-      "image": "hub2/covers/baseball/compact.webp"
-    },
-    {
-      "id": "bibigo",
-      "title": "비비고지수",
+      "id": "newsroom",
+      "title": "KOREAN NEWSROOM HUB",
       "series": "LAB",
       "category": "데이터 실험",
-      "headline": "비비고 만두 100g의 나라별 판매가격을 빅맥과 함께 비교해 세계 물가와 환율을 읽습니다.",
-      "description": "비비고 왕교자 가격으로 세계 물가를 비교하면 어떤 결과가 나올까. 각국 판매가격을 100g 기준으로 맞추고 한국을 100으로 놓아 비교합니다. 빅맥지수와 나란히 보며 상품마다 다른 가격 구조를 살펴봅니다.",
-      "url": "https://bibigo.databrew.co.kr/",
-      "image": "hub2/covers/bibigo/compact.webp"
+      "headline": "공식 데이터로 묻고, 근거로 확인하다.",
+      "description": "ChatGPT가 답한 경제 통계의 출처와 단위는 정확할까. 한국은행 ECOS·KOSIS·OpenDART 공식 API를 연결하는 기자용 MCP 안내 사이트입니다. 숫자의 기준시점과 원문을 확인하는 취재 지원 도구를 소개합니다.",
+      "url": "https://newsroom.databrew.co.kr/",
+      "image": "hub2/covers/newsroom/main.webp",
+      "image_mobile": "hub2/covers/newsroom/wide.webp"
     },
     {
-      "id": "univ-atlas",
-      "title": "대학의 좌표",
+      "id": "nobel",
+      "title": "경제학자의 도구상자",
       "series": "ATLAS",
       "category": "데이터·비교",
-      "headline": "다섯 개의 평가체계, 새로운 대학 순위.",
-      "description": "같은 대학도 평가기관마다 순위가 다릅니다. 대학의 좌표는 공시와 논문 자료로 국내 153개 대학을 평가한 베타 지수입니다. 가중치를 바꿔 보고 기존 대학평가 6종과 비교합니다.",
-      "url": "https://univ-atlas.databrew.co.kr/",
-      "image": "hub2/covers/univ-atlas/banner.webp"
+      "headline": "노벨 경제학상 수상자 101명의 연구와 대표 저작으로 세계경제를 설명해 온 이론과 방법을 살펴봅니다.",
+      "description": "노벨경제학상 수상자의 연구는 오늘 경제를 어떻게 설명할까. 1969년부터 이어진 수상자들의 이론과 대표 저작을 주제별로 탐색하는 아카이브입니다. 쉬운 설명에서 논문의 가정과 분석 방법까지 이어집니다.",
+      "url": "https://nobel.databrew.co.kr/",
+      "image": "hub2/covers/nobel/compact.webp"
     },
     {
-      "id": "governor",
-      "title": "한은 총재",
-      "series": "CRAFT",
-      "category": "시뮬레이션",
-      "headline": "금리는 당신이 결정한다.",
-      "description": "기준금리를 결정하는 자리에 앉으면 무엇을 선택할까. ‘한은 총재’는 2027년 여덟 차례 금통위에서 물가·성장·환율·부채 사이의 균형을 잡는 게임입니다. 위원 표결과 기자회견, 이후 경제의 반응까지 이어집니다.",
-      "url": "https://governor.databrew.co.kr/",
-      "image": "hub2/covers/governor/banner.webp"
+      "id": "xi",
+      "title": "올타임 베스트 11",
+      "series": "SPORTS",
+      "category": "스포츠 기록",
+      "headline": "역대 최강의 베스트 11을 만들어라.",
+      "description": "펠레와 메시를 같은 팀에 세운다면 어떤 전술이 어울릴까. 국가대표 A매치 기록을 바탕으로 나라와 포메이션을 고르고 역대 베스트 11을 만드는 전술판입니다. 완성한 팀은 이미지와 링크로 공유할 수 있습니다.",
+      "url": "https://xi.databrew.co.kr/",
+      "image": "hub2/covers/xi/compact.webp"
     },
     {
-      "id": "pay",
-      "title": "PAY워치",
+      "id": "debt",
+      "title": "DEBT워치",
       "series": "WATCH",
       "category": "데이터 추적",
-      "headline": "내 친구는 얼마 벌까?",
-      "description": "내 친구가 다니는 회사의 평균연봉은 얼마일까. PAY워치는 기업 공시 급여를 검색하고 회사끼리 연봉 순위를 비교합니다. 근속 구간별 추정도 제공하지만 회사 평균을 개인 연봉으로 혼동하지 않도록 구분합니다.",
-      "url": "https://pay.databrew.co.kr/",
-      "image": "hub2/covers/pay/banner.webp"
+      "headline": "돌아오는 빚, 감당할 수 있을까?",
+      "description": "국가부채 총액보다 중요한 건 언제 갚고 얼마의 이자를 새로 내느냐입니다. DEBT워치는 미국 국채 만기와 차환비용을 계산하고, 금리 변동 시나리오를 비교합니다. 한국과 미국 국채금리의 예상 구간도 확인할 수 있습니다.",
+      "url": "https://debt.databrew.co.kr/",
+      "image": "hub2/covers/debt/banner.webp"
+    },
+    {
+      "id": "ramen",
+      "title": "라면의 계보",
+      "series": "ATLAS",
+      "category": "데이터·비교",
+      "headline": "1963년부터 오늘까지, 한국 라면은 어떻게 갈라졌을까?",
+      "description": "한국 라면 60년에도 계파와 라이벌, 유행의 반란이 있습니다. 1963년 삼양라면부터 불닭볶음면까지 맛의 계보를 정당 계보도처럼 그렸습니다. 제품 도감과 매운맛·영양성분 랭킹, 라면 조합 연구소도 제공합니다.",
+      "url": "https://ramen.databrew.co.kr/#/",
+      "image": "hub2/covers/ramen/banner.webp"
+    },
+    {
+      "id": "honmaek",
+      "title": "혼맥의 지도",
+      "series": "ATLAS",
+      "category": "데이터·비교",
+      "headline": "대한민국 기업 가문 연결망.",
+      "description": "재벌가는 혼인과 계열분리를 거치며 어떻게 연결됐을까. 기업 가문과 인물의 관계를 점과 선으로 그린 혼맥 네트워크입니다. 공개 자료로 확인된 관계를 따라 기업집단 사이의 연결과 분화 과정을 탐색합니다.",
+      "url": "https://honmaek.databrew.co.kr/",
+      "image": "hub2/covers/honmaek/banner.webp"
     }
   ],
   "mags": [
-    "univ-atlas",
-    "governor",
-    "pay"
+    "debt",
+    "ramen",
+    "honmaek"
   ],
   "video_ids": [
-    "ranked-012",
-    "atlas-015-vnm",
-    "ranked-011"
+    "ranked-014",
+    "atlas-017-idn",
+    "ranked-013"
   ],
   "not_reviewed": [
     "leex"
