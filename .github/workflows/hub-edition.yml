@@ -3,10 +3,12 @@ on:
   schedule:
     # 06:00 KST edition, then refresh indicators through the day.
     - cron: '0 21 * * *'
+    # Staggered morning catch-up runs; hub_daily.py retains the same edition once published.
+    - cron: '17 21,22,23 * * *'
     - cron: '12 1,5,9,13,17 * * *'
   push:
     branches: [main]
-    paths: ['hub2/edition.json']
+    paths: ['hub2/edition.json', '.github/workflows/hub-edition.yml']
   workflow_dispatch:
 
 permissions:
