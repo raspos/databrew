@@ -856,34 +856,6 @@
     },
     {
       "pick": 0,
-      "id": "50k",
-      "score": 15,
-      "scores": {
-        "launch": 0,
-        "timeliness": 0,
-        "update": 0,
-        "event": 0,
-        "interest": 0,
-        "rotation": 15
-      },
-      "source_url": "https://50k.databrew.co.kr/",
-      "headline": "한국은 무엇으로 다음 1만 달러를 벌 것인가?",
-      "deck": "한국은 무엇으로 다음 1만 달러를 벌 것인가. ROAD TO $50K는 14개국 소득 비교와 산업 구조, 성장 요인 분해를 거쳐 5만 달러 도달 시점을 시뮬레이터로 살펴봅니다.",
-      "featured": {
-        "id": "50k",
-        "metric": "",
-        "metric_label": "",
-        "detail": ""
-      },
-      "sources": [
-        {
-          "url": "https://databrew.co.kr/projects/road-to-50k/",
-          "evidence": "등록된 공개 프로젝트 소개 · 한국은 무엇으로 다음 1만 달러를 벌 것인가?"
-        }
-      ]
-    },
-    {
-      "pick": 0,
       "id": "univ-atlas",
       "score": 15,
       "scores": {
