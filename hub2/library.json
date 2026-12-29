@@ -515,25 +515,6 @@
         "banner": "hub2/covers/parcel/banner.webp"
       }
     },
-    "50k": {
-      "series": "ATLAS",
-      "title": "ROAD TO $50K",
-      "id": "50k",
-      "url": "https://50k.databrew.co.kr/",
-      "img": "road-to-50k",
-      "cover_source": {
-        "art": "thumbs/magazine/road-to-50k.webp",
-        "banner": "thumbs/magazine/road-to-50k.webp",
-        "art_panel": 0.55
-      },
-      "covers": {
-        "hero": "hub2/covers/50k/hero.webp",
-        "main": "hub2/covers/50k/main.webp",
-        "wide": "hub2/covers/50k/wide.webp",
-        "compact": "hub2/covers/50k/compact.webp",
-        "banner": "hub2/covers/50k/banner.webp"
-      }
-    },
     "univ-atlas": {
       "series": "ATLAS",
       "title": "대학의 좌표",
@@ -749,7 +730,7 @@
       "경제·금융",
       "경제",
       "chart-no-axes-combined",
-      "bok fx debt gaemi hacking governor 50k nobel whatif"
+      "bok fx debt gaemi hacking governor nobel whatif"
     ],
     [
       "기업·산업",
@@ -857,6 +838,27 @@
       "ai_generated": true,
       "width": 1536,
       "height": 1024
+    }
+  },
+  "hidden_reg": {
+    "50k": {
+      "series": "ATLAS",
+      "title": "ROAD TO $50K",
+      "id": "50k",
+      "url": "https://50k.databrew.co.kr/",
+      "img": "road-to-50k",
+      "cover_source": {
+        "art": "thumbs/magazine/road-to-50k.webp",
+        "banner": "thumbs/magazine/road-to-50k.webp",
+        "art_panel": 0.55
+      },
+      "covers": {
+        "hero": "hub2/covers/50k/hero.webp",
+        "main": "hub2/covers/50k/main.webp",
+        "wide": "hub2/covers/50k/wide.webp",
+        "compact": "hub2/covers/50k/compact.webp",
+        "banner": "hub2/covers/50k/banner.webp"
+      }
     }
   }
 }
