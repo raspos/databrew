@@ -1,6 +1,33 @@
 {
   "items": [
     {
+      "seriesId": "atlas",
+      "seriesName": "어른들의 사회과부도",
+      "contentId": "atlas-018-bgd",
+      "episode": "018",
+      "title": "방글라데시 상품 수출의 80.6%가 옷일까?",
+      "subtitle": "이 나라는 뭘로 돈 벌까?",
+      "countryCode": "BGD",
+      "country": "방글라데시",
+      "relatedUrl": "https://atlas.databrew.co.kr/",
+      "relatedLabel": "사회과부도 바로가기",
+      "relatedProjectId": "sahoegwabudo",
+      "en": {
+        "seriesName": "The World Atlas for Adults (Korean)",
+        "title": "Do clothes account for four fifths of Bangladesh’s goods exports?",
+        "subtitle": "How does this country make money?",
+        "country": "Bangladesh",
+        "relatedLabel": "Explore the atlas"
+      },
+      "duration": 64,
+      "videoUrl": "media/atlas_018_bgd.mp4",
+      "thumbnailUrl": "media/atlas_018_bgd.webp",
+      "captionsUrl": "media/atlas_018_bgd.vtt",
+      "allowDownload": true,
+      "status": "published",
+      "publishedAt": "2026-12-30"
+    },
+    {
       "seriesId": "ranked",
       "seriesName": "국뽕의 과학",
       "contentId": "ranked-014",
@@ -188,33 +215,6 @@
         "country": "South Korea",
         "relatedLabel": "Explore Korea, Ranked."
       }
-    },
-    {
-      "seriesId": "atlas",
-      "seriesName": "어른들의 사회과부도",
-      "contentId": "atlas-014-mys",
-      "episode": "014",
-      "title": "팜유의 나라 말레이시아가 반도체를 만든다고?",
-      "subtitle": "이 나라는 뭘로 돈 벌까?",
-      "countryCode": "MYS",
-      "country": "말레이시아",
-      "relatedUrl": "https://atlas.databrew.co.kr/",
-      "relatedLabel": "사회과부도 바로가기",
-      "relatedProjectId": "sahoegwabudo",
-      "en": {
-        "seriesName": "The World Atlas for Adults (Korean)",
-        "title": "Where does Malaysia fit into the chip supply chain?",
-        "subtitle": "How does this country make money?",
-        "country": "Malaysia",
-        "relatedLabel": "Explore the atlas"
-      },
-      "duration": 64,
-      "videoUrl": "media/atlas_014_mys.mp4",
-      "thumbnailUrl": "media/atlas_014_mys.webp",
-      "captionsUrl": "media/atlas_014_mys.vtt",
-      "allowDownload": true,
-      "status": "published",
-      "publishedAt": "2026-12-26"
     }
   ],
   "older": "feed-2.json"
