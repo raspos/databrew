@@ -222,7 +222,7 @@
   },
   "lee": {
     "as_of": "2026-12-30",
-    "comparison_change": -0.48,
+    "comparison_change": -0.13,
     "data": [
       22.28,
       21.74,
@@ -231,14 +231,14 @@
       20.18,
       19.68,
       19.19,
-      18.71
+      19.06
     ],
     "dates": [
       "12.23",
       "12.30"
     ],
     "label": "시즌 투웨이 계약 확률",
-    "meta": "전일 대비 −0.48%p · 12.30 기준",
+    "meta": "전일 대비 −0.13%p · 12.30 기준",
     "model": "M2",
     "next_games": [
       {
@@ -257,7 +257,7 @@
         "home_name": "Mexico City Capitanes"
       }
     ],
-    "note": "모형 추정 · 전일 대비 −0.48%p",
+    "note": "모형 추정 · 전일 대비 −0.13%p",
     "observation_dates": [
       "2026-12-23",
       "2026-12-24",
@@ -271,18 +271,18 @@
     "source_url": "https://raw.githubusercontent.com/raspos/lee_watch/main/web/public/data/latest.json",
     "status": "ok",
     "unit": "%",
-    "updated_at": "2026-12-29T23:56:44.853344+00:00",
-    "value": "18.71"
+    "updated_at": "2026-12-30T18:44:02.615957+00:00",
+    "value": "19.06"
   },
   "leegpt": {
     "as_of": "2026-12-30",
-    "brief": "199건 중 6건 · 전주 대비 −14.9%p",
-    "desc": "직전 7일 17.9%, 최근 7일 3.0%",
+    "brief": "212건 중 6건 · 전주 대비 −15.1%p",
+    "desc": "직전 7일 17.9%, 최근 7일 2.8%",
     "model": "7일 공개 발언 분절 비중",
-    "note": "주간 발언 199건 중 6건 · 전주 대비 −14.9%p",
+    "note": "주간 발언 212건 중 6건 · 전주 대비 −15.1%p",
     "series": [
       17.9,
-      3.0
+      2.8
     ],
     "source_url": "https://leegpt.databrew.co.kr/data/signal.json",
     "stamp": "12.24–12.30",
@@ -292,9 +292,9 @@
       "최근 7일"
     ],
     "unit": "%",
-    "updated_at": "2026-12-30T16:50:17+09:00",
+    "updated_at": "2026-12-31T07:45:06+09:00",
     "updated_at_basis": "hub_sync",
-    "value": "3.0"
+    "value": "2.8"
   },
   "parcel": {
     "as_of": "2025-12-31",
