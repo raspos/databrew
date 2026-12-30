@@ -81,7 +81,7 @@
     ],
     "source_url": "https://debt.databrew.co.kr/data/refi_advanced.json",
     "stamp": "12.23 금리",
-    "status": "ok",
+    "status": "stale",
     "ticks": [
       "−1%p",
       "유지",
