@@ -1,6 +1,33 @@
 {
   "items": [
     {
+      "seriesId": "ranked",
+      "seriesName": "국뽕의 과학",
+      "contentId": "ranked-015",
+      "episode": "015",
+      "title": "한국에는 연구원이 얼마나 많을까?",
+      "subtitle": "인구 대비 연구원 수",
+      "countryCode": "KOR",
+      "country": "대한민국",
+      "publishedAt": "2026-12-30",
+      "duration": 65,
+      "videoUrl": "media/ranked_015_researchers.mp4",
+      "thumbnailUrl": "media/ranked_015_researchers.jpg",
+      "captionsUrl": "media/ranked_015_researchers.vtt",
+      "allowDownload": true,
+      "relatedUrl": "https://ranked.databrew.co.kr/",
+      "relatedLabel": "국뽕의 과학 바로가기",
+      "relatedProjectId": "korea-ranked",
+      "status": "published",
+      "en": {
+        "seriesName": "Korea, Ranked. (Korean)",
+        "title": "How many researchers does South Korea have?",
+        "subtitle": "Researchers per million people",
+        "country": "South Korea",
+        "relatedLabel": "Explore Korea, Ranked."
+      }
+    },
+    {
       "seriesId": "atlas",
       "seriesName": "어른들의 사회과부도",
       "contentId": "atlas-018-bgd",
@@ -188,33 +215,6 @@
       "allowDownload": true,
       "status": "published",
       "publishedAt": "2026-12-27"
-    },
-    {
-      "seriesId": "ranked",
-      "seriesName": "국뽕의 과학",
-      "contentId": "ranked-011",
-      "episode": "011",
-      "title": "한국 제조업은 인도보다 클까?",
-      "subtitle": "제조업 부가가치",
-      "countryCode": "KOR",
-      "country": "대한민국",
-      "publishedAt": "2026-12-26",
-      "duration": 65,
-      "videoUrl": "media/ranked_011_manufacturing.mp4",
-      "thumbnailUrl": "media/ranked_011_manufacturing.jpg",
-      "captionsUrl": "media/ranked_011_manufacturing.vtt",
-      "allowDownload": true,
-      "relatedUrl": "https://ranked.databrew.co.kr/",
-      "relatedLabel": "국뽕의 과학 바로가기",
-      "relatedProjectId": "korea-ranked",
-      "status": "published",
-      "en": {
-        "seriesName": "Korea, Ranked. (Korean)",
-        "title": "Is South Korea’s manufacturing sector bigger than India’s?",
-        "subtitle": "Manufacturing value added",
-        "country": "South Korea",
-        "relatedLabel": "Explore Korea, Ranked."
-      }
     }
   ],
   "older": "feed-2.json"
