@@ -1,6 +1,33 @@
 {
   "items": [
     {
+      "seriesId": "atlas",
+      "seriesName": "어른들의 사회과부도",
+      "contentId": "atlas-019-ind",
+      "episode": "019",
+      "title": "인도는 배에 싣지 않고 무엇을 수출할까?",
+      "subtitle": "이 나라는 뭘로 돈 벌까?",
+      "countryCode": "IND",
+      "country": "인도",
+      "relatedUrl": "https://atlas.databrew.co.kr/",
+      "relatedLabel": "사회과부도 바로가기",
+      "relatedProjectId": "sahoegwabudo",
+      "en": {
+        "seriesName": "The World Atlas for Adults (Korean)",
+        "title": "What can India export without a cargo ship?",
+        "subtitle": "How does this country make money?",
+        "country": "India",
+        "relatedLabel": "Explore the atlas"
+      },
+      "duration": 63,
+      "videoUrl": "media/atlas_019_ind.mp4",
+      "thumbnailUrl": "media/atlas_019_ind.webp",
+      "captionsUrl": "media/atlas_019_ind.vtt",
+      "allowDownload": true,
+      "status": "published",
+      "publishedAt": "2026-12-31"
+    },
+    {
       "seriesId": "ranked",
       "seriesName": "국뽕의 과학",
       "contentId": "ranked-015",
@@ -188,33 +215,6 @@
         "country": "South Korea",
         "relatedLabel": "Explore Korea, Ranked."
       }
-    },
-    {
-      "seriesId": "atlas",
-      "seriesName": "어른들의 사회과부도",
-      "contentId": "atlas-015-vnm",
-      "episode": "015",
-      "title": "베트남은 왜 수출 1위 품목을 더 많이 사 올까?",
-      "subtitle": "이 나라는 뭘로 돈 벌까?",
-      "countryCode": "VNM",
-      "country": "베트남",
-      "relatedUrl": "https://atlas.databrew.co.kr/",
-      "relatedLabel": "사회과부도 바로가기",
-      "relatedProjectId": "sahoegwabudo",
-      "en": {
-        "seriesName": "The World Atlas for Adults (Korean)",
-        "title": "Why does Vietnam import more of its leading export?",
-        "subtitle": "How does this country make money?",
-        "country": "Vietnam",
-        "relatedLabel": "Explore the atlas"
-      },
-      "duration": 63,
-      "videoUrl": "media/atlas_015_vnm.mp4",
-      "thumbnailUrl": "media/atlas_015_vnm.webp",
-      "captionsUrl": "media/atlas_015_vnm.vtt",
-      "allowDownload": true,
-      "status": "published",
-      "publishedAt": "2026-12-27"
     }
   ],
   "older": "feed-2.json"

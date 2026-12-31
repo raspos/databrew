@@ -3,6 +3,33 @@
     {
       "seriesId": "atlas",
       "seriesName": "어른들의 사회과부도",
+      "contentId": "atlas-002-irl",
+      "episode": "002",
+      "title": "맥주의 나라 아일랜드, 진짜 돈벌이는 약과 소프트웨어",
+      "subtitle": "이 나라는 뭘로 돈 벌까?",
+      "countryCode": "IRL",
+      "country": "아일랜드",
+      "relatedUrl": "https://atlas.databrew.co.kr/",
+      "relatedLabel": "사회과부도 바로가기",
+      "relatedProjectId": "sahoegwabudo",
+      "en": {
+        "seriesName": "The World Atlas for Adults (Korean)",
+        "title": "Beyond beer, Ireland earns from medicines and software",
+        "subtitle": "How does this country make money?",
+        "country": "Ireland",
+        "relatedLabel": "Explore the atlas"
+      },
+      "duration": 76,
+      "videoUrl": "media/atlas_002_ireland.mp4",
+      "thumbnailUrl": "media/atlas_002_ireland.webp",
+      "captionsUrl": "media/atlas_002_ireland.vtt",
+      "allowDownload": true,
+      "status": "published",
+      "publishedAt": "2026-12-14"
+    },
+    {
+      "seriesId": "atlas",
+      "seriesName": "어른들의 사회과부도",
       "contentId": "atlas-001-che",
       "episode": "001",
       "title": "시계의 나라, 정말 시계로 먹고살까?",
