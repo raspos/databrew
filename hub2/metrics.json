@@ -161,12 +161,11 @@
     "value": "1,293.37–1,377.56"
   },
   "gaemi": {
-    "as_of": "2026-12-29",
-    "desc": "12.11~12.29 개인 순매수 강도 상위 50종목 지수",
+    "as_of": "2026-12-30",
+    "desc": "12.14~12.30 개인 순매수 강도 상위 50종목 지수",
     "model": "GAEMI 50 PURE",
-    "note": "GAEMI 50 PURE · 전일 대비 +5.23%",
+    "note": "GAEMI 50 PURE · 전일 대비 +1.63%",
     "series": [
-      841.26,
       865.38,
       865.93,
       852.04,
@@ -177,18 +176,19 @@
       860.41,
       855.75,
       843.63,
-      887.74
+      887.74,
+      902.21
     ],
     "source_url": "https://raw.githubusercontent.com/raspos/gaemi-index/main/data/index_summary.json",
-    "stamp": "12.29 잠정",
+    "stamp": "12.30 잠정",
     "status": "ok",
     "ticks": [
-      "12.11",
-      "12.29"
+      "12.14",
+      "12.30"
     ],
     "unit": "pt",
-    "updated_at": "2026-12-29T12:27:45+09:00",
-    "value": "887.74"
+    "updated_at": "2026-12-31T09:47:09+09:00",
+    "value": "902.21"
   },
   "hacking": {
     "as_of": "2026-12-24",
@@ -206,7 +206,7 @@
     ],
     "source_url": "https://raw.githubusercontent.com/raspos/hacking-watch/main/data/incidents.json",
     "stamp": "12.24 기준",
-    "status": "ok",
+    "status": "stale",
     "ticks": [
       "7",
       "8",
@@ -352,7 +352,7 @@
     ],
     "source_url": "https://records.databrew.co.kr/data/distance/90.json.gz",
     "stamp": "12.21 기준",
-    "status": "ok",
+    "status": "stale",
     "ticks": [
       "고점 도달",
       "고점 미달"
