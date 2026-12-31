@@ -1,6 +1,6 @@
 {
-  "pick": 4,
-  "id": "parcel",
+  "pick": 0,
+  "id": "gaemi",
   "score": 15,
   "scores": {
     "launch": 0,
@@ -10,22 +10,22 @@
     "interest": 0,
     "rotation": 15
   },
-  "source_url": "https://parcel.databrew.co.kr/",
-  "headline": "대한민국은 어떻게 택배 강국이 되었을까?",
-  "deck": "대한민국은 어떻게 택배 강국이 되었을까. 택배의 민족은 국민 1인당 물동량과 육지 1㎢당 택배 밀도를 나라별로 비교합니다. 아파트, 온라인 쇼핑, 물류 허브까지 따라갑니다.",
+  "source_url": "https://gaemi.databrew.co.kr/",
+  "headline": "개미가 사면 정말 하락 신호일까?",
+  "deck": "개미가 사면 정말 내릴까. 개미 지수는 2010년 이후 코스피·코스닥 전 종목의 개인 순매수와 이후 주가를 검증합니다. 개인과 외국인·기관의 수급 대결, 매매 패턴별 과거 성과도 볼 수 있습니다.",
   "featured": {
-    "id": "parcel",
+    "id": "gaemi",
     "metric": "",
     "metric_label": "",
     "detail": ""
   },
   "sources": [
     {
-      "url": "https://databrew.co.kr/projects/parcel-nation/",
-      "evidence": "등록된 공개 프로젝트 소개 · 대한민국은 어떻게 택배 강국이 되었을까?"
+      "url": "https://databrew.co.kr/projects/gaemi-signal/",
+      "evidence": "등록된 공개 프로젝트 소개 · 개미가 사면 정말 하락 신호일까?"
     }
   ],
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "history": [
     {
       "date": "2026-12-18",
@@ -173,6 +173,21 @@
         "personnel",
         "mlb"
       ]
+    },
+    {
+      "date": "2026-12-31",
+      "id": "parcel",
+      "headline": "대한민국은 어떻게 택배 강국이 되었을까?",
+      "score": 15,
+      "source_url": "https://parcel.databrew.co.kr/",
+      "recommendations": [
+        "seyoung",
+        "survival",
+        "leegpt",
+        "hacking",
+        "hongdam",
+        "chip"
+      ]
     }
   ],
   "candidates": [
@@ -218,18 +233,18 @@
       },
       "source_url": "https://fx.databrew.co.kr/",
       "headline": "FX워치 · 30일 후 원·달러 80% 예측구간",
-      "deck": "2027.01.29 전망 · 모델 P · 2026-12-30 기준. 독자 모형 추정치입니다.",
+      "deck": "2027.01.30 전망 · 모델 P · 2026-12-31 기준. 독자 모형 추정치입니다.",
       "featured": {
         "id": "fx",
-        "metric": "1,291.80–1,375.10원",
+        "metric": "1,293.37–1,377.56원",
         "metric_label": "30일 후 원·달러 80% 예측구간",
-        "detail": "2026-12-30 기준 · P"
+        "detail": "2026-12-31 기준 · P"
       },
       "sources": [
         {
           "url": "https://raw.githubusercontent.com/raspos/fx-odds/main/data/live_forecasts.csv",
-          "observed_at": "2026-12-30",
-          "evidence": "30일 후 원·달러 80% 예측구간: 1,291.80–1,375.10원 · 2026-12-30 기준 · P"
+          "observed_at": "2026-12-31",
+          "evidence": "30일 후 원·달러 80% 예측구간: 1,293.37–1,377.56원 · 2026-12-31 기준 · P"
         }
       ]
     },
@@ -555,22 +570,22 @@
       },
       "source_url": "https://lee.databrew.co.kr/",
       "headline": "이현중 WATCH · 시즌 투웨이 계약 확률",
-      "deck": "모형 추정 · 전일 대비 −0.13%p · 2026-12-30 기준. 01.01 05:00 KST · Sioux Falls Skyforce vs Rip City Remix 예정 독자 모형 추정치입니다.",
+      "deck": "모형 추정 · 전일 대비 −0.48%p · 2026-12-31 기준. 01.01 05:00 KST · Sioux Falls Skyforce vs Rip City Remix 예정 독자 모형 추정치입니다.",
       "featured": {
         "id": "lee",
-        "metric": "19.06%",
+        "metric": "18.58%",
         "metric_label": "시즌 투웨이 계약 확률",
-        "detail": "2026-12-30 기준 · M2"
+        "detail": "2026-12-31 기준 · M2"
       },
       "sources": [
         {
           "url": "https://raw.githubusercontent.com/raspos/lee_watch/main/web/public/data/latest.json",
-          "observed_at": "2026-12-30",
-          "evidence": "시즌 투웨이 계약 확률: 19.06% · 2026-12-30 기준 · M2"
+          "observed_at": "2026-12-31",
+          "evidence": "시즌 투웨이 계약 확률: 18.58% · 2026-12-31 기준 · M2"
         },
         {
           "url": "https://raw.githubusercontent.com/raspos/lee_watch/main/web/public/data/latest.json",
-          "observed_at": "2026-12-30",
+          "observed_at": "2026-12-31",
           "evidence": "01.01 05:00 KST · Sioux Falls Skyforce vs Rip City Remix 예정"
         }
       ]
@@ -756,8 +771,8 @@
         "rotation": 5
       },
       "source_url": "https://ranked.databrew.co.kr/",
-      "headline": "한국에는 연구원이 얼마나 많을까?",
-      "deck": "국뽕의 과학 · 2026-12-30 발행 영상",
+      "headline": "한국에서 특허를 얼마나 많이 낼까?",
+      "deck": "국뽕의 과학 · 2026-12-31 발행 영상",
       "featured": {
         "id": "ranked",
         "metric": "",
@@ -766,9 +781,9 @@
       },
       "sources": [
         {
-          "url": "https://videos.databrew.co.kr/#ranked-015",
-          "observed_at": "2026-12-30",
-          "evidence": "한국에는 연구원이 얼마나 많을까?"
+          "url": "https://videos.databrew.co.kr/#ranked-016",
+          "observed_at": "2026-12-31",
+          "evidence": "한국에서 특허를 얼마나 많이 낼까?"
         }
       ]
     },
@@ -785,8 +800,8 @@
         "rotation": 0
       },
       "source_url": "https://atlas.databrew.co.kr/",
-      "headline": "방글라데시 상품 수출의 80.6%가 옷일까?",
-      "deck": "어른들의 사회과부도 · 2026-12-30 발행 영상",
+      "headline": "인도는 배에 싣지 않고 무엇을 수출할까?",
+      "deck": "어른들의 사회과부도 · 2026-12-31 발행 영상",
       "featured": {
         "id": "atlas",
         "metric": "",
@@ -795,9 +810,9 @@
       },
       "sources": [
         {
-          "url": "https://videos.databrew.co.kr/#atlas-018-bgd",
-          "observed_at": "2026-12-30",
-          "evidence": "방글라데시 상품 수출의 80.6%가 옷일까?"
+          "url": "https://videos.databrew.co.kr/#atlas-019-ind",
+          "observed_at": "2026-12-31",
+          "evidence": "인도는 배에 싣지 않고 무엇을 수출할까?"
         }
       ]
     },
@@ -1196,76 +1211,76 @@
   ],
   "recommendations": [
     {
-      "id": "seyoung",
-      "title": "안세영 아카이브",
+      "id": "son7",
+      "title": "손흥민 골 기념관",
       "series": "SPORTS",
       "category": "스포츠 기록",
-      "headline": "안세영은 역대 최고인가?",
-      "description": "안세영은 역대 최고의 여자 배드민턴 선수일까. 경기와 세계랭킹, 타이틀 기록을 모아 역대 전설들과 비교하는 아카이브입니다. GOAT LAB에서는 평가 기준을 직접 골라 나만의 역대 최고를 정할 수 있습니다.",
-      "url": "https://seyoung.databrew.co.kr/",
-      "image": "hub2/covers/seyoung/main.webp",
-      "image_mobile": "hub2/covers/seyoung/wide.webp"
+      "headline": "손흥민의 모든 골을 기록하다.",
+      "description": "손흥민의 통산 득점은 숫자 하나로 끝나지 않습니다. 프로 1군 공식 경기와 A매치 득점을 날짜·상대·시간대·방식별로 모은 디지털 기념관입니다. 팀과 시즌을 넘나들며 골의 기록과 확인 가능한 영상 자료를 찾아볼 수 있습니다.",
+      "url": "https://son7.databrew.co.kr/",
+      "image": "hub2/covers/son7/main.webp",
+      "image_mobile": "hub2/covers/son7/wide.webp"
     },
     {
-      "id": "survival",
-      "title": "대한민국 자영업자로 살아남기",
-      "series": "LAB",
-      "category": "데이터 실험",
-      "headline": "한국 자영업자의 창업과 경영을 체험하는 35개월 시뮬레이션.",
-      "description": "창업하기 전에 데이터로 한 번 실패해 볼 수 있다면. 업종과 지역, 자본금을 고르는 자영업 생존 시뮬레이터입니다. 공개 폐업·생존 통계와 상권 경쟁 밀도를 통해 선택한 창업 조건의 위험을 살펴봅니다.",
-      "url": "https://survival.databrew.co.kr/",
-      "image": "hub2/covers/survival/compact.webp"
-    },
-    {
-      "id": "leegpt",
-      "title": "이재명GPT",
-      "series": "WATCHDOG",
-      "category": "검증·기록",
-      "headline": "대통령의 말은 취임 이후 어떻게 이어지고 달라졌을까?",
-      "description": "대통령의 말은 취임 이후 어떻게 이어지고 달라졌을까. 이재명GPT는 공개 발언을 주제별 타임라인으로 모으고 원문을 연결합니다. 말의 변화와 일관성, 말과 행동도 함께 살펴봅니다.",
-      "url": "https://leegpt.databrew.co.kr/",
-      "image": "hub2/covers/leegpt/compact.webp"
-    },
-    {
-      "id": "hacking",
-      "title": "Hacking워치",
+      "id": "fx",
+      "title": "FX워치",
       "series": "WATCH",
       "category": "데이터 추적",
-      "headline": "금융권은 얼마나, 어떻게 뚫렸나?",
-      "description": "금융권 해킹은 몇 건이고 피해는 얼마나 될까. Hacking워치는 2025년 이후 국내 금융회사 해킹·정보유출 사고를 하나의 DB로 모아 유출 인원과 건수, 피해 규모가 바뀐 이력을 보여줍니다. 당국 조치와 관련 보도도 사고별로 묶어 볼 수 있습니다.",
-      "url": "https://hacking.databrew.co.kr/",
-      "image": "hub2/covers/hacking/banner.webp"
+      "headline": "원/달러 환율은 앞으로 어디까지 움직일 수 있을까?",
+      "description": "환율은 어느 방향으로, 어디까지 움직일 수 있을까. FX워치는 달러당 원화값의 7일·30일 예상 구간과 특정 환율 도달 확률을 보여줍니다. 뉴스와 금융시장 압력지수로 움직임의 배경도 살펴봅니다.",
+      "url": "https://fx.databrew.co.kr/",
+      "image": "hub2/covers/fx/compact.webp"
     },
     {
-      "id": "hongdam",
-      "title": "홍담 크래프트",
-      "series": "CRAFT",
-      "category": "시뮬레이션",
-      "headline": "홍보팀장이 되어 6번의 위기 취재를 막아낼 수 있을까?",
-      "description": "단독 질문지를 받은 기업 홍보팀장의 하루는 어떨까. 여섯 번의 위기를 넘기며 기자의 질문에 대응하는 전략 게임입니다. 한정된 홍보예산과 체력, 평판을 관리해야 하고 기자 성향에 따라 같은 대응도 결과가 달라집니다.",
-      "url": "https://hongdam.databrew.co.kr/",
-      "image": "hub2/covers/hongdam/banner.webp"
+      "id": "ranked",
+      "title": "국뽕의 과학",
+      "series": "ATLAS",
+      "category": "데이터·비교",
+      "headline": "대한민국은 세계 몇 등일까.",
+      "description": "대한민국은 세계 몇 위일까. 세계은행·OECD 등 국제기구의 공식 통계로 한국의 경제·기술·사회·스포츠 순위를 비교합니다. 나라별 비교와 과거 타임라인으로 잘하는 것과 부족한 것을 함께 살펴봅니다.",
+      "url": "https://ranked.databrew.co.kr/",
+      "image": "hub2/covers/ranked/compact.webp"
     },
     {
-      "id": "chip",
-      "title": "CHIP CYCLE",
+      "id": "whatif",
+      "title": "만약에. WHAT IF?",
       "series": "LAB",
       "category": "데이터 실험",
-      "headline": "반도체 수출액은 폭증했는데 판매 개수는 줄었다.",
-      "description": "반도체 수출액이 늘었다면 물량이 늘어난 걸까, 가격이 오른 걸까. D램·플래시·복합구조칩의 20년 통관자료로 수출액과 수량, 단가를 비교합니다. 수출 증가를 가격 효과와 물량 효과로 나눠 보여줍니다.",
-      "url": "https://chip.databrew.co.kr/",
-      "image": "hub2/covers/chip/banner.webp"
+      "headline": "그날, 다른 선택을 했다면 세상은 어떻게 달라졌을까?",
+      "description": "그날, 다른 선택을 했다면 세상은 어떻게 달라졌을까. WHAT IF?는 실제 사건의 조건 하나만 바꾸고 그 뒤를 데이터로 계산합니다. 손흥민의 금메달부터 한국은행 금리, 삼성물산 합병까지 세 갈래 시나리오를 실제 역사와 비교합니다.",
+      "url": "https://whatif.databrew.co.kr/",
+      "image": "hub2/covers/whatif/banner.webp"
+    },
+    {
+      "id": "politube",
+      "title": "폴리튜브100 WATCH",
+      "series": "WATCHDOG",
+      "category": "검증·기록",
+      "headline": "숫자로 보는 대한민국 정치 유튜브",
+      "description": "숫자로 보는 대한민국 정치 유튜브",
+      "url": "https://politube.databrew.co.kr/",
+      "image": "hub2/covers/politube/banner.webp"
+    },
+    {
+      "id": "reconstruction",
+      "title": "재건축 크래프트",
+      "series": "CRAFT",
+      "category": "시뮬레이션",
+      "headline": "재건축 수주전에서 목표 수주액을 채울 수 있을까?",
+      "description": "재건축 시공권을 따내려면 어느 단지에 집중해야 할까. 건설사 영업본부장이 되어 15개 가상 단지의 수주전을 벌이는 게임입니다. 한정된 예산과 시공 능력 속에서 조합원 표심과 경쟁사의 움직임을 읽어야 합니다.",
+      "url": "https://reconstruction.databrew.co.kr/",
+      "image": "hub2/covers/reconstruction/banner.webp"
     }
   ],
   "mags": [
-    "hacking",
-    "hongdam",
-    "chip"
+    "whatif",
+    "politube",
+    "reconstruction"
   ],
   "video_ids": [
-    "ranked-015",
-    "atlas-018-bgd",
-    "ranked-014"
+    "ranked-016",
+    "atlas-019-ind",
+    "ranked-015"
   ],
   "not_reviewed": [
     "leex"
