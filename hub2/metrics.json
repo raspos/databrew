@@ -221,31 +221,26 @@
     "value": "74"
   },
   "lee": {
-    "as_of": "2026-12-31",
-    "comparison_change": -0.48,
+    "as_of": "2027-01-01",
+    "comparison_change": -2.73,
     "data": [
-      21.74,
       21.21,
       20.85,
       20.18,
       19.68,
       19.19,
       19.06,
-      18.58
+      18.58,
+      15.85
     ],
     "dates": [
-      "12.24",
-      "12.31"
+      "12.25",
+      "01.01"
     ],
     "label": "시즌 투웨이 계약 확률",
-    "meta": "전일 대비 −0.48%p · 12.31 기준",
+    "meta": "전일 대비 −2.73%p · 01.01 기준",
     "model": "M2",
     "next_games": [
-      {
-        "away_name": "Sioux Falls Skyforce",
-        "date": "2026-12-31T20:00:00Z",
-        "home_name": "Rip City Remix"
-      },
       {
         "away_name": "Rip City Remix",
         "date": "2027-01-07T02:00:00Z",
@@ -255,24 +250,29 @@
         "away_name": "Rip City Remix",
         "date": "2027-01-09T02:00:00Z",
         "home_name": "Mexico City Capitanes"
+      },
+      {
+        "away_name": "Texas Legends",
+        "date": "2027-01-12T02:00:00Z",
+        "home_name": "Rip City Remix"
       }
     ],
-    "note": "모형 추정 · 전일 대비 −0.48%p",
+    "note": "모형 추정 · 전일 대비 −2.73%p",
     "observation_dates": [
-      "2026-12-24",
       "2026-12-25",
       "2026-12-26",
       "2026-12-27",
       "2026-12-28",
       "2026-12-29",
       "2026-12-30",
-      "2026-12-31"
+      "2026-12-31",
+      "2027-01-01"
     ],
     "source_url": "https://raw.githubusercontent.com/raspos/lee_watch/main/web/public/data/latest.json",
     "status": "ok",
     "unit": "%",
-    "updated_at": "2026-12-31T19:02:08.833775+00:00",
-    "value": "18.58"
+    "updated_at": "2026-12-31T23:53:39.171750+00:00",
+    "value": "15.85"
   },
   "leegpt": {
     "as_of": "2026-12-31",
