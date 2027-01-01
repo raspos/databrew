@@ -1,6 +1,33 @@
 {
   "items": [
     {
+      "seriesId": "ranked",
+      "seriesName": "국뽕의 과학",
+      "contentId": "ranked-001",
+      "episode": "001",
+      "title": "한국 공장엔 로봇이 얼마나 많을까?",
+      "subtitle": "제조업 종사자 1만 명당 산업용 로봇 수",
+      "countryCode": "KOR",
+      "country": "대한민국",
+      "publishedAt": "2026-12-16",
+      "duration": 51,
+      "videoUrl": "media/ranked_001_robot.mp4",
+      "thumbnailUrl": "media/ranked_001_robot.jpg",
+      "captionsUrl": "media/ranked_001_robot.vtt",
+      "allowDownload": true,
+      "relatedUrl": "https://ranked.databrew.co.kr/",
+      "relatedLabel": "국뽕의 과학 바로가기",
+      "relatedProjectId": "korea-ranked",
+      "status": "published",
+      "en": {
+        "seriesName": "Korea, Ranked. (Korean)",
+        "title": "How many robots work in South Korean factories?",
+        "subtitle": "Industrial robots per 10,000 manufacturing workers",
+        "country": "South Korea",
+        "relatedLabel": "Explore Korea, Ranked."
+      }
+    },
+    {
       "seriesId": "atlas",
       "seriesName": "어른들의 사회과부도",
       "contentId": "atlas-004-pan",
