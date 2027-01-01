@@ -1,6 +1,33 @@
 {
   "items": [
     {
+      "seriesId": "atlas",
+      "seriesName": "어른들의 사회과부도",
+      "contentId": "atlas-016-tha",
+      "episode": "016",
+      "title": "태국의 해안엔 왜 자동차 공장이 모일까?",
+      "subtitle": "이 나라는 뭘로 돈 벌까?",
+      "countryCode": "THA",
+      "country": "태국",
+      "relatedUrl": "https://atlas.databrew.co.kr/",
+      "relatedLabel": "사회과부도 바로가기",
+      "relatedProjectId": "sahoegwabudo",
+      "en": {
+        "seriesName": "The World Atlas for Adults (Korean)",
+        "title": "Why are car factories clustered along Thailand’s coast?",
+        "subtitle": "How does this country make money?",
+        "country": "Thailand",
+        "relatedLabel": "Explore the atlas"
+      },
+      "duration": 64,
+      "videoUrl": "media/atlas_016_tha.mp4",
+      "thumbnailUrl": "media/atlas_016_tha.webp",
+      "captionsUrl": "media/atlas_016_tha.vtt",
+      "allowDownload": true,
+      "status": "published",
+      "publishedAt": "2026-12-28"
+    },
+    {
       "seriesId": "ranked",
       "seriesName": "국뽕의 과학",
       "contentId": "ranked-012",
@@ -192,35 +219,6 @@
         "relatedLabel": "Explore Korea, Ranked.",
         "thumbnailAlt": "A percentage symbol over the Korean flag on a gender pay gap cover"
       }
-    },
-    {
-      "seriesId": "atlas",
-      "seriesName": "어른들의 사회과부도",
-      "contentId": "atlas-012-chl",
-      "episode": "012",
-      "title": "칠레 광산과 우리 집 전선은 무슨 관계일까?",
-      "subtitle": "이 나라는 뭘로 돈 벌까?",
-      "countryCode": "CHL",
-      "country": "칠레",
-      "relatedUrl": "https://atlas.databrew.co.kr/",
-      "relatedLabel": "사회과부도 바로가기",
-      "relatedProjectId": "sahoegwabudo",
-      "en": {
-        "seriesName": "The World Atlas for Adults (Korean)",
-        "title": "What connects Chile’s mines to the wires in your home?",
-        "subtitle": "How does this country make money?",
-        "country": "Chile",
-        "relatedLabel": "Explore the atlas",
-        "thumbnailAlt": "The Chilean flag and a lightning bolt representing the link between copper and power lines"
-      },
-      "duration": 65,
-      "videoUrl": "media/atlas_012_chl.mp4",
-      "thumbnailUrl": "media/atlas_012_chl.webp",
-      "thumbnailAlt": "칠레 국기와 번개 기호, 세계 전선의 출발점은?",
-      "captionsUrl": "media/atlas_012_chl.vtt",
-      "allowDownload": true,
-      "status": "published",
-      "publishedAt": "2026-12-24"
     }
   ],
   "older": "feed-3.json"

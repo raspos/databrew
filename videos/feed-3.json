@@ -1,6 +1,35 @@
 {
   "items": [
     {
+      "seriesId": "atlas",
+      "seriesName": "어른들의 사회과부도",
+      "contentId": "atlas-012-chl",
+      "episode": "012",
+      "title": "칠레 광산과 우리 집 전선은 무슨 관계일까?",
+      "subtitle": "이 나라는 뭘로 돈 벌까?",
+      "countryCode": "CHL",
+      "country": "칠레",
+      "relatedUrl": "https://atlas.databrew.co.kr/",
+      "relatedLabel": "사회과부도 바로가기",
+      "relatedProjectId": "sahoegwabudo",
+      "en": {
+        "seriesName": "The World Atlas for Adults (Korean)",
+        "title": "What connects Chile’s mines to the wires in your home?",
+        "subtitle": "How does this country make money?",
+        "country": "Chile",
+        "relatedLabel": "Explore the atlas",
+        "thumbnailAlt": "The Chilean flag and a lightning bolt representing the link between copper and power lines"
+      },
+      "duration": 65,
+      "videoUrl": "media/atlas_012_chl.mp4",
+      "thumbnailUrl": "media/atlas_012_chl.webp",
+      "thumbnailAlt": "칠레 국기와 번개 기호, 세계 전선의 출발점은?",
+      "captionsUrl": "media/atlas_012_chl.vtt",
+      "allowDownload": true,
+      "status": "published",
+      "publishedAt": "2026-12-24"
+    },
+    {
       "seriesId": "ranked",
       "seriesName": "국뽕의 과학",
       "contentId": "ranked-008",
@@ -190,33 +219,6 @@
         "country": "South Korea",
         "relatedLabel": "Explore Korea, Ranked."
       }
-    },
-    {
-      "seriesId": "atlas",
-      "seriesName": "어른들의 사회과부도",
-      "contentId": "atlas-008-mng",
-      "episode": "008",
-      "title": "몽골은 양털보다 뭘 더 많이 팔까?",
-      "subtitle": "이 나라는 뭘로 돈 벌까?",
-      "countryCode": "MNG",
-      "country": "몽골",
-      "relatedUrl": "https://atlas.databrew.co.kr/",
-      "relatedLabel": "사회과부도 바로가기",
-      "relatedProjectId": "sahoegwabudo",
-      "en": {
-        "seriesName": "The World Atlas for Adults (Korean)",
-        "title": "What does Mongolia export more of than wool?",
-        "subtitle": "How does this country make money?",
-        "country": "Mongolia",
-        "relatedLabel": "Explore the atlas"
-      },
-      "duration": 65,
-      "videoUrl": "media/atlas_008_mng.mp4",
-      "thumbnailUrl": "media/atlas_008_mng.webp",
-      "captionsUrl": "media/atlas_008_mng.vtt",
-      "allowDownload": true,
-      "status": "published",
-      "publishedAt": "2026-12-20"
     }
   ],
   "older": "feed-4.json"

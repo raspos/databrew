@@ -1,6 +1,33 @@
 {
   "items": [
     {
+      "seriesId": "atlas",
+      "seriesName": "어른들의 사회과부도",
+      "contentId": "atlas-020-jpn",
+      "episode": "020",
+      "title": "일본은 자동차 말고 공장에 뭘 팔까?",
+      "subtitle": "이 나라는 뭘로 돈 벌까?",
+      "countryCode": "JPN",
+      "country": "일본",
+      "relatedUrl": "https://atlas.databrew.co.kr/",
+      "relatedLabel": "사회과부도 바로가기",
+      "relatedProjectId": "sahoegwabudo",
+      "en": {
+        "seriesName": "The World Atlas for Adults (Korean)",
+        "title": "What does Japan sell to factories abroad?",
+        "subtitle": "How does this country make money?",
+        "country": "Japan",
+        "relatedLabel": "Explore the atlas"
+      },
+      "duration": 66,
+      "videoUrl": "media/atlas_020_jpn.mp4",
+      "thumbnailUrl": "media/atlas_020_jpn.webp",
+      "captionsUrl": "media/atlas_020_jpn.vtt",
+      "allowDownload": true,
+      "status": "published",
+      "publishedAt": "2027-01-01"
+    },
+    {
       "seriesId": "ranked",
       "seriesName": "국뽕의 과학",
       "contentId": "ranked-016",
@@ -188,33 +215,6 @@
         "country": "South Korea",
         "relatedLabel": "Explore Korea, Ranked."
       }
-    },
-    {
-      "seriesId": "atlas",
-      "seriesName": "어른들의 사회과부도",
-      "contentId": "atlas-016-tha",
-      "episode": "016",
-      "title": "태국의 해안엔 왜 자동차 공장이 모일까?",
-      "subtitle": "이 나라는 뭘로 돈 벌까?",
-      "countryCode": "THA",
-      "country": "태국",
-      "relatedUrl": "https://atlas.databrew.co.kr/",
-      "relatedLabel": "사회과부도 바로가기",
-      "relatedProjectId": "sahoegwabudo",
-      "en": {
-        "seriesName": "The World Atlas for Adults (Korean)",
-        "title": "Why are car factories clustered along Thailand’s coast?",
-        "subtitle": "How does this country make money?",
-        "country": "Thailand",
-        "relatedLabel": "Explore the atlas"
-      },
-      "duration": 64,
-      "videoUrl": "media/atlas_016_tha.mp4",
-      "thumbnailUrl": "media/atlas_016_tha.webp",
-      "captionsUrl": "media/atlas_016_tha.vtt",
-      "allowDownload": true,
-      "status": "published",
-      "publishedAt": "2026-12-28"
     }
   ],
   "older": "feed-2.json"
