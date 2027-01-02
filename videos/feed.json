@@ -1,6 +1,33 @@
 {
   "items": [
     {
+      "seriesId": "ranked",
+      "seriesName": "국뽕의 과학",
+      "contentId": "ranked-018",
+      "episode": "018",
+      "title": "한국과 인도, 수출액이 더 큰 쪽은?",
+      "subtitle": "재화·서비스 수출액",
+      "countryCode": "KOR",
+      "country": "대한민국",
+      "publishedAt": "2027-01-02",
+      "duration": 69,
+      "videoUrl": "media/ranked_018_exports.mp4",
+      "thumbnailUrl": "media/ranked_018_exports.jpg",
+      "captionsUrl": "media/ranked_018_exports.vtt",
+      "allowDownload": true,
+      "relatedUrl": "https://ranked.databrew.co.kr/",
+      "relatedLabel": "국뽕의 과학 바로가기",
+      "relatedProjectId": "korea-ranked",
+      "status": "published",
+      "en": {
+        "seriesName": "Korea, Ranked. (Korean)",
+        "title": "Who exports more, South Korea or India?",
+        "subtitle": "Exports of goods and services",
+        "country": "South Korea",
+        "relatedLabel": "Explore Korea, Ranked."
+      }
+    },
+    {
       "seriesId": "atlas",
       "seriesName": "어른들의 사회과부도",
       "contentId": "atlas-021-kor",
@@ -188,33 +215,6 @@
       "allowDownload": true,
       "status": "published",
       "publishedAt": "2026-12-30"
-    },
-    {
-      "seriesId": "ranked",
-      "seriesName": "국뽕의 과학",
-      "contentId": "ranked-014",
-      "episode": "014",
-      "title": "한국 학생들, 수학은 얼마나 잘할까?",
-      "subtitle": "PISA 수학 점수",
-      "countryCode": "KOR",
-      "country": "대한민국",
-      "publishedAt": "2026-12-29",
-      "duration": 67,
-      "videoUrl": "media/ranked_014_pisa_math.mp4",
-      "thumbnailUrl": "media/ranked_014_pisa_math.jpg",
-      "captionsUrl": "media/ranked_014_pisa_math.vtt",
-      "allowDownload": true,
-      "relatedUrl": "https://ranked.databrew.co.kr/",
-      "relatedLabel": "국뽕의 과학 바로가기",
-      "relatedProjectId": "korea-ranked",
-      "status": "published",
-      "en": {
-        "seriesName": "Korea, Ranked. (Korean)",
-        "title": "How well do South Korean students do in math?",
-        "subtitle": "PISA mathematics scores",
-        "country": "South Korea",
-        "relatedLabel": "Explore Korea, Ranked."
-      }
     }
   ],
   "older": "feed-2.json"
