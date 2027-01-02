@@ -1,6 +1,6 @@
 {
   "pick": 0,
-  "id": "gaemi",
+  "id": "balchik",
   "score": 15,
   "scores": {
     "launch": 0,
@@ -10,22 +10,22 @@
     "interest": 0,
     "rotation": 15
   },
-  "source_url": "https://gaemi.databrew.co.kr/",
-  "headline": "개미가 사면 정말 하락 신호일까?",
-  "deck": "개미가 사면 정말 내릴까. 개미 지수는 2010년 이후 코스피·코스닥 전 종목의 개인 순매수와 이후 주가를 검증합니다. 개인과 외국인·기관의 수급 대결, 매매 패턴별 과거 성과도 볼 수 있습니다.",
+  "source_url": "https://balchik.databrew.co.kr/",
+  "headline": "한국과 일본이 하나의 나라가 된다면?",
+  "deck": "한국과 일본이 하나의 나라가 된다면 어떤 변화가 생길까. 두 나라의 경제·인구·생활비를 비교하고 가상 공동 통화와 제도를 설계해 보는 사고실험입니다. 단순 합계와 실제 통합의 차이를 숫자로 따져봅니다.",
   "featured": {
-    "id": "gaemi",
+    "id": "balchik",
     "metric": "",
     "metric_label": "",
     "detail": ""
   },
   "sources": [
     {
-      "url": "https://databrew.co.kr/projects/gaemi-signal/",
-      "evidence": "등록된 공개 프로젝트 소개 · 개미가 사면 정말 하락 신호일까?"
+      "url": "https://databrew.co.kr/projects/balchik-imagination/",
+      "evidence": "등록된 공개 프로젝트 소개 · 한국과 일본이 하나의 나라가 된다면? 두 나라를 더하는 일과 하나가 되는 일 사이를 따져 봅니다."
     }
   ],
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "history": [
     {
       "date": "2026-12-18",
@@ -188,6 +188,21 @@
         "hongdam",
         "chip"
       ]
+    },
+    {
+      "date": "2027-01-01",
+      "id": "gaemi",
+      "headline": "개미가 사면 정말 하락 신호일까?",
+      "score": 15,
+      "source_url": "https://gaemi.databrew.co.kr/",
+      "recommendations": [
+        "son7",
+        "fx",
+        "ranked",
+        "whatif",
+        "politube",
+        "reconstruction"
+      ]
     }
   ],
   "candidates": [
@@ -222,29 +237,28 @@
     {
       "pick": 0,
       "id": "fx",
-      "score": 25,
+      "score": 15,
       "scores": {
         "launch": 0,
         "timeliness": 0,
-        "update": 25,
+        "update": 0,
         "event": 0,
         "interest": 0,
-        "rotation": 0
+        "rotation": 15
       },
       "source_url": "https://fx.databrew.co.kr/",
-      "headline": "FX워치 · 30일 후 원·달러 80% 예측구간",
-      "deck": "2027.01.30 전망 · 모델 P · 2026-12-31 기준. 독자 모형 추정치입니다.",
+      "headline": "원/달러 환율은 앞으로 어디까지 움직일 수 있을까?",
+      "deck": "환율은 어느 방향으로, 어디까지 움직일 수 있을까. FX워치는 달러당 원화값의 7일·30일 예상 구간과 특정 환율 도달 확률을 보여줍니다. 뉴스와 금융시장 압력지수로 움직임의 배경도 살펴봅니다.",
       "featured": {
         "id": "fx",
-        "metric": "1,293.37–1,377.56원",
-        "metric_label": "30일 후 원·달러 80% 예측구간",
-        "detail": "2026-12-31 기준 · P"
+        "metric": "",
+        "metric_label": "",
+        "detail": ""
       },
       "sources": [
         {
-          "url": "https://raw.githubusercontent.com/raspos/fx-odds/main/data/live_forecasts.csv",
-          "observed_at": "2026-12-31",
-          "evidence": "30일 후 원·달러 80% 예측구간: 1,293.37–1,377.56원 · 2026-12-31 기준 · P"
+          "url": "https://databrew.co.kr/projects/fx-odds/",
+          "evidence": "등록된 공개 프로젝트 소개 · 원/달러 환율은 앞으로 어디까지 움직일 수 있을까?"
         }
       ]
     },
@@ -391,14 +405,14 @@
     {
       "pick": 0,
       "id": "leegpt",
-      "score": 30,
+      "score": 15,
       "scores": {
         "launch": 0,
         "timeliness": 0,
-        "update": 25,
+        "update": 0,
         "event": 0,
         "interest": 0,
-        "rotation": 5
+        "rotation": 15
       },
       "source_url": "https://leegpt.databrew.co.kr/",
       "headline": "대통령의 말은 취임 이후 어떻게 이어지고 달라졌을까?",
@@ -559,34 +573,29 @@
     {
       "pick": 0,
       "id": "lee",
-      "score": 70,
+      "score": 25,
       "scores": {
         "launch": 0,
-        "timeliness": 30,
+        "timeliness": 0,
         "update": 25,
-        "event": 15,
+        "event": 0,
         "interest": 0,
         "rotation": 0
       },
       "source_url": "https://lee.databrew.co.kr/",
       "headline": "이현중 WATCH · 시즌 투웨이 계약 확률",
-      "deck": "모형 추정 · 전일 대비 −0.48%p · 2026-12-31 기준. 01.01 05:00 KST · Sioux Falls Skyforce vs Rip City Remix 예정 독자 모형 추정치입니다.",
+      "deck": "모형 추정 · 전일 대비 −0.41%p · 2027-01-02 기준. 독자 모형 추정치입니다.",
       "featured": {
         "id": "lee",
-        "metric": "18.58%",
+        "metric": "15.44%",
         "metric_label": "시즌 투웨이 계약 확률",
-        "detail": "2026-12-31 기준 · M2"
+        "detail": "2027-01-02 기준 · M2"
       },
       "sources": [
         {
           "url": "https://raw.githubusercontent.com/raspos/lee_watch/main/web/public/data/latest.json",
-          "observed_at": "2026-12-31",
-          "evidence": "시즌 투웨이 계약 확률: 18.58% · 2026-12-31 기준 · M2"
-        },
-        {
-          "url": "https://raw.githubusercontent.com/raspos/lee_watch/main/web/public/data/latest.json",
-          "observed_at": "2026-12-31",
-          "evidence": "01.01 05:00 KST · Sioux Falls Skyforce vs Rip City Remix 예정"
+          "observed_at": "2027-01-02",
+          "evidence": "시즌 투웨이 계약 확률: 15.44% · 2027-01-02 기준 · M2"
         }
       ]
     },
@@ -771,8 +780,8 @@
         "rotation": 5
       },
       "source_url": "https://ranked.databrew.co.kr/",
-      "headline": "한국에서 특허를 얼마나 많이 낼까?",
-      "deck": "국뽕의 과학 · 2026-12-31 발행 영상",
+      "headline": "한국은 얼마나 빽빽하게 살까?",
+      "deck": "국뽕의 과학 · 2027-01-01 발행 영상",
       "featured": {
         "id": "ranked",
         "metric": "",
@@ -781,9 +790,9 @@
       },
       "sources": [
         {
-          "url": "https://videos.databrew.co.kr/#ranked-016",
-          "observed_at": "2026-12-31",
-          "evidence": "한국에서 특허를 얼마나 많이 낼까?"
+          "url": "https://videos.databrew.co.kr/#ranked-017",
+          "observed_at": "2027-01-01",
+          "evidence": "한국은 얼마나 빽빽하게 살까?"
         }
       ]
     },
@@ -800,8 +809,8 @@
         "rotation": 0
       },
       "source_url": "https://atlas.databrew.co.kr/",
-      "headline": "인도는 배에 싣지 않고 무엇을 수출할까?",
-      "deck": "어른들의 사회과부도 · 2026-12-31 발행 영상",
+      "headline": "일본은 자동차 말고 공장에 뭘 팔까?",
+      "deck": "어른들의 사회과부도 · 2027-01-01 발행 영상",
       "featured": {
         "id": "atlas",
         "metric": "",
@@ -810,9 +819,9 @@
       },
       "sources": [
         {
-          "url": "https://videos.databrew.co.kr/#atlas-019-ind",
-          "observed_at": "2026-12-31",
-          "evidence": "인도는 배에 싣지 않고 무엇을 수출할까?"
+          "url": "https://videos.databrew.co.kr/#atlas-020-jpn",
+          "observed_at": "2027-01-01",
+          "evidence": "일본은 자동차 말고 공장에 뭘 팔까?"
         }
       ]
     },
@@ -1211,76 +1220,76 @@
   ],
   "recommendations": [
     {
-      "id": "son7",
-      "title": "손흥민 골 기념관",
+      "id": "ewar",
+      "title": "E-WAR",
       "series": "SPORTS",
       "category": "스포츠 기록",
-      "headline": "손흥민의 모든 골을 기록하다.",
-      "description": "손흥민의 통산 득점은 숫자 하나로 끝나지 않습니다. 프로 1군 공식 경기와 A매치 득점을 날짜·상대·시간대·방식별로 모은 디지털 기념관입니다. 팀과 시즌을 넘나들며 골의 기록과 확인 가능한 영상 자료를 찾아볼 수 있습니다.",
-      "url": "https://son7.databrew.co.kr/",
-      "image": "hub2/covers/son7/main.webp",
-      "image_mobile": "hub2/covers/son7/wide.webp"
+      "headline": "기대를 뛰어넘은 선수는 누구인가?",
+      "description": "가장 잘한 선수와 기대보다 잘한 선수는 다를 수 있습니다. E-WAR는 과거 성적과 나이로 계산한 기대 WAR에서 실제 성과가 얼마나 벗어났는지 보여줍니다. 선수별·구단별 기대 초과 성적을 비교할 수 있습니다.",
+      "url": "https://ewar.databrew.co.kr/",
+      "image": "hub2/covers/ewar/main.webp",
+      "image_mobile": "hub2/covers/ewar/wide.webp"
     },
     {
-      "id": "fx",
-      "title": "FX워치",
-      "series": "WATCH",
-      "category": "데이터 추적",
-      "headline": "원/달러 환율은 앞으로 어디까지 움직일 수 있을까?",
-      "description": "환율은 어느 방향으로, 어디까지 움직일 수 있을까. FX워치는 달러당 원화값의 7일·30일 예상 구간과 특정 환율 도달 확률을 보여줍니다. 뉴스와 금융시장 압력지수로 움직임의 배경도 살펴봅니다.",
-      "url": "https://fx.databrew.co.kr/",
-      "image": "hub2/covers/fx/compact.webp"
-    },
-    {
-      "id": "ranked",
-      "title": "국뽕의 과학",
+      "id": "construction",
+      "title": "건설삼국지",
       "series": "ATLAS",
       "category": "데이터·비교",
-      "headline": "대한민국은 세계 몇 등일까.",
-      "description": "대한민국은 세계 몇 위일까. 세계은행·OECD 등 국제기구의 공식 통계로 한국의 경제·기술·사회·스포츠 순위를 비교합니다. 나라별 비교와 과거 타임라인으로 잘하는 것과 부족한 것을 함께 살펴봅니다.",
-      "url": "https://ranked.databrew.co.kr/",
-      "image": "hub2/covers/ranked/compact.webp"
+      "headline": "우리 동네 아파트를 가장 많이 지은 건설사는 어디일까?",
+      "description": "우리 동네 아파트를 가장 많이 지은 건설사는 어디일까. 건설삼국지는 수도권 9,634개 단지, 약 606만 가구를 시공사별로 지도에 표시합니다. 전체 준공 실적과 최근 10년을 비교하고 두 건설사의 지역별 맞대결도 살펴봅니다.",
+      "url": "https://construction.databrew.co.kr/",
+      "image": "hub2/covers/construction/compact.webp"
     },
     {
-      "id": "whatif",
-      "title": "만약에. WHAT IF?",
+      "id": "scorecard",
+      "title": "기업 모멘텀 랭킹",
       "series": "LAB",
       "category": "데이터 실험",
-      "headline": "그날, 다른 선택을 했다면 세상은 어떻게 달라졌을까?",
-      "description": "그날, 다른 선택을 했다면 세상은 어떻게 달라졌을까. WHAT IF?는 실제 사건의 조건 하나만 바꾸고 그 뒤를 데이터로 계산합니다. 손흥민의 금메달부터 한국은행 금리, 삼성물산 합병까지 세 갈래 시나리오를 실제 역사와 비교합니다.",
-      "url": "https://whatif.databrew.co.kr/",
-      "image": "hub2/covers/whatif/banner.webp"
+      "headline": "지난 3년, 가장 좋아진 기업은?",
+      "description": "가장 큰 기업보다 가장 빠르게 좋아진 기업은 어디일까. OpenDART 재무제표로 상장기업의 성장·수익성·재무건전성 변화를 비교합니다. 현재 재무 체력과 개선 속도를 나눠 보여주는 잠정 랭킹입니다.",
+      "url": "https://scorecard.databrew.co.kr/",
+      "image": "hub2/covers/scorecard/compact.webp"
     },
     {
-      "id": "politube",
-      "title": "폴리튜브100 WATCH",
-      "series": "WATCHDOG",
-      "category": "검증·기록",
-      "headline": "숫자로 보는 대한민국 정치 유튜브",
-      "description": "숫자로 보는 대한민국 정치 유튜브",
-      "url": "https://politube.databrew.co.kr/",
-      "image": "hub2/covers/politube/banner.webp"
+      "id": "gaemi",
+      "title": "개미 지수",
+      "series": "WATCH",
+      "category": "데이터 추적",
+      "headline": "개미가 사면 정말 하락 신호일까?",
+      "description": "개미가 사면 정말 내릴까. 개미 지수는 2010년 이후 코스피·코스닥 전 종목의 개인 순매수와 이후 주가를 검증합니다. 개인과 외국인·기관의 수급 대결, 매매 패턴별 과거 성과도 볼 수 있습니다.",
+      "url": "https://gaemi.databrew.co.kr/",
+      "image": "hub2/covers/gaemi/banner.webp"
     },
     {
-      "id": "reconstruction",
-      "title": "재건축 크래프트",
+      "id": "major",
+      "title": "메이저의 공식",
+      "series": "SPORTS",
+      "category": "스포츠 기록",
+      "headline": "우승에는 공식이 있는가?",
+      "description": "우승에는 공식이 있는가?",
+      "url": "https://major.databrew.co.kr/",
+      "image": "hub2/covers/major/banner.webp"
+    },
+    {
+      "id": "governor",
+      "title": "한은 총재",
       "series": "CRAFT",
       "category": "시뮬레이션",
-      "headline": "재건축 수주전에서 목표 수주액을 채울 수 있을까?",
-      "description": "재건축 시공권을 따내려면 어느 단지에 집중해야 할까. 건설사 영업본부장이 되어 15개 가상 단지의 수주전을 벌이는 게임입니다. 한정된 예산과 시공 능력 속에서 조합원 표심과 경쟁사의 움직임을 읽어야 합니다.",
-      "url": "https://reconstruction.databrew.co.kr/",
-      "image": "hub2/covers/reconstruction/banner.webp"
+      "headline": "금리는 당신이 결정한다.",
+      "description": "기준금리를 결정하는 자리에 앉으면 무엇을 선택할까. ‘한은 총재’는 2027년 여덟 차례 금통위에서 물가·성장·환율·부채 사이의 균형을 잡는 게임입니다. 위원 표결과 기자회견, 이후 경제의 반응까지 이어집니다.",
+      "url": "https://governor.databrew.co.kr/",
+      "image": "hub2/covers/governor/banner.webp"
     }
   ],
   "mags": [
-    "whatif",
-    "politube",
-    "reconstruction"
+    "gaemi",
+    "major",
+    "governor"
   ],
   "video_ids": [
-    "ranked-016",
-    "atlas-019-ind",
-    "ranked-015"
+    "ranked-017",
+    "atlas-020-jpn",
+    "ranked-016"
   ],
   "not_reviewed": [
     "leex"
