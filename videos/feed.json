@@ -1,6 +1,33 @@
 {
   "items": [
     {
+      "seriesId": "atlas",
+      "seriesName": "어른들의 사회과부도",
+      "contentId": "atlas-021-kor",
+      "episode": "021",
+      "title": "한국은 반도체만으로 먹고살까?",
+      "subtitle": "이 나라는 뭘로 돈 벌까?",
+      "countryCode": "KOR",
+      "country": "대한민국",
+      "relatedUrl": "https://atlas.databrew.co.kr/",
+      "relatedLabel": "사회과부도 바로가기",
+      "relatedProjectId": "sahoegwabudo",
+      "en": {
+        "seriesName": "The World Atlas for Adults (Korean)",
+        "title": "Can chips alone explain South Korea’s economy?",
+        "subtitle": "How does this country make money?",
+        "country": "South Korea",
+        "relatedLabel": "Explore the atlas"
+      },
+      "duration": 67,
+      "videoUrl": "media/atlas_021_kor.mp4",
+      "thumbnailUrl": "media/atlas_021_kor.webp",
+      "captionsUrl": "media/atlas_021_kor.vtt",
+      "allowDownload": true,
+      "status": "published",
+      "publishedAt": "2027-01-02"
+    },
+    {
       "seriesId": "ranked",
       "seriesName": "국뽕의 과학",
       "contentId": "ranked-017",
@@ -188,33 +215,6 @@
         "country": "South Korea",
         "relatedLabel": "Explore Korea, Ranked."
       }
-    },
-    {
-      "seriesId": "atlas",
-      "seriesName": "어른들의 사회과부도",
-      "contentId": "atlas-017-idn",
-      "episode": "017",
-      "title": "인도네시아는 왜 니켈 광석 수출을 막았을까?",
-      "subtitle": "이 나라는 뭘로 돈 벌까?",
-      "countryCode": "IDN",
-      "country": "인도네시아",
-      "relatedUrl": "https://atlas.databrew.co.kr/",
-      "relatedLabel": "사회과부도 바로가기",
-      "relatedProjectId": "sahoegwabudo",
-      "en": {
-        "seriesName": "The World Atlas for Adults (Korean)",
-        "title": "Why did Indonesia stop exports of nickel ore?",
-        "subtitle": "How does this country make money?",
-        "country": "Indonesia",
-        "relatedLabel": "Explore the atlas"
-      },
-      "duration": 63,
-      "videoUrl": "media/atlas_017_idn.mp4",
-      "thumbnailUrl": "media/atlas_017_idn.webp",
-      "captionsUrl": "media/atlas_017_idn.vtt",
-      "allowDownload": true,
-      "status": "published",
-      "publishedAt": "2026-12-29"
     }
   ],
   "older": "feed-2.json"
